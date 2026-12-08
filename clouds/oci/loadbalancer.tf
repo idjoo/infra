@@ -4,6 +4,10 @@
 #
 # Client source IPs are preserved, so Traefik sees real clients. That is why dragon's
 # subnet allows the NodePorts from anywhere (see sl-public in network.tf).
+#
+# dragon needs return routing for the NLB's health checks, which come from subnet-public, a
+# subnet that is directly connected on dragon's other VNIC (idjoo/dotfiles
+# modules/nixos/k3s/public-ingress.nix).
 
 locals {
   # Traefik's NodePorts. Keep in sync with clusters/ox/traefik/helmrelease.yaml.
