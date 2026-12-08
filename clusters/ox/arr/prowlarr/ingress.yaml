@@ -1,0 +1,18 @@
+# https://prowlarr.wyvern-vector.ts.net (Tailscale Service svc:prowlarr)
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: prowlarr
+  annotations:
+    tailscale.com/proxy-group: ingress
+    tailscale.com/tags: tag:server
+spec:
+  ingressClassName: tailscale
+  defaultBackend:
+    service:
+      name: prowlarr
+      port:
+        name: http
+  tls:
+    - hosts:
+        - prowlarr

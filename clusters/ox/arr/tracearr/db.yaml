@@ -1,0 +1,75 @@
+# TimescaleDB for Tracearr. Data: config/tracearr/db (the image runs as uid 1000).
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tracearr-db
+  labels:
+    app.kubernetes.io/name: tracearr-db
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate   # never two postgres processes on one data dir
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: tracearr-db
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: tracearr-db
+    spec:
+      enableServiceLinks: false
+      containers:
+        - name: postgres
+          image: timescale/timescaledb-ha:pg18.4-ts2.29.1@sha256:26a7598a17939878a388864a8faea56f4b90558163b28cfa0e73600091689c82
+          args:
+            - postgres
+            - -c
+            - timescaledb.license=timescale
+            - -c
+            - timescaledb.telemetry_level=off
+            - -c
+            - max_connections=150
+            - -c
+            - max_locks_per_transaction=4096
+          env:
+            - name: POSTGRES_USER
+              value: tracearr
+            - name: POSTGRES_DB
+              value: tracearr
+          envFrom:
+            - secretRef:
+                name: tracearr-env   # POSTGRES_PASSWORD
+          ports:
+            - name: postgres
+              containerPort: 5432
+          readinessProbe:
+            exec:
+              command: ["pg_isready", "-U", "tracearr"]
+            periodSeconds: 10
+            timeoutSeconds: 5
+          volumeMounts:
+            - name: data
+              mountPath: /home/postgres/pgdata/data
+            - name: shm
+              mountPath: /dev/shm
+      volumes:
+        - name: data
+          hostPath:
+            path: /var/lib/stacks/media/config/tracearr/db
+            type: Directory
+        - name: shm   # compose had shm_size: 512mb
+          emptyDir:
+            medium: Memory
+            sizeLimit: 512Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: tracearr-db
+spec:
+  selector:
+    app.kubernetes.io/name: tracearr-db
+  ports:
+    - name: postgres
+      port: 5432
+      targetPort: postgres

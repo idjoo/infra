@@ -1,0 +1,41 @@
+# qBittorrent API shim for nzb360: Decypharr lacks sync/maindata + transfer/info, which remote
+# apps poll. shim.mjs answers those and proxies the rest to Decypharr.
+# Remove once https://github.com/sirrobot01/decypharr/issues/516 lands.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: decypharr-qbit
+  labels:
+    app.kubernetes.io/name: decypharr-qbit
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: decypharr-qbit
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: decypharr-qbit
+    spec:
+      enableServiceLinks: false
+      securityContext:
+        runAsUser: 1000
+        runAsGroup: 100
+      containers:
+        - name: decypharr-qbit
+          image: node:22.21.1-alpine3.22@sha256:b2358485e3e33bc3a33114d2b1bdb18cdbe4df01bd2b257198eb51beb1f026c5
+          command: ["node", "/app/shim.mjs"]
+          env:
+            - name: UPSTREAM
+              value: http://decypharr.arr.svc.cluster.local:8282
+          ports:
+            - name: http
+              containerPort: 8283
+          volumeMounts:
+            - name: shim
+              mountPath: /app
+              readOnly: true
+      volumes:
+        - name: shim
+          configMap:
+            name: decypharr-qbit-shim

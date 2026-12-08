@@ -1,0 +1,52 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sonarr
+  labels:
+    app.kubernetes.io/name: sonarr
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate   # state is a hostPath dir; never run two copies
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: sonarr
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: sonarr
+    spec:
+      enableServiceLinks: false
+      containers:
+        - name: sonarr
+          image: lscr.io/linuxserver/sonarr:4.0.20.3014-ls7@sha256:5c943771636f8f13b833efc0eae81b9373737435a262503a29157842c052ed0b
+          env:
+            - name: PUID
+              value: "1000"
+            - name: PGID
+              value: "100"
+            - name: TZ
+              value: Asia/Jakarta
+            - name: SONARR__AUTH__METHOD
+              value: External   # the tailnet is the only gate; Forms would demand a login
+          envFrom:
+            - secretRef:
+                name: media-env
+          ports:
+            - name: http
+              containerPort: 8989
+          volumeMounts:
+            - name: config
+              mountPath: /config
+            - name: media
+              mountPath: /var/lib/stacks/media
+              mountPropagation: HostToContainer   # sees Decypharr's Real-Debrid mount
+      volumes:
+        - name: config
+          hostPath:
+            path: /var/lib/stacks/media/config/sonarr
+            type: Directory
+        - name: media
+          hostPath:
+            path: /var/lib/stacks/media
+            type: Directory

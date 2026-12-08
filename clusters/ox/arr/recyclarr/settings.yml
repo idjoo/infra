@@ -1,0 +1,4 @@
+# Recyclarr v9 server settings (Flux restarts the pod when this file changes).
+server:
+  schedule:
+    cron: 0 5 * * *   # daily 05:00 Asia/Jakarta

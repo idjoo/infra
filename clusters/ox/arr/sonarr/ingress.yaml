@@ -1,0 +1,18 @@
+# https://sonarr.wyvern-vector.ts.net (Tailscale Service svc:sonarr)
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: sonarr
+  annotations:
+    tailscale.com/proxy-group: ingress
+    tailscale.com/tags: tag:server
+spec:
+  ingressClassName: tailscale
+  defaultBackend:
+    service:
+      name: sonarr
+      port:
+        name: http
+  tls:
+    - hosts:
+        - sonarr

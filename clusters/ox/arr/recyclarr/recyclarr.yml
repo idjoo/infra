@@ -1,0 +1,209 @@
+# Recyclarr v9 — TRaSH-guide quality profiles + custom formats, synced daily (settings.yml).
+# Profiles are guide-backed (trash_id); default custom-format groups come along automatically.
+# API keys are the ones Sonarr/Radarr read from media.env.
+#   https://recyclarr.dev/reference/configuration/
+#
+# Debrid tweaks (Real-Debrid refuses most fresh torrents by hash since Nov 2026, with no name
+# rule that predicts it). The TRaSH scores still decide the ORDER releases are tried in, but
+# the floors are lowered so worse-scored releases stay eligible as fallbacks: when Decypharr
+# answers 451, Sonarr/Radarr move on to the next release in the same search.
+#   min_format_score -20000: LQ groups, x265 (HD), HDR etc. are tried last instead of rejected.
+#   min size 0: small x265 encodes are fine for streaming; nothing is stored locally anyway.
+#
+# Profiles: "720p > 1080p > 2160p" is the default (lighter on the home line); "1080p > 2160p"
+# is the same ladder without 720p, for titles worth the extra bitrate.
+#
+# CPU (dragon transcodes in software): HDR -5000 in the 720p/1080p profiles, on top of x265 (HD)
+# -10000. A 1080p HDR10 x265 file (decode + tonemap) only plays at ~1.3x real time when a
+# phone forces a transcode, so H264 SDR is tried first and HDR stays a last-resort fallback.
+#
+# Size cap (home line): the TV streams over Tailscale from a ~17 Mbps home connection, and
+# a 12 GB Bluray (19 Mbps) stutters or forces a transcode. Up to ~10 Mbps plays fine.
+#   max 75 MB/min ≈ 10 Mbps (≤ 9 GB for a 2 h movie), preferred 45 MB/min ≈ 6 Mbps.
+#   Every quality gets the cap, so 2160p and Remux only qualify as small encodes.
+
+radarr:
+  movies:
+    base_url: http://radarr.arr.svc.cluster.local:7878
+    api_key: !env_var RADARR__AUTH__APIKEY
+    delete_old_custom_formats: true
+    # TRaSH Jellyfin naming: "Title (Year) [tmdbid-N]" folders, so Jellyfin matches by ID
+    # instead of guessing from the title. Existing folders only move via Movie Editor → move.
+    media_naming:
+      folder: jellyfin-tmdb
+      movie:
+        rename: true
+        standard: jellyfin-tmdb
+    quality_definition:
+      type: movie
+      qualities:
+        - { name: WEBDL-1080p, min: 0, preferred: 45, max: 75 }
+        - { name: WEBRip-1080p, min: 0, preferred: 45, max: 75 }
+        - { name: Bluray-1080p, min: 0, preferred: 45, max: 75 }
+        - { name: Remux-1080p, min: 0, preferred: 45, max: 75 }
+        - { name: HDTV-1080p, min: 0, preferred: 45, max: 75 }
+        - { name: WEBDL-720p, min: 0, preferred: 45, max: 75 }
+        - { name: WEBRip-720p, min: 0, preferred: 45, max: 75 }
+        - { name: Bluray-720p, min: 0, preferred: 45, max: 75 }
+        - { name: HDTV-720p, min: 0, preferred: 45, max: 75 }
+        - { name: WEBDL-2160p, min: 0, preferred: 45, max: 75 }
+        - { name: WEBRip-2160p, min: 0, preferred: 45, max: 75 }
+        - { name: Bluray-2160p, min: 0, preferred: 45, max: 75 }
+        - { name: Remux-2160p, min: 0, preferred: 45, max: 75 }
+        - { name: HDTV-2160p, min: 0, preferred: 45, max: 75 }
+    quality_profiles:
+      - trash_id: d1d67249d3890e49bc12e275d989a7e9 # HD Bluray + WEB (1080p)
+        name: "720p > 1080p > 2160p"
+        min_format_score: -20000
+        reset_unmatched_scores:
+          enabled: true
+        # Default profile: 720p is easier on the home line. Any 720p meets the cutoff (lowest
+        # 720p), so a 720p is never upgraded to another; 1080p, then 2160p, are fallbacks when
+        # no 720p works and get replaced by a 720p later.
+        upgrade:
+          allowed: true
+          until_quality: HDTV-720p
+        qualities:
+          - name: WEB 720p
+            qualities: [WEBDL-720p, WEBRip-720p]
+          - name: Bluray-720p
+          - name: HDTV-720p
+          - name: WEB 1080p
+            qualities: [WEBDL-1080p, WEBRip-1080p]
+          - name: Bluray-1080p
+          - name: Remux-1080p
+          - name: HDTV-1080p
+          - name: WEB 2160p
+            qualities: [WEBDL-2160p, WEBRip-2160p]
+          - name: Bluray-2160p
+          - name: Remux-2160p
+          - name: HDTV-2160p
+      - trash_id: d1d67249d3890e49bc12e275d989a7e9 # HD Bluray + WEB (1080p)
+        name: "1080p > 2160p"
+        min_format_score: -20000
+        reset_unmatched_scores:
+          enabled: true
+        # 1080p minimum, no maximum; 720p and below are a manual grab. Any 1080p meets the
+        # cutoff (lowest 1080p), so a 1080p is never upgraded to another; 2160p is a fallback
+        # when no 1080p works and gets replaced by a 1080p later.
+        upgrade:
+          allowed: true
+          until_quality: HDTV-1080p
+        qualities:
+          - name: WEB 1080p
+            qualities: [WEBDL-1080p, WEBRip-1080p]
+          - name: Bluray-1080p
+          - name: Remux-1080p
+          - name: HDTV-1080p
+          - name: WEB 2160p
+            qualities: [WEBDL-2160p, WEBRip-2160p]
+          - name: Bluray-2160p
+          - name: Remux-2160p
+          - name: HDTV-2160p
+    custom_formats:
+      - trash_ids:
+          - 493b6d1dbec3c3364c59d7607f7e3405 # HDR (HDR10, HDR10+, HLG, PQ, DV with HDR fallback)
+          - 923b6abef9b17f937fab56cfcf89e1f1 # DV (w/o HDR fallback)
+        assign_scores_to:
+          - name: "720p > 1080p > 2160p"
+            score: -5000
+          - name: "1080p > 2160p"
+            score: -5000
+
+sonarr:
+  tv:
+    base_url: http://sonarr.arr.svc.cluster.local:8989
+    api_key: !env_var SONARR__AUTH__APIKEY
+    delete_old_custom_formats: true
+    # TRaSH Jellyfin naming: "Title (Year) [tvdbid-N]" folders, so Jellyfin matches by ID
+    # instead of guessing from the title (a bare "Ghosts (US)" matched the anime 07-Ghost).
+    # Existing folders only move via Series Editor → move; files via Preview Rename.
+    media_naming:
+      series: jellyfin-tvdb
+      season: default
+      episodes:
+        rename: true
+        standard: default
+        daily: default
+        anime: default
+    # Instance-wide on Sonarr v4, so anime shares the TV sizes (fine for 1080p streaming).
+    quality_definition:
+      type: series
+      qualities:
+        - { name: WEBDL-1080p, min: 0, preferred: 45, max: 75 }
+        - { name: WEBRip-1080p, min: 0, preferred: 45, max: 75 }
+        - { name: Bluray-1080p, min: 0, preferred: 45, max: 75 }
+        - { name: Bluray-1080p Remux, min: 0, preferred: 45, max: 75 }
+        - { name: HDTV-1080p, min: 0, preferred: 45, max: 75 }
+        - { name: WEBDL-720p, min: 0, preferred: 45, max: 75 }
+        - { name: WEBRip-720p, min: 0, preferred: 45, max: 75 }
+        - { name: Bluray-720p, min: 0, preferred: 45, max: 75 }
+        - { name: HDTV-720p, min: 0, preferred: 45, max: 75 }
+        - { name: WEBDL-2160p, min: 0, preferred: 45, max: 75 }
+        - { name: WEBRip-2160p, min: 0, preferred: 45, max: 75 }
+        - { name: Bluray-2160p, min: 0, preferred: 45, max: 75 }
+        - { name: Bluray-2160p Remux, min: 0, preferred: 45, max: 75 }
+        - { name: HDTV-2160p, min: 0, preferred: 45, max: 75 }
+    quality_profiles:
+      - trash_id: 72dae194fc92bf828f32cde7744e51a1 # WEB-1080p (TV)
+        name: "720p > 1080p > 2160p"
+        min_format_score: -20000
+        reset_unmatched_scores:
+          enabled: true
+        # Default profile: 720p is easier on the home line. Any 720p meets the cutoff (lowest
+        # 720p), so a 720p is never upgraded to another; 1080p, then 2160p, are fallbacks when
+        # no 720p works and get replaced by a 720p later.
+        upgrade:
+          allowed: true
+          until_quality: HDTV-720p
+        qualities:
+          - name: WEB 720p
+            qualities: [WEBDL-720p, WEBRip-720p]
+          - name: Bluray-720p
+          - name: HDTV-720p
+          - name: WEB 1080p
+            qualities: [WEBDL-1080p, WEBRip-1080p]
+          - name: Bluray-1080p
+          - name: Bluray-1080p Remux
+          - name: HDTV-1080p
+          - name: WEB 2160p
+            qualities: [WEBDL-2160p, WEBRip-2160p]
+          - name: Bluray-2160p
+          - name: Bluray-2160p Remux
+          - name: HDTV-2160p
+      - trash_id: 72dae194fc92bf828f32cde7744e51a1 # WEB-1080p (TV)
+        name: "1080p > 2160p"
+        min_format_score: -20000
+        reset_unmatched_scores:
+          enabled: true
+        # 1080p minimum, no maximum; 720p and below are a manual grab. Any 1080p meets the
+        # cutoff (lowest 1080p), so a 1080p is never upgraded to another; 2160p is a fallback
+        # when no 1080p works and gets replaced by a 1080p later.
+        upgrade:
+          allowed: true
+          until_quality: HDTV-1080p
+        qualities:
+          - name: WEB 1080p
+            qualities: [WEBDL-1080p, WEBRip-1080p]
+          - name: Bluray-1080p
+          - name: Bluray-1080p Remux
+          - name: HDTV-1080p
+          - name: WEB 2160p
+            qualities: [WEBDL-2160p, WEBRip-2160p]
+          - name: Bluray-2160p
+          - name: Bluray-2160p Remux
+          - name: HDTV-2160p
+      - trash_id: 20e0fc959f1f1704bed501f23bdae76f # [Anime] Remux-1080p (dual-audio allowed)
+        name: "Anime 1080p > SD"
+        min_format_score: -10000
+        reset_unmatched_scores:
+          enabled: true
+    custom_formats:
+      - trash_ids:
+          - 505d871304820ba7106b693be6fe4a9e # HDR (HDR10, HDR10+, HLG, PQ, DV with HDR fallback)
+          - 9b27ab6498ec0f31a3353992e19434ca # DV (w/o HDR fallback)
+        assign_scores_to:
+          - name: "720p > 1080p > 2160p"
+            score: -5000
+          - name: "1080p > 2160p"
+            score: -5000

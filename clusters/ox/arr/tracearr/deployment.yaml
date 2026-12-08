@@ -1,0 +1,56 @@
+# Tracearr: Jellyfin session history. Its TimescaleDB and Redis are in this folder too, and only
+# Tracearr can reach them (networkpolicy.yaml).
+# Secrets (Secret tracearr-env): JWT_SECRET, COOKIE_SECRET, POSTGRES_PASSWORD, DATABASE_URL.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tracearr
+  labels:
+    app.kubernetes.io/name: tracearr
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: tracearr
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: tracearr
+    spec:
+      enableServiceLinks: false
+      containers:
+        - name: tracearr
+          image: ghcr.io/connorgallopo/tracearr:3.3.0@sha256:37ddcc5b27d7be361148f9968d67f032d09d98fab7f6553a723c9889f6c69194
+          env:
+            - name: NODE_ENV
+              value: production
+            - name: HOST
+              value: 0.0.0.0
+            - name: TZ
+              value: Asia/Jakarta
+            - name: REDIS_URL
+              value: redis://tracearr-redis.arr.svc.cluster.local:6379
+            - name: TRUST_PROXY   # the Tailscale ingress proxy is the one hop in front
+              value: "true"
+            - name: LOG_LEVEL
+              value: info
+          envFrom:
+            - secretRef:
+                name: tracearr-env
+          ports:
+            - name: http
+              containerPort: 3000
+          volumeMounts:
+            - name: backup
+              mountPath: /data/backup
+            - name: image-cache
+              mountPath: /data/tracearr/image-cache
+      volumes:
+        - name: backup
+          hostPath:
+            path: /var/lib/stacks/media/config/tracearr/backup
+            type: Directory
+        - name: image-cache   # re-fetched from Jellyfin on demand
+          emptyDir: {}

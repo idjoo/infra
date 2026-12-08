@@ -1,0 +1,52 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: radarr
+  labels:
+    app.kubernetes.io/name: radarr
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate   # state is a hostPath dir; never run two copies
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: radarr
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: radarr
+    spec:
+      enableServiceLinks: false
+      containers:
+        - name: radarr
+          image: lscr.io/linuxserver/radarr:7.0.3.10918-ls329@sha256:77dff080a4596fc5d13ed3af0753aa34747d7b600b8d7b831b6f5bb9e1cbeb9b
+          env:
+            - name: PUID
+              value: "1000"
+            - name: PGID
+              value: "100"
+            - name: TZ
+              value: Asia/Jakarta
+            - name: RADARR__AUTH__METHOD
+              value: External   # the tailnet is the only gate; Forms would demand a login
+          envFrom:
+            - secretRef:
+                name: media-env
+          ports:
+            - name: http
+              containerPort: 7878
+          volumeMounts:
+            - name: config
+              mountPath: /config
+            - name: media
+              mountPath: /var/lib/stacks/media
+              mountPropagation: HostToContainer   # sees Decypharr's Real-Debrid mount
+      volumes:
+        - name: config
+          hostPath:
+            path: /var/lib/stacks/media/config/radarr
+            type: Directory
+        - name: media
+          hostPath:
+            path: /var/lib/stacks/media
+            type: Directory

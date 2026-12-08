@@ -1,0 +1,72 @@
+# Real-Debrid bridge: poses as qBittorrent for Sonarr/Radarr (username = arr URL, password =
+# arr API key), mounts Real-Debrid with rclone at mnt/realdebrid and propagates that mount out
+# to the host (Bidirectional), where the other apps pick it up (HostToContainer). Then it
+# symlinks finished items into downloads/<arr>/ for the arr to import.
+# Settings: config/decypharr/config.json (profiles and the v2.7.2 download_api_keys gotcha:
+# see idjoo/stacks arr/README.md). The RD token and arr tokens come from Secret media-env.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: decypharr
+  labels:
+    app.kubernetes.io/name: decypharr
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate   # state is a hostPath dir, and only one process may own the FUSE mount
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: decypharr
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: decypharr
+    spec:
+      enableServiceLinks: false
+      containers:
+        - name: decypharr
+          image: ghcr.io/sirrobot01/decypharr:v2.7.2@sha256:1fb75ea43e4f47b3f8c387178e880d79b1d73c7aab4ba6f7e1f4fa484711e450
+          env:
+            - name: PUID   # entrypoint starts as root, chowns /app, drops to PUID:PGID
+              value: "1000"
+            - name: PGID
+              value: "100"
+            - name: UMASK
+              value: "022"
+            - name: TZ
+              value: Asia/Jakarta
+            - name: DECYPHARR_DEBRIDS__0__NAME
+              value: realdebrid
+            - name: DECYPHARR_DEBRIDS__0__PROVIDER
+              value: realdebrid
+            - name: DECYPHARR_ARRS__0__NAME
+              value: sonarr
+            - name: DECYPHARR_ARRS__0__HOST
+              value: http://sonarr.arr.svc.cluster.local:8989
+            - name: DECYPHARR_ARRS__1__NAME
+              value: radarr
+            - name: DECYPHARR_ARRS__1__HOST
+              value: http://radarr.arr.svc.cluster.local:7878
+          envFrom:
+            - secretRef:
+                name: media-env
+          ports:
+            - name: http
+              containerPort: 8282
+          securityContext:
+            privileged: true   # /dev/fuse + Bidirectional mount propagation need it
+          volumeMounts:
+            - name: config
+              mountPath: /app
+            - name: media
+              mountPath: /var/lib/stacks/media
+              mountPropagation: Bidirectional   # the rclone mount must reach the host
+      volumes:
+        - name: config
+          hostPath:
+            path: /var/lib/stacks/media/config/decypharr
+            type: Directory
+        - name: media
+          hostPath:
+            path: /var/lib/stacks/media
+            type: Directory

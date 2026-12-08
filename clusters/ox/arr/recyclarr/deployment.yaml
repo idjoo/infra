@@ -1,0 +1,50 @@
+# Syncs TRaSH-guide quality profiles + custom formats into Sonarr/Radarr daily (v9 runs as a
+# server; schedule in settings.yml). Manual run: kubectl -n arr exec deploy/recyclarr -- recyclarr sync
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: recyclarr
+  labels:
+    app.kubernetes.io/name: recyclarr
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: recyclarr
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: recyclarr
+    spec:
+      enableServiceLinks: false
+      securityContext:
+        runAsUser: 1000
+        runAsGroup: 100
+      containers:
+        - name: recyclarr
+          image: ghcr.io/recyclarr/recyclarr:9.0.0@sha256:4973d11b18b5ef09fb226f4161eecb16434ff7e6b43c56d50fceb52fb22c66c7
+          env:
+            - name: TZ
+              value: Asia/Jakarta
+          envFrom:
+            - secretRef:
+                name: media-env   # RECYCLARR_API_KEY, SONARR__/RADARR__AUTH__APIKEY
+          volumeMounts:
+            - name: config
+              mountPath: /config
+            - name: files
+              mountPath: /config/recyclarr.yml
+              subPath: recyclarr.yml
+            - name: files
+              mountPath: /config/settings.yml
+              subPath: settings.yml
+      volumes:
+        - name: config
+          hostPath:
+            path: /var/lib/stacks/media/config/recyclarr
+            type: Directory
+        - name: files
+          configMap:
+            name: recyclarr-config

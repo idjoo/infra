@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: houndarr
+spec:
+  selector:
+    app.kubernetes.io/name: houndarr
+  ports:
+    - name: http
+      port: 8877
+      targetPort: http

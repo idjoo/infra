@@ -1,0 +1,26 @@
+# The media stack (was the Komodo Stack "arr"). Every app mounts the Media root,
+# /var/lib/stacks/media on dragon, at that same path, and keeps its state in config/<app>.
+# Apps talk to each other at <app>.arr.svc.cluster.local; people reach them at
+# https://<app>.wyvern-vector.ts.net through the Tailscale ingress ProxyGroup.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: arr
+resources:
+  - namespace.yaml
+  - media-env.sops.yaml
+  - tracearr-env.sops.yaml
+  - bazarr
+  - decypharr
+  - decypharr-qbit
+  - flaresolverr
+  - houndarr
+  - jellyfin
+  - lidarr
+  - prowlarr
+  - qbittorrent
+  - radarr
+  - recyclarr
+  - seerr
+  - sonarr
+  - tracearr
+  - wizarr
