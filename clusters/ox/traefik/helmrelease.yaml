@@ -34,10 +34,14 @@ spec:
     ports:
       web:
         nodePort: 30080
-        redirections:
-          entryPoint:
-            to: websecure
-            scheme: https
-            permanent: true
+        # Let cert-manager's HTTP-01 challenges through on plain HTTP; everything else is
+        # redirected to HTTPS.
+        allowACMEByPass: true
+        http:
+          redirections:
+            entryPoint:
+              to: websecure
+              scheme: https
+              permanent: true
       websecure:
         nodePort: 30443
