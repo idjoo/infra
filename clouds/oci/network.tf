@@ -72,6 +72,18 @@ resource "oci_core_security_list" "tailscale" {
     }
   }
 
+  # Static endpoints of the ox ingress ProxyGroup (one NodePort per replica; see
+  # clusters/ox/tailscale/proxyclass.yaml), so tailnet clients reach it directly, not via DERP.
+  ingress_security_rules {
+    description = "Tailscale direct (ox ingress proxies)"
+    protocol    = "17" # UDP
+    source      = "0.0.0.0/0"
+    udp_options {
+      min = 30641
+      max = 30642
+    }
+  }
+
   # ICMP type 3 code 4: path MTU discovery
   ingress_security_rules {
     protocol = "1"
