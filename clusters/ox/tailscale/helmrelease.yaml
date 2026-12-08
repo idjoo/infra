@@ -1,6 +1,18 @@
-# The Tailscale Kubernetes Operator: tailnet devices for Services and Ingresses, and the API
-# server proxy at `ox` (`tailscale configure kubeconfig ox`). Tailnet-side prerequisites
-# (tags, OAuth client, grants, Funnel nodeAttr) are in the tailscale-operator docs.
+# The Tailscale Kubernetes Operator (tailnet device `ox`):
+#   - Service  `type: LoadBalancer` + `loadBalancerClass: tailscale` → tailnet device
+#   - Ingress  `ingressClassName: tailscale` → https://<name>.wyvern-vector.ts.net
+#   - Funnel: add `tailscale.com/funnel: "true"` to a tailscale Ingress
+#   - kubectl over the tailnet via its API server proxy: `tailscale configure kubeconfig ox`
+#
+# Tailnet prerequisites (see the tailscale-operator docs):
+#   - tagOwners for tag:k8s-operator (owned by you) and tag:k8s (owned by tag:k8s-operator)
+#   - OAuth client with tag:k8s-operator and scopes Devices Core + Auth Keys + Services
+#     (write); its id/secret are in operator-oauth.sops.yaml
+#   - for Ingresses on the ProxyGroup: tag:server owned by tag:k8s-operator, and
+#     autoApprovers.services allowing tag:k8s to host tag:server Services
+#   - a grant giving you `tailscale.com/cap/kubernetes` impersonation of system:masters on
+#     tag:k8s-operator, for the API server proxy
+#   - nodeAttrs `{"target": ["tag:k8s"], "attr": ["funnel"]}` so operator proxies can use Funnel
 apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
 metadata:

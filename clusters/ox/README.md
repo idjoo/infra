@@ -2,9 +2,10 @@
 
 Workloads for the `ox` k3s cluster, which runs on `dragon`.
 
-Flux applies this directory through its `kustomization.yaml`. The Flux Operator installs
-Flux and points it here. Both are set up in NixOS, in `idjoo/dotfiles` →
-`modules/nixos/k3s/flux.nix`, not in this repo.
+Flux applies this directory through its `kustomization.yaml`, and manages itself from
+`flux-system/`: the Flux Operator, and the FluxInstance that installs Flux and points it
+here. Only the two Secrets Flux needs before it can read this repo (the deploy key and the
+SOPS age key) come from NixOS, in `idjoo/dotfiles` → `modules/nixos/k3s/flux.nix`.
 
 ## Layout
 
@@ -12,7 +13,8 @@ One folder per namespace, plain manifests organised with Kustomize:
 
 | Folder       | What                                                                        |
 |--------------|-----------------------------------------------------------------------------|
-| `tailscale/` | The `ingress` ProxyGroup that serves every Tailscale Ingress (cluster-scoped) |
+| `flux-system/` | Flux itself: the Flux Operator and the FluxInstance (never pruned)          |
+| `tailscale/` | The Tailscale operator, and the `ingress` ProxyGroup that serves every Tailscale Ingress |
 | `arr/`       | The media stack, namespace `arr`, one sub-folder per app                    |
 | `homepage/`  | The tailnet start page, namespace `homepage`                                |
 | `traefik/`   | Public ingress controller behind the OCI load balancer `nlb-public`         |
