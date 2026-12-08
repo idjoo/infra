@@ -1,0 +1,32 @@
+# Tracearr (namespace arr): postgres://tracearr:<password>@pg-rw.databases.svc.cluster.local:5432/tracearr
+# Password: tracearr-credentials.sops.yaml (Tracearr's DATABASE_URL in arr/tracearr-env.sops.yaml
+# holds the same one).
+apiVersion: postgresql.cnpg.io/v1
+kind: DatabaseRole
+metadata:
+  name: tracearr
+spec:
+  cluster:
+    name: pg
+  name: tracearr
+  login: true
+  passwordSecret:
+    name: tracearr-credentials
+---
+apiVersion: postgresql.cnpg.io/v1
+kind: Database
+metadata:
+  name: tracearr
+spec:
+  cluster:
+    name: pg
+  name: tracearr
+  owner: tracearr
+  databaseReclaimPolicy: retain
+  extensions:
+    # No `version`: CNPG would run ALTER EXTENSION ... UPDATE, which TimescaleDB only allows
+    # as the first command of a session. Update by hand after an image bump.
+    - name: timescaledb
+      ensure: present
+    - name: timescaledb_toolkit
+      ensure: present

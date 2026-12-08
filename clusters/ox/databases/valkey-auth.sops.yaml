@@ -1,0 +1,31 @@
+apiVersion: v1
+kind: Secret
+metadata:
+    name: valkey-auth
+    namespace: databases
+stringData:
+    password: ENC[AES256_GCM,data:XQpXJq1wbZlWhJumVkUQEY1KadDW6fGYh46yQR0KJbPhdZVqR/6oxw==,iv:DZwtmoOVnhXAvc7I7JyIM2ZMFml3jo9tJPq+iU8UcOg=,tag:nzurHe+PHXHg29ADENWmdQ==,type:str]
+sops:
+    age:
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSAyVWQycE9MQkNCbDVha21D
+            Rm10WFhlNUplMEVLQXVHcFVrYStpb0tST213CkZ2eTc5bXhtRUNLQ0hISCtWK2FU
+            eEp5aFJJYkdvR2R3cU5jQTNmaXdjZlUKLS0tIDZkQ3lhN1ZwWWgzSGZUL1lpV2Jx
+            bjAySy9jc0Z5WWR3eWt2UzZqZGh3WFEK6oEpK7gaym1yCnf0eIYXENdknBX25yRt
+            Q3hHVGrFGY/ca9U81MN2HOZv0tJqDjkoW23/j4YbUgqwnUrc3N20cg==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age1rp5qaut9v7lwrv5z3j5zwkrwr56j49unla054ntpm9qcrkeln4tsuzzzrs
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBpQzhuUmhodkthZkNwS3Fu
+            dktOT1lFb2xHMkRCcndFbDV4WVBTSm9yR0JNCnZIallPR21kams2V0xoWERCcFJ5
+            c2xCOHhJMUdsYVpmV3RZbXdmcDdVTDgKLS0tIEMvVU53eHJZK0hscnJacmR2dStY
+            dE9JbjVPUFR2RkN2Nnc1ajN4QTdxcEEKCyubNodEoKa2U24O2NKUZoNCStMI43Zk
+            FsGDWO2q50Y4RTDU7AqQ33ALjQvVmm6QIObQLp4SRk1Dc8aVJUT9mA==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age1k2e5cle465gaw404avc69j7st02234g2wsueuccc4tk5gdhg4d3sgww8q3
+    encrypted_regex: ^(data|stringData)$
+    lastmodified: "2026-12-08T21:51:44Z"
+    mac: ENC[AES256_GCM,data:gb5BFuESCMOc0waDza6/o/j8flD1fvIGfZWFytOjGT0iXe8igfuES6C5F+U0ExYokJ8pWB85/1BQZb9WNKlh5bhp2pYnIhkL0+YKUa0K0djR8DwsxD4gUVTamgkMzHvp8KHphL2IAIFrpafNfwYg5PRAZZCKP1zbFNBjrdedgyA=,iv:ai0QxUy8zip5jTqQbY0XluQUdC2Anufkz0O6pIoinTQ=,tag:xH0crCSW3hWd2z7zzIqFYw==,type:str]
+    version: 3.13.3

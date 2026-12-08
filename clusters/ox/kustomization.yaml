@@ -5,5 +5,7 @@ resources:
   - tailscale
   - arr
   - homepage
+  - cnpg-system
+  - databases
   - traefik
   - cert-manager

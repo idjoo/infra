@@ -1,0 +1,30 @@
+# The shared PostgreSQL: pg-rw.databases.svc.cluster.local:5432. One database and one
+# login role per app, each in its own file here (see tracearr.yaml).
+# Admin shell (local superuser over the socket): kubectl -n databases exec -it pg-1 -- psql
+# Never pruned: deleting the Cluster deletes its volume.
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: pg
+  annotations:
+    kustomize.toolkit.fluxcd.io/prune: disabled
+spec:
+  instances: 1
+  imageCatalogRef:
+    apiGroup: postgresql.cnpg.io
+    kind: ImageCatalog
+    name: timescaledb-ha
+    major: 18
+  # timescaledb-ha runs postgres as uid/gid 1000, not CNPG's default 26.
+  postgresUID: 1000
+  postgresGID: 1000
+  storage:
+    size: 10Gi
+  postgresql:
+    shared_preload_libraries:
+      - timescaledb
+    parameters:
+      timescaledb.license: timescale
+      timescaledb.telemetry_level: "off"
+      max_connections: "150"
+      max_locks_per_transaction: "4096"   # Tracearr's hypertables have many chunks

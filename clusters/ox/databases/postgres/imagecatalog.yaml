@@ -1,0 +1,12 @@
+# Timescale's own image (PostgreSQL + TimescaleDB with the Timescale-licensed features +
+# timescaledb_toolkit, which Tracearr needs). CloudNativePG's TimescaleDB extension image
+# is the Apache-only build, without continuous aggregates. An ImageCatalog because CNPG
+# can't read the major version from timescaledb-ha's tag format.
+apiVersion: postgresql.cnpg.io/v1
+kind: ImageCatalog
+metadata:
+  name: timescaledb-ha
+spec:
+  images:
+    - major: 18
+      image: timescale/timescaledb-ha:pg18.7-ts2.32.2@sha256:547b93bd10d7439e9842e36516228810ad5d2fb9746465ff3ea9bceaf0510480

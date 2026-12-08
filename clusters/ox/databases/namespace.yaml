@@ -1,0 +1,7 @@
+# Shared data stores for every app on ox: one PostgreSQL and one Valkey. Never pruned.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: databases
+  annotations:
+    kustomize.toolkit.fluxcd.io/prune: disabled

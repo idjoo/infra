@@ -17,6 +17,8 @@ One folder per namespace, plain manifests organised with Kustomize:
 | `tailscale/` | The Tailscale operator, and the `ingress` ProxyGroup that serves every Tailscale Ingress |
 | `arr/`       | The media stack, namespace `arr`, one sub-folder per app                    |
 | `homepage/`  | The tailnet start page, namespace `homepage`                                |
+| `cnpg-system/` | CloudNativePG operator (never pruned)                                      |
+| `databases/` | The shared PostgreSQL (`postgres/`, CNPG + TimescaleDB) and Valkey every app uses |
 | `traefik/`   | Public ingress controller behind the OCI load balancer `nlb-public`         |
 | `cert-manager/` | Let's Encrypt certificates for public Ingresses (`issuers/` holds the ClusterIssuers) |
 
@@ -34,6 +36,11 @@ app manifests leave it out. A new folder must be added to the root `kustomizatio
   OCI Network Load Balancer `nlb-public` (161.118.214.250, `clouds/oci/loadbalancer.tf`)
   forwards 80/443 to Traefik's NodePorts 30080/30443; point a DNS-only (unproxied)
   Cloudflare record at it. Use Tailscale Funnel instead for quick, temporary sharing.
+- **Databases:** never run a per-app database. Use the shared PostgreSQL
+  (`pg-rw.databases.svc.cluster.local:5432`): add `databases/postgres/<app>.yaml` (a `DatabaseRole`
+  and a `Database`) plus a `<app>-credentials.sops.yaml`. For Redis, use the shared Valkey
+  (`valkey.databases.svc.cluster.local:6379`) with the next free DB number listed in
+  `databases/valkey.yaml`.
 - **Secrets:** SOPS-encrypted `*.sops.yaml` files (see `/.sops.yaml`), which Flux decrypts
   with the cluster's age key. To edit one: `sops clusters/ox/<ns>/<name>.sops.yaml`.
 - **Images:** pinned as `tag@sha256:digest`.
