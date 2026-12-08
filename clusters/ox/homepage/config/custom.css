@@ -1,0 +1,140 @@
+/* idjo.cc look: moss-dark ground, Fira Code, hairline borders that turn green on hover.
+   Brand tokens are copied from idjo.cc's tailwind config (brand.bg/text/muted/border/hover). */
+@import url("https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&display=swap");
+
+:root {
+  --idjo-bg: #293329;
+  --idjo-text: #c5cac5;
+  --idjo-muted: #8a918a;
+  --idjo-border: #3d4f3d;
+  --idjo-hover: #7dba7d;
+}
+
+/* Homepage builds every surface from the theme scale (r g b triplets); settings.yaml picks
+   "slate", so retune slate into idjo's green-grey. 800 = page, 200 = text, 400 = muted,
+   700 = border. */
+html.theme-slate {
+  --color-50: 238 241 238;
+  --color-100: 222 226 222;
+  --color-200: 197 202 197;
+  --color-300: 170 177 170;
+  --color-400: 138 145 138;
+  --color-500: 104 116 104;
+  --color-600: 76 94 76;
+  --color-700: 61 79 61;
+  --color-800: 41 51 41;
+  --color-900: 30 38 30;
+  --color-logo-start: 125 186 125;
+  --color-logo-stop: 61 79 61;
+  --scrollbar-thumb: var(--idjo-border);
+  --scrollbar-track: var(--idjo-bg);
+}
+
+html,
+body,
+input,
+button {
+  font-family: "Fira Code", ui-monospace, monospace !important;
+  font-variant-ligatures: none;
+}
+
+body {
+  color: var(--idjo-text);
+}
+
+::selection {
+  background: var(--idjo-hover);
+  color: var(--idjo-bg);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 1px solid var(--idjo-hover);
+  outline-offset: 2px;
+}
+
+/* Section headings read like idjo.cc's "Tech Stack". */
+.service-group-name,
+.bookmark-group-name {
+  color: var(--idjo-text) !important;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+/* Tiles and bookmarks: flat, one hairline border, green on hover (idjo.cc's link cards). */
+.service-card,
+.bookmark > a {
+  background: transparent !important;
+  border: 1px solid var(--idjo-border);
+  border-radius: 8px;
+  box-shadow: none !important;
+  transition: border-color 150ms ease-out;
+}
+
+.service-card:hover,
+.bookmark > a:hover {
+  border-color: var(--idjo-hover);
+}
+
+.service-name,
+.bookmark-name {
+  color: var(--idjo-text);
+}
+
+.service-card:hover .service-name,
+.bookmark a:hover .bookmark-name {
+  color: var(--idjo-hover);
+}
+
+.bookmark-text {
+  background: transparent !important;
+}
+
+.bookmark-icon {
+  background: transparent !important;
+  border-right: 1px solid var(--idjo-border);
+  color: var(--idjo-muted) !important;
+}
+
+.service-description,
+.bookmark-description {
+  color: var(--idjo-muted) !important;
+}
+
+/* Widget stat cells: quiet wells inside the tile. */
+.service-block {
+  background: rgb(30 38 30 / 0.55) !important;
+  border-radius: 6px;
+}
+
+.service-block-value {
+  color: var(--idjo-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.service-block-label {
+  color: var(--idjo-muted);
+  letter-spacing: 0.04em;
+}
+
+/* Status dots in the brand green instead of Tailwind emerald. */
+.site-monitor-status .bg-emerald-500,
+.service-site-monitor .bg-emerald-500 {
+  background-color: var(--idjo-hover) !important;
+}
+
+/* Top bar: search sits in a dashed frame like idjo.cc's expandable sections. */
+.information-widget-search input,
+.information-widget-search form > div {
+  background: transparent !important;
+  border-color: var(--idjo-border) !important;
+}
+
+.information-widget-search input:focus {
+  border-color: var(--idjo-hover) !important;
+}
+
+.information-widget-resource .resource-usage > div {
+  background-color: var(--idjo-hover) !important;
+}

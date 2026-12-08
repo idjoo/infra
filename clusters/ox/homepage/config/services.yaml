@@ -1,0 +1,128 @@
+# Tiles. href = what the browser opens (tailnet URLs); widget.url = what Homepage's server
+# calls (cluster DNS: <app>.arr.svc.cluster.local). Keys come from homepage.env.
+# siteMonitor gives the status dot (checked from the server, so it uses internal URLs too).
+
+- Watch:
+    - Jellyfin:
+        icon: jellyfin.png
+        href: https://jellyfin.wyvern-vector.ts.net
+        description: Movies, TV, anime, dramas, music
+        siteMonitor: http://jellyfin.arr.svc.cluster.local:8096/health
+        widget:
+          type: jellyfin
+          url: http://jellyfin.arr.svc.cluster.local:8096
+          key: "{{HOMEPAGE_VAR_JELLYFIN_KEY}}"
+          version: 2
+          enableBlocks: true
+          enableNowPlaying: true
+          fields: ["movies", "series", "episodes", "songs"]
+    - Seerr:
+        icon: jellyseerr.png
+        href: https://seerr.wyvern-vector.ts.net
+        description: Ask for a movie or show
+        siteMonitor: http://seerr.arr.svc.cluster.local:5055
+        widget:
+          type: seerr
+          url: http://seerr.arr.svc.cluster.local:5055
+          key: "{{HOMEPAGE_VAR_SEERR_KEY}}"
+          fields: ["pending", "processing", "available"]
+    - Tracearr:
+        icon: tracearr.png
+        href: https://tracearr.wyvern-vector.ts.net
+        description: Who's watching, history, sharing rules
+        siteMonitor: http://tracearr.arr.svc.cluster.local:3000/health
+    - Wizarr:
+        icon: wizarr.png
+        href: https://wizarr.wyvern-vector.ts.net
+        description: Invite someone to Jellyfin
+        siteMonitor: http://wizarr.arr.svc.cluster.local:5690/health
+
+- Media apps:
+    - Sonarr:
+        icon: sonarr.png
+        href: https://sonarr.wyvern-vector.ts.net
+        siteMonitor: http://sonarr.arr.svc.cluster.local:8989/ping
+        widget:
+          type: sonarr
+          url: http://sonarr.arr.svc.cluster.local:8989
+          key: "{{HOMEPAGE_VAR_SONARR_KEY}}"
+    - Radarr:
+        icon: radarr.png
+        href: https://radarr.wyvern-vector.ts.net
+        siteMonitor: http://radarr.arr.svc.cluster.local:7878/ping
+        widget:
+          type: radarr
+          url: http://radarr.arr.svc.cluster.local:7878
+          key: "{{HOMEPAGE_VAR_RADARR_KEY}}"
+    - Lidarr:
+        icon: lidarr.png
+        href: https://lidarr.wyvern-vector.ts.net
+        siteMonitor: http://lidarr.arr.svc.cluster.local:8686/ping
+        widget:
+          type: lidarr
+          url: http://lidarr.arr.svc.cluster.local:8686
+          key: "{{HOMEPAGE_VAR_LIDARR_KEY}}"
+    - Prowlarr:
+        icon: prowlarr.png
+        href: https://prowlarr.wyvern-vector.ts.net
+        siteMonitor: http://prowlarr.arr.svc.cluster.local:9696/ping
+        widget:
+          type: prowlarr
+          url: http://prowlarr.arr.svc.cluster.local:9696
+          key: "{{HOMEPAGE_VAR_PROWLARR_KEY}}"
+    - Bazarr:
+        icon: bazarr.png
+        href: https://bazarr.wyvern-vector.ts.net
+        siteMonitor: http://bazarr.arr.svc.cluster.local:6767
+        widget:
+          type: bazarr
+          url: http://bazarr.arr.svc.cluster.local:6767
+          key: "{{HOMEPAGE_VAR_BAZARR_KEY}}"
+    - Houndarr:
+        icon: houndarr.png
+        href: https://houndarr.wyvern-vector.ts.net
+        description: Retries missing items every hour
+        siteMonitor: http://houndarr.arr.svc.cluster.local:8877/api/health
+    - Decypharr:
+        icon: mdi-cloud-download
+        href: https://decypharr.wyvern-vector.ts.net
+        description: Real-Debrid bridge
+        siteMonitor: http://decypharr.arr.svc.cluster.local:8282
+    - qBittorrent:
+        icon: qbittorrent.png
+        href: https://qbittorrent.wyvern-vector.ts.net
+        description: Music downloads, over Mullvad
+        siteMonitor: http://qbittorrent.arr.svc.cluster.local:8080
+        widget:
+          type: qbittorrent
+          url: http://qbittorrent.arr.svc.cluster.local:8080   # auth bypassed for the pod CIDR (AuthSubnetWhitelist)
+          username: ""
+          password: ""
+
+- Apps:
+    - T3 Code:
+        icon: mdi-code-braces
+        href: https://dragon.wyvern-vector.ts.net
+    - ARTEX:
+        icon: mdi-shield-search
+        href: https://artex.wyvern-vector.ts.net
+    - MausBot:
+        icon: mdi-robot
+        href: https://maus.wyvern-vector.ts.net
+    - WAHA:
+        icon: whatsapp.png
+        href: https://whatsapp.wyvern-vector.ts.net:3000/dashboard
+        description: WhatsApp HTTP API
+
+- Infra:
+    - Komodo:
+        icon: komodo.png
+        href: https://komodo.wyvern-vector.ts.net
+        description: Deploy the stacks
+    - CLIProxyAPI hub:
+        icon: mdi-swap-horizontal
+        href: https://hub.wyvern-vector.ts.net
+    - Tailscale:
+        icon: tailscale-light.png
+        href: https://login.tailscale.com/admin/machines
+        target: _blank

@@ -1,0 +1,21 @@
+# https://gethomepage.dev/configs/settings/
+title: dragon
+theme: dark
+color: slate
+headerStyle: clean
+statusStyle: dot
+hideVersion: true
+target: _self
+layout:
+  Watch:
+    style: row
+    columns: 3
+  Media apps:
+    style: row
+    columns: 4
+  Apps:
+    style: row
+    columns: 4
+  Infra:
+    style: row
+    columns: 4

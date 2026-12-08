@@ -1,0 +1,12 @@
+# https://gethomepage.dev/configs/bookmarks/  — add your everyday sites here.
+- Media:
+    - Real-Debrid:
+        - abbr: RD
+          href: https://real-debrid.com/torrents
+    - Trakt:
+        - abbr: TR
+          href: https://trakt.tv
+- Code:
+    - GitHub:
+        - abbr: GH
+          href: https://github.com

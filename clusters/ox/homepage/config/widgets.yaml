@@ -1,0 +1,15 @@
+# Top bar. https://gethomepage.dev/widgets/
+- resources:
+    label: dragon
+    cpu: true
+    memory: true
+    disk: /
+- search:
+    provider: google
+    target: _blank
+- datetime:
+    text_size: md
+    format:
+      dateStyle: medium
+      timeStyle: short
+      hour12: false
