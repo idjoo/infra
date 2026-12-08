@@ -1,0 +1,11 @@
+# Shared ingress proxies for every Tailscale Ingress (annotation tailscale.com/proxy-group:
+# ingress). Each Ingress becomes a Tailscale Service, svc:<host>, served by both replicas.
+apiVersion: tailscale.com/v1alpha1
+kind: ProxyGroup
+metadata:
+  name: ingress
+spec:
+  type: ingress
+  replicas: 2
+  tags:
+    - tag:k8s
