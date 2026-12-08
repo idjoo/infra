@@ -1,10 +1,23 @@
-# This file is maintained automatically by "terraform init".
+# This file is maintained automatically by "tofu init".
 # Manual edits may be lost in future updates.
 
-provider "registry.terraform.io/oracle/oci" {
-  version = "6.35.0"
+provider "registry.opentofu.org/oracle/oci" {
+  version     = "6.35.0"
+  constraints = "6.35.0"
   hashes = [
+    "h1:8siNIZ7wAMDt3f8I9SfW+WQ5KFwose6x2CN7aLpn94w=",
+    "h1:OVv+2T9GCTELS3hWBubQZQCvPqyXiWQvLv7IWbgs3ic=",
+    "h1:TjP/Si8IF+HFxzsD8jNwe+qLGwLKcL6h2vQt/oW1uPo=",
+    "h1:Tql9CgBbv0rv0fxk+J15yvHq46r7vr2NC4Go70i7X3w=",
+    "h1:YivyxIkppDfx3ifUeywDkQMW2Yx61bc7rj3k3RA/7bE=",
+    "h1:Zswzsiebxg87qelmAv3XDWlBUzqshonAx80D6a5nh4E=",
+    "h1:dTxXgtDO+qmclgRdh1JPkdOZ3RgDZBGudxfLnxx91Ew=",
+    "h1:e/GMBLRLmirooOx76trce0iQZfKtCxOTlRfvga2kxGs=",
+    "h1:fqLUNX6Eqjq/MprDJeDMcNgO5hudF0XgRCFixVYSQg8=",
+    "h1:hBBIAo6AURT8t86V1/UV36bHWf7RvKXvzL0RiTTaAAE=",
     "h1:ocE41Jn15u/StqqQVDXm9DF0+R8SZ/kTc+xfec5iXb0=",
+    "h1:rL6F65Uls8JZe5G1I2o9kdldBU9cKEvOXcbTYPl2CVQ=",
+    "h1:xQLNOAzRi8EYtRlsPIywJSDRzXgiI8pRvLMs53cRMN4=",
     "h1:z9jM0Nmg/xeSJx4ZjHdaiaT43stHWVVCoSmFQQIhw1A=",
     "zh:00decedf7ab26f1d5e4727e6f1862a03539e0a51968248171c2c526c4abeed92",
     "zh:1c02aa05cfbc6c76c46ab0a16c509452bda9293054f04cf4864d59f63a9a0f02",
