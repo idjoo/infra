@@ -1,0 +1,18 @@
+# Static endpoints for the ingress ProxyGroup: each replica's WireGuard port is published as a
+# NodePort and advertised at dragon's public IP (node ExternalIP 158.178.232.71), so tailnet
+# clients connect directly instead of through a DERP relay (too slow for Jellyfin).
+# Also needed for this to work (see idjoo/dotfiles modules/nixos/k3s/tailscale.nix):
+#   - k3s --node-external-ip, and mangle rules sending the proxies' WireGuard traffic out the
+#     public VNIC (they hard-code the tailscaled port the operator picked: 13194)
+#   - OCI security list sl-tailscale allowing UDP 30641-30642 (clouds/oci/network.tf)
+# https://tailscale.com/kb/1445/kubernetes-operator-customization#static-endpoints
+apiVersion: tailscale.com/v1alpha1
+kind: ProxyClass
+metadata:
+  name: ingress
+spec:
+  staticEndpoints:
+    nodePort:
+      ports:
+        - port: 30641
+          endPort: 30642
