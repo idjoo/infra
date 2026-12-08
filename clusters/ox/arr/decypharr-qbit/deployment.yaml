@@ -23,7 +23,7 @@ spec:
         runAsGroup: 100
       containers:
         - name: decypharr-qbit
-          image: node:22.21.1-alpine3.22@sha256:b2358485e3e33bc3a33114d2b1bdb18cdbe4df01bd2b257198eb51beb1f026c5
+          image: node:26.14.0-alpine3.25@sha256:454d0b047f8c94058fee4e5c4c05c6ff84eb61989321c334cbb6f343f295a9eb
           command: ["node", "/app/shim.mjs"]
           env:
             - name: UPSTREAM
