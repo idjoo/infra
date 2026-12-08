@@ -1,0 +1,11 @@
+# SOPS rules for Kubernetes Secrets in this repo. Only data/stringData is encrypted, so the
+# rest of each manifest stays readable in diffs.
+#   - age1rp5q…: the ox cluster's key (Flux decrypts with it; private half in dotfiles
+#     secrets/config.yaml → flux/sopsAgeKey)
+#   - age1k2e5…: personal key, so secrets can be edited locally with `sops`
+creation_rules:
+  - path_regex: \.sops\.ya?ml$
+    encrypted_regex: ^(data|stringData)$
+    age: >-
+      age1rp5qaut9v7lwrv5z3j5zwkrwr56j49unla054ntpm9qcrkeln4tsuzzzrs,
+      age1k2e5cle465gaw404avc69j7st02234g2wsueuccc4tk5gdhg4d3sgww8q3
