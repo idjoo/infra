@@ -20,6 +20,9 @@ spec:
   upgrade:
     crds: CreateReplace
   values:
+    image:
+      # Chart 43.1.0 defaults to v3.8.0; drop this once a chart release ships v3.8.1 or newer.
+      tag: v3.8.1
     global:
       # Drop request headers that alias another (X_Forwarded_For for X-Forwarded-For) so public
       # clients can't spoof the headers Traefik sets.
