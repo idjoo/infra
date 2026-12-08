@@ -25,6 +25,9 @@ spec:
       isDefaultClass: false
       name: traefik
     providers:
+      kubernetesCRD:
+        # Collision-safe router/service names; nothing relies on the legacy ones yet.
+        safeNaming: true
       kubernetesIngress:
         ingressClass: traefik
     service:
