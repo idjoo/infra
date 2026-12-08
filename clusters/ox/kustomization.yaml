@@ -4,3 +4,4 @@ resources:
   - tailscale
   - arr
   - homepage
+  - traefik
