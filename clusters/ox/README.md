@@ -18,7 +18,7 @@ One folder per namespace, plain manifests organised with Kustomize:
 | `arr/`       | The media stack, namespace `arr`, one sub-folder per app                    |
 | `homepage/`  | The tailnet start page, namespace `homepage`                                |
 | `cnpg-system/` | CloudNativePG operator (never pruned)                                      |
-| `databases/` | The shared PostgreSQL (`postgres/`, CNPG + TimescaleDB) and Valkey every app uses |
+| `databases/` | The shared PostgreSQL (`postgres/`, CNPG + TimescaleDB) and Valkey (`valkey/`) |
 | `traefik/`   | Public ingress controller behind the OCI load balancer `nlb-public`         |
 | `cert-manager/` | Let's Encrypt certificates for public Ingresses (`issuers/` holds the ClusterIssuers) |
 
@@ -40,7 +40,7 @@ app manifests leave it out. A new folder must be added to the root `kustomizatio
   (`pg-rw.databases.svc.cluster.local:5432`): add `databases/postgres/<app>.yaml` (a `DatabaseRole`
   and a `Database`) plus a `<app>-credentials.sops.yaml`. For Redis, use the shared Valkey
   (`valkey.databases.svc.cluster.local:6379`) with the next free DB number listed in
-  `databases/valkey.yaml`.
+  `databases/valkey/statefulset.yaml`.
 - **Secrets:** SOPS-encrypted `*.sops.yaml` files (see `/.sops.yaml`), which Flux decrypts
   with the cluster's age key. To edit one: `sops clusters/ox/<ns>/<name>.sops.yaml`.
 - **Images:** pinned as `tag@sha256:digest`.
