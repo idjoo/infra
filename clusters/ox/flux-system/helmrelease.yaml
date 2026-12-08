@@ -1,0 +1,19 @@
+# The Flux Operator, which installs and upgrades Flux itself from the FluxInstance next to it.
+# Flux manages the operator that manages Flux; dragon only seeds the first install and the
+# two bootstrap Secrets (idjoo/dotfiles modules/nixos/k3s/flux.nix). Never pruned: removing
+# this HelmRelease would uninstall the operator.
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: flux-operator
+  annotations:
+    kustomize.toolkit.fluxcd.io/prune: disabled
+spec:
+  interval: 1h
+  chartRef:
+    kind: OCIRepository
+    name: flux-operator
+  install:
+    crds: CreateReplace
+  upgrade:
+    crds: CreateReplace

@@ -1,0 +1,50 @@
+# Flux itself: the controllers, and the sync of this repo's clusters/ox. Upgrading Flux
+# means bumping distribution.version. Never pruned: deleting the FluxInstance uninstalls Flux.
+#
+# The sync needs two Secrets that can't come from this repo, because Flux needs them to read
+# it. Both are rendered on dragon by sops-nix (idjoo/dotfiles modules/nixos/k3s/flux.nix):
+#   - flux-system: the read-only deploy key `flux-ox`
+#   - sops-age: the cluster's age key, which decrypts the *.sops.yaml files here
+apiVersion: fluxcd.controlplane.io/v1
+kind: FluxInstance
+metadata:
+  name: flux
+  annotations:
+    kustomize.toolkit.fluxcd.io/prune: disabled
+spec:
+  distribution:
+    version: 2.10.x
+    registry: ghcr.io/fluxcd
+    artifact: oci://ghcr.io/controlplaneio-fluxcd/flux-operator-manifests:latest
+  components:
+    - source-controller
+    - kustomize-controller
+    - helm-controller
+    - notification-controller
+  cluster:
+    type: kubernetes
+    domain: cluster.local
+    multitenant: false
+    networkPolicy: true
+  migrateResources: true
+  wait: true
+  sync:
+    kind: GitRepository
+    url: ssh://git@github.com/idjoo/infra
+    ref: refs/heads/master
+    path: clusters/ox
+    pullSecret: flux-system
+    interval: 1m
+  kustomize:
+    patches:
+      # The operator generates the sync Kustomization; this adds SOPS decryption.
+      - target:
+          kind: Kustomization
+          name: flux-system
+        patch: |
+          - op: add
+            path: /spec/decryption
+            value:
+              provider: sops
+              secretRef:
+                name: sops-age
