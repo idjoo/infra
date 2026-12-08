@@ -20,6 +20,10 @@ spec:
   upgrade:
     crds: CreateReplace
   values:
+    global:
+      # Drop request headers that alias another (X_Forwarded_For for X-Forwarded-For) so public
+      # clients can't spoof the headers Traefik sets.
+      aliasHeadersStrategy: delete
     ingressClass:
       enabled: true
       isDefaultClass: false
