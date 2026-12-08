@@ -1,0 +1,27 @@
+# The Tailscale Kubernetes Operator: tailnet devices for Services and Ingresses, and the API
+# server proxy at `ox` (`tailscale configure kubeconfig ox`). Tailnet-side prerequisites
+# (tags, OAuth client, grants, Funnel nodeAttr) are in the tailscale-operator docs.
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: tailscale-operator
+  namespace: tailscale
+spec:
+  interval: 1h
+  chart:
+    spec:
+      chart: tailscale-operator
+      version: 1.106.4
+      sourceRef:
+        kind: HelmRepository
+        name: tailscale
+  install:
+    crds: CreateReplace
+  upgrade:
+    crds: CreateReplace
+  values:
+    # The OAuth client (tag:k8s-operator) comes from Secret operator-oauth, not chart values.
+    operatorConfig:
+      hostname: ox
+    apiServerProxyConfig:
+      mode: "true"

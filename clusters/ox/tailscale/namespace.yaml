@@ -1,0 +1,7 @@
+# Holds the operator and every proxy it runs; never pruned.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: tailscale
+  annotations:
+    kustomize.toolkit.fluxcd.io/prune: disabled
