@@ -10,7 +10,7 @@
 
 import http from "node:http";
 
-const UPSTREAM = process.env.UPSTREAM ?? "http://decypharr.arr.svc.cluster.local:8282";
+const UPSTREAM = process.env.UPSTREAM ?? "http://127.0.0.1:8282";
 const PORT = Number(process.env.PORT ?? 8283);
 
 // Headers we forward to Decypharr when we call it ourselves (keeps its auth working if enabled).

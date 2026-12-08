@@ -1,4 +1,5 @@
-# https://decypharr-qbit.wyvern-vector.ts.net (Tailscale Service svc:decypharr-qbit)
+# https://decypharr-qbit.wyvern-vector.ts.net (Tailscale Service svc:decypharr-qbit): the qBittorrent
+# shim sidecar, for nzb360.
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
@@ -10,9 +11,9 @@ spec:
   ingressClassName: tailscale
   defaultBackend:
     service:
-      name: decypharr-qbit
+      name: decypharr
       port:
-        name: http
+        name: qbit
   tls:
     - hosts:
         - decypharr-qbit

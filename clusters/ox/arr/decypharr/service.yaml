@@ -9,3 +9,6 @@ spec:
     - name: http
       port: 8282
       targetPort: http
+    - name: qbit   # the qbit-shim sidecar
+      port: 8283
+      targetPort: qbit
