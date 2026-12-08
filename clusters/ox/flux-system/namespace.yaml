@@ -1,7 +1,0 @@
-# Deleting this would take Flux down with it, so Flux never prunes it.
-apiVersion: v1
-kind: Namespace
-metadata:
-  name: flux-system
-  annotations:
-    kustomize.toolkit.fluxcd.io/prune: disabled
