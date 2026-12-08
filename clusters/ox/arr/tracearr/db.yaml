@@ -20,7 +20,7 @@ spec:
       enableServiceLinks: false
       containers:
         - name: postgres
-          image: timescale/timescaledb-ha:pg18.4-ts2.29.1@sha256:26a7598a17939878a388864a8faea56f4b90558163b28cfa0e73600091689c82
+          image: timescale/timescaledb-ha:pg18.7-ts2.32.2@sha256:547b93bd10d7439e9842e36516228810ad5d2fb9746465ff3ea9bceaf0510480
           args:
             - postgres
             - -c
