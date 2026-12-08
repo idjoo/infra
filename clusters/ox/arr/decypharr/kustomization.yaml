@@ -4,7 +4,6 @@ resources:
   - deployment.yaml
   - service.yaml
   - ingress.yaml
-  - ingress-qbit.yaml
 configMapGenerator:
   - name: decypharr-qbit-shim
     files:

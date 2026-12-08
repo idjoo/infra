@@ -4,7 +4,8 @@
 # symlinks finished items into downloads/<arr>/ for the arr to import.
 # Settings: config/decypharr/config.json (profiles and the v2.7.2 download_api_keys gotcha:
 # see idjoo/stacks arr/README.md). The RD token and arr tokens come from Secret media-env.
-# Sidecar qbit-shim (shim.mjs): fills in the qBittorrent API routes Decypharr lacks for nzb360
+# Sidecar qbit-shim (shim.mjs, port 8283; ingress.yaml routes /api/v2/ to it): fills in the
+# qBittorrent API routes Decypharr lacks for nzb360
 # (sync/maindata, transfer/info, ...) and proxies the rest. Remove once
 # https://github.com/sirrobot01/decypharr/issues/516 lands.
 apiVersion: apps/v1

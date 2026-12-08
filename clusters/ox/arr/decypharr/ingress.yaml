@@ -1,4 +1,6 @@
-# https://decypharr.wyvern-vector.ts.net (Tailscale Service svc:decypharr)
+# https://decypharr.wyvern-vector.ts.net (Tailscale Service svc:decypharr). The qBittorrent API
+# (/api/v2/) goes to the qbit-shim sidecar so remote apps like nzb360 get the routes Decypharr
+# lacks; the shim passes everything else through. The web UI goes straight to Decypharr.
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
@@ -13,6 +15,16 @@ spec:
       name: decypharr
       port:
         name: http
+  rules:
+    - http:
+        paths:
+          - path: /api/v2/
+            pathType: Prefix
+            backend:
+              service:
+                name: decypharr
+                port:
+                  name: qbit
   tls:
     - hosts:
         - decypharr
