@@ -30,3 +30,5 @@ spec:
       ensure: present
     - name: timescaledb_toolkit
       ensure: present
+    - name: pg_trgm
+      ensure: present

@@ -1,6 +1,6 @@
-# Tracearr: Jellyfin session history. Its TimescaleDB and Redis are in this folder too, and only
-# Tracearr can reach them (networkpolicy.yaml).
-# Secrets (Secret tracearr-env): JWT_SECRET, COOKIE_SECRET, POSTGRES_PASSWORD, DATABASE_URL.
+# Tracearr: Jellyfin session history. Its database is `tracearr` on the shared Postgres and it uses
+# Valkey db 0 (both in clusters/ox/databases).
+# Secrets (Secret tracearr-env): JWT_SECRET, COOKIE_SECRET, DATABASE_URL, REDIS_URL.
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -30,8 +30,6 @@ spec:
               value: 0.0.0.0
             - name: TZ
               value: Asia/Jakarta
-            - name: REDIS_URL
-              value: redis://tracearr-redis.arr.svc.cluster.local:6379
             - name: TRUST_PROXY   # the Tailscale ingress proxy is the one hop in front
               value: "true"
             - name: LOG_LEVEL
