@@ -5,3 +5,4 @@ resources:
   - arr
   - homepage
   - traefik
+  - cert-manager
