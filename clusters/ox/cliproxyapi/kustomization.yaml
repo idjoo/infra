@@ -1,0 +1,19 @@
+# CLIProxyAPI + its hub dashboard: https://hub.wyvern-vector.ts.net (tailnet only).
+# Moved off the Komodo stack (stacks/cliproxyapi) on 2026-12-09. State stays in hostPaths under
+# /var/lib/stacks/cliproxyapi (proxy/ is 0700 idjo, so both pods run as 1000:100).
+#
+# The hub image is built locally from /home/idjo/documents/hub and imported into k3s's
+# containerd (there is no registry). To upgrade, on dragon:
+#   docker build -t docker.io/library/hub:<YYYYMMDD> ~/documents/hub
+#   docker save docker.io/library/hub:<YYYYMMDD> | sudo k3s ctr -n k8s.io images import -
+#   sudo k3s ctr -n k8s.io images label docker.io/library/hub:<YYYYMMDD> io.cri-containerd.pinned=pinned
+# and bump the tag in deployment.yaml; then unpin and `k3s ctr -n k8s.io images rm` the old tag.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: cliproxyapi
+resources:
+  - namespace.yaml
+  - hub-env.sops.yaml
+  - deployment.yaml
+  - service.yaml
+  - ingress.yaml

@@ -1,0 +1,19 @@
+# https://hub.wyvern-vector.ts.net (Tailscale Service svc:hub, tailnet only). Clients point
+# their base URL here; the hub forwards API calls to the cliproxyapi Service.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: hub
+  annotations:
+    tailscale.com/proxy-group: ingress
+    tailscale.com/tags: tag:server
+spec:
+  ingressClassName: tailscale
+  defaultBackend:
+    service:
+      name: hub
+      port:
+        name: http
+  tls:
+    - hosts:
+        - hub

@@ -8,6 +8,7 @@ resources:
   - gitea
   - vaultwarden
   - artex
+  - cliproxyapi
   - cnpg-system
   - databases
   - traefik
