@@ -102,7 +102,17 @@
 - Apps:
     - T3 Code:
         icon: mdi-code-braces
-        href: https://dragon.wyvern-vector.ts.net
+        href: https://t3.wyvern-vector.ts.net
+    - Gitea:
+        icon: gitea.png
+        href: https://git.idjo.cc
+        description: Git hosting (mirrors to GitHub)
+        siteMonitor: http://gitea-http.gitea.svc.cluster.local:3000/api/healthz
+    - Vaultwarden:
+        icon: vaultwarden.png
+        href: https://vault.idjo.cc
+        description: Passwords
+        siteMonitor: http://vaultwarden.vaultwarden.svc.cluster.local:8080/alive
     - ARTEX:
         icon: mdi-shield-search
         href: https://artex.wyvern-vector.ts.net
