@@ -150,7 +150,7 @@ resource "oci_core_security_list" "public" {
   }
 }
 
-# Not attached to any subnet.
+# Attached to subnet-private alongside sl-public: MySQL (mysql.tf) from inside the VCN.
 resource "oci_core_security_list" "mysql" {
   compartment_id = local.compartment_id
   vcn_id         = oci_core_vcn.homelab.id
@@ -201,5 +201,5 @@ resource "oci_core_subnet" "private" {
   dns_label                  = "subnetpub"
   prohibit_public_ip_on_vnic = true
   route_table_id             = oci_core_route_table.private.id
-  security_list_ids          = [oci_core_security_list.public.id]
+  security_list_ids          = [oci_core_security_list.public.id, oci_core_security_list.mysql.id]
 }
