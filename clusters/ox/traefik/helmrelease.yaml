@@ -1,5 +1,5 @@
-# Public ingress: the OCI Network Load Balancer nlb-public (161.118.214.250) forwards 80/443/22
-# to the fixed NodePorts below (infra repo: clouds/oci/loadbalancer.tf). Only Ingresses with
+# Public ingress: the OCI Network Load Balancer nlb-public (161.118.214.250) forwards 80/443 and
+# 22 to the ports below on dragon (infra repo: clouds/oci/loadbalancer.tf). Only Ingresses with
 # `ingressClassName: traefik` are served; tailnet-only apps keep the tailscale class.
 # Replies to the NLB need return routing on dragon (idjoo/dotfiles modules/nixos/k3s/public-ingress.nix).
 apiVersion: helm.toolkit.fluxcd.io/v2
@@ -38,17 +38,16 @@ spec:
       kubernetesIngress:
         ingressClass: traefik
     # k3s's ServiceLB serves this LoadBalancer Service: its svclb pod binds each port below
-    # (8080/8443/2222) on dragon and forwards to Traefik. ServiceLB rewrites the source address,
+    # (80/443/2222) on dragon and forwards to Traefik. ServiceLB rewrites the source address,
     # so the NLB sends the client IP in a PROXY protocol v2 header instead, which Traefik trusts
     # only from pod IPs (where svclb connects from).
     service:
       spec:
         type: LoadBalancer
-        externalTrafficPolicy: Local
+        # Only ServiceLB's host ports are used; don't open NodePorts as well.
+        allocateLoadBalancerNodePorts: false
     ports:
       web:
-        exposedPort: 8080
-        nodePort: 30080
         proxyProtocol:
           trustedIPs: [10.42.0.0/16]
         # Let cert-manager's HTTP-01 challenges through on plain HTTP; everything else is
@@ -61,17 +60,14 @@ spec:
               scheme: https
               permanent: true
       websecure:
-        exposedPort: 8443
-        nodePort: 30443
         proxyProtocol:
           trustedIPs: [10.42.0.0/16]
       # Gitea SSH (git@git.idjo.cc): routed by clusters/ox/gitea/ingressroutetcp.yaml.
       ssh:
         port: 2222
-        exposedPort: 2222
+        exposedPort: 2222   # 22 is dragon's sshd
         expose:
           default: true
         protocol: TCP
-        nodePort: 30022
         proxyProtocol:
           trustedIPs: [10.42.0.0/16]
