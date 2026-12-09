@@ -6,3 +6,5 @@ resources:
   - cluster.yaml
   - tracearr.yaml
   - tracearr-credentials.sops.yaml
+  - vaultwarden.yaml
+  - vaultwarden-credentials.sops.yaml

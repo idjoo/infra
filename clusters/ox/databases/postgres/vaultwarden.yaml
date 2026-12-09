@@ -1,0 +1,25 @@
+# Vaultwarden (namespace vaultwarden): postgresql://vaultwarden:<password>@pg-rw.databases.svc.cluster.local:5432/vaultwarden
+# Password: vaultwarden-credentials.sops.yaml (Vaultwarden's DATABASE_URL in
+# vaultwarden/vaultwarden-env.sops.yaml holds the same one). Restored from Neon on 2026-12-09.
+apiVersion: postgresql.cnpg.io/v1
+kind: DatabaseRole
+metadata:
+  name: vaultwarden
+spec:
+  cluster:
+    name: pg
+  name: vaultwarden
+  login: true
+  passwordSecret:
+    name: vaultwarden-credentials
+---
+apiVersion: postgresql.cnpg.io/v1
+kind: Database
+metadata:
+  name: vaultwarden
+spec:
+  cluster:
+    name: pg
+  name: vaultwarden
+  owner: vaultwarden
+  databaseReclaimPolicy: retain
