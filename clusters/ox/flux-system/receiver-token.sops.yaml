@@ -1,0 +1,30 @@
+apiVersion: v1
+kind: Secret
+metadata:
+    name: receiver-token
+stringData:
+    token: ENC[AES256_GCM,data:kiprwuA3dd7j6gJ6rU7QrVTsRlYWjjM2ZlDLFlWKMUoGxq/AhLEoNxkZ5WBHsYI7DXOMr1V5vrG3hFb7Fs55Tw==,iv:pIVeyA09wtw7B64mdhGj6WBwsXcwuR58TzUVb/Bpo8A=,tag:Zreg0R4ompnKM3rtqjQxnw==,type:str]
+sops:
+    age:
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBWWnJUSk9CazZJL29LOGtB
+            ckN1UzNERHNFVnNyUnpHMkcrb2Rqdm5hOUNnClhOcEpTMjJjNFhRRVYwNzNSdEcz
+            S1oxa2VEN1ZUNkJJUi9hNS9VUURGMWsKLS0tIDU2OW1uZG1FNlpxS1owa2NoS0lG
+            M2czbkNQM1NOa1gxSDVRczd2MlVCZVUKTz0/Ks5hZKdf1WPsAd20UbOFW3Qna05X
+            Z/+lluu0ygkeSfMHZ3u048LcDboACvYExXSXsJmEH6urb+BZ1ouT5Q==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age1rp5qaut9v7lwrv5z3j5zwkrwr56j49unla054ntpm9qcrkeln4tsuzzzrs
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSA4MktXMDRKaW9waTFOR285
+            Tys3bWFXNk5PNnQ3TXFjZGVqd1hRUk5ZWVNjCmJpZC9nTmxJc3JadTdYamN5dTAz
+            RlV2R24ralkyaHZmajA4a3A2NE9SRzQKLS0tIFpnNytXYkJaWEZxbjVEYjliV0Nm
+            MWRIRDNkNkN3aHNmVmpwVmRESGNvYWMKrzoJFPIkIrtRGhWHCo6a9e18me7pRb2H
+            zmWmafKYtABW4i32goQjrDZ/xM57ebD8fe5S7VG9U9fhf24vt6V+Ew==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age1k2e5cle465gaw404avc69j7st02234g2wsueuccc4tk5gdhg4d3sgww8q3
+    encrypted_regex: ^(data|stringData)$
+    lastmodified: "2026-12-09T02:41:41Z"
+    mac: ENC[AES256_GCM,data:Z0pQiz4wVBO2GoSI9FTQl7ISf8q1/6l6B97rtMlr/ak7bFcKRyTizb/a2o0bl0CfnJwfIg1hI93HtYa8+/5uUsSdayRe2eCYp/+g/XQ0d7aCAuPWyNDX42rGp3PZ8h6hBlsdSFh2thpzne5DLoGPN95OmOGpKHk5ozQOeLa46tY=,iv:oKJK3KlCPNyqlMJQlo47VqS3XxqKyY8manLunvHyalo=,tag:Mk4ZangZ36Wz0MgEsBv9dQ==,type:str]
+    version: 3.13.3

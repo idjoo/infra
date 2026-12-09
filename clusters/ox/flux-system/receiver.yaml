@@ -1,0 +1,23 @@
+# Push-based sync: Gitea calls this Receiver on every push to idjo/infra, which makes Flux
+# fetch the GitRepository at once instead of waiting for the next poll.
+#
+# The Gitea webhook (repo Settings → Webhooks) posts to
+#   http://webhook-receiver.flux-system.svc.cluster.local/<status.webhookPath>
+# with the token from receiver-token as its secret. Gitea sends GitHub-compatible headers
+# (X-GitHub-Event, X-Hub-Signature-256), so the github type verifies it. Gitea may only call
+# that host because the gitea Deployment allows it in GITEA__webhook__ALLOWED_HOST_LIST.
+apiVersion: notification.toolkit.fluxcd.io/v1
+kind: Receiver
+metadata:
+  name: gitea
+spec:
+  type: github
+  events:
+    - ping
+    - push
+  secretRef:
+    name: receiver-token
+  resources:
+    - apiVersion: source.toolkit.fluxcd.io/v1
+      kind: GitRepository
+      name: flux-system
