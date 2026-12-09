@@ -103,6 +103,10 @@ spec:
           # Webhooks may call public hosts plus Flux's in-cluster receiver (push-based sync
           # of idjo/infra; see clusters/ox/flux-system/receiver.yaml).
           ALLOWED_HOST_LIST: external,webhook-receiver.flux-system.svc.cluster.local
+          # Requests arrive from Traefik (a pod IP), which passes the client IP in
+          # X-Forwarded-For. Trust that header from pod IPs only, one hop deep.
+          REVERSE_PROXY_LIMIT: 1
+          REVERSE_PROXY_TRUSTED_PROXIES: 10.42.0.0/16
         log:
           LEVEL: Info
       additionalConfigFromEnvs:
