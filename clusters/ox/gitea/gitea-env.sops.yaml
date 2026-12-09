@@ -1,0 +1,39 @@
+# Gitea settings that are secrets, as GITEA__<section>__<KEY> overrides of app.ini.
+apiVersion: v1
+kind: Secret
+metadata:
+    name: gitea-env
+type: Opaque
+stringData:
+    GITEA__database__PASSWD: ENC[AES256_GCM,data:XpV3yy1C5vYgkhH0RtCwMdU4lV0s4r5hTpdVrRZ6dzDDbZP6,iv:3qr0z36zbheNK0sTGlHH/thhAZoF/iGGJNTxbqat09U=,tag:cO465D27QeSRxDoFZ03iGw==,type:str]
+    GITEA__security__SECRET_KEY: ENC[AES256_GCM,data:NLwaIu7aaKiQNGsxKedMIjPjInvQqApeDJqiQDUW4p8U8FHwyfY8sUs/E5XZJO+yYCbe8/HrDF0W+y0NbYdGJw==,iv:iXHgqkex2kn79JDAcAvaHmJAImpwHbAFjith9hFg9I4=,tag:1Ab4BTKHpPzdIrNV6YHDtw==,type:str]
+    GITEA__security__INTERNAL_TOKEN: ENC[AES256_GCM,data:vEb5z8mtCFlAiMGS5vEha9gWBezv1uledAmLXZQqQSxo6NANmcXxCVh69wnbRPgf/LlTyjpnPtXleyr+enOi2LpM0iEXiMV2gtBl/J6jTDorMQsqxws/OV1TtL/oglfcn2MhA7q/Q+A=,iv:RGKjoy/Oat5jJnVsk3i1gyjnBpaNqaAsR5FwZC9LbR4=,tag:JUcjikBMbCJ2Q02x/wJblQ==,type:str]
+    GITEA__oauth2__JWT_SECRET: ENC[AES256_GCM,data:X6TOr+MKei5ivaHNO7vHC0jiKV0Oxhyh/LxhpX8tqzojBkC4KN5Llq6XAjAadQYlfZoTBRpS+/h0CJL5qcyG,iv:QMtu5TYGbLdzQoMG1foeQksv1KW5pVv3ARSLLb0iUHQ=,tag:SfTwucHc7VN7ydRxlN+1TQ==,type:str]
+    GITEA__server__LFS_JWT_SECRET: ENC[AES256_GCM,data:AIXx+DzoaaHjurZEjctltK8mZs8ZUHoisBi+WDDJRrRi6PF6gOajITfZ+A==,iv:uQhhJAnIh8+OtIePDcOYGJ3wcRXKeTm70GDKFaZ5lTM=,tag:9ei80nLvtOetjeVYIUG+Ug==,type:str]
+    GITEA__cache__HOST: ENC[AES256_GCM,data:WLv/K0HU7stIyAorho/b7EMXwKuUtF1D9v9x1nrY5qb4y1NzYP8qYE+tsUajRHsCZ9HsqmiuJk7uo7NlqaZu1c3WpvULT/9GUWB4zYkuwse+DUxbZMSwVMO0JLA+KUj0LL4rb2yQ9EBOUUIcAGqVqPnGJuxf4Facd3Y=,iv:XaGJcQpdvrf+qV5rhDQ3lkGy5rUFOg/aqklLNEacuXQ=,tag:xy0m/sSnsAcWSPzvZl7H5g==,type:str]
+    GITEA__session__PROVIDER_CONFIG: ENC[AES256_GCM,data:kgf8/gsIlIQvf+qDbC6ICoCUvtta0TMK+pFIau8YfpoS0Wp5fhi82w4nUqdGfk+8CmM3BicPY0VhRXhv6AFGryKHiZ4Ahl87+I+Ql4pfyvUJESiKWjw5hhgWW8CDg7BaqGrkvhlLe+ebIzSiZeu6upeYqMJOC6IMXvM=,iv:m+dGLq79wtdF9H4ccQlsOKjEH5vyI78mnOcL7nedPfM=,tag:Db8f7xg3Vw5mMHFH9xfG2Q==,type:str]
+    GITEA__queue__CONN_STR: ENC[AES256_GCM,data:uBFymbGr8GXWprax6cjsLeLOdyc1Fhn2i8S3TCx4jt+Q/HOp45CeZum/+n2E01NaflAJmK40OMlsmX1nQG9ro4T1r0ZbGxxr/PIcuBWFdVNdwCx7sj4ejrx0U7HMEYZl5irsot75ukT/rtxLvZ+mzfBBfwCYQFMTk3U=,iv:2N3Sa2M5r6hE4YkbDQtCxqXBt6p2CPPzWnfl/wTBkSA=,tag:Q1BhRXll9PXfAf25M35TBw==,type:str]
+sops:
+    age:
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBJZ2FwekljWmtENkFNTHA1
+            cTRlMmtac05oYmZ5b01BQWp0TFVrd3F5eVNFCkNQVGwybENLSzhhNVpjR09jVUVE
+            OHk2Nlh5eTZYYzNtOXFvV2g4ZkpSTDQKLS0tIFc5akRKSG9DM0dlb2lJOUlDMlov
+            K0lteVFCazNNRjNBQzRlNmdweG41NWcKVBf3F+gsbRDDGA0U68PRcwjhYNXcktPp
+            L6F/BS5nsCcxMVBfhBhlVOfoIR381S88mmrUvouHEWGO+sYRFSKkkQ==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age1rp5qaut9v7lwrv5z3j5zwkrwr56j49unla054ntpm9qcrkeln4tsuzzzrs
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBLdDA2bExVams2TXVHMVRL
+            bi9ZdG03NFZZMFRXN1JjRm1VWDdEbFlZSUNVCmE2KytmRDJwR3c0L0NUYmlFOHYv
+            OW1PdSt2emJGVnBWZTdjSHZZSG9obVEKLS0tIDhlS3c2TWthTG5OUHU4aE04d0x0
+            V2JaNXc5QlNuYTVIczVqR3BVeW53aGsKJMhM1dXCRCviACphBkWDpSDdZIvH3Hs6
+            /qZ0x9+hmTMyCilTb3pnTNW0V8WhAdMjwSUkWBIaSko/NDhs7ogIRg==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age1k2e5cle465gaw404avc69j7st02234g2wsueuccc4tk5gdhg4d3sgww8q3
+    encrypted_regex: ^(data|stringData)$
+    lastmodified: "2026-12-09T01:11:20Z"
+    mac: ENC[AES256_GCM,data:b+/H2jeZIJMCZhC2vd8N5FrAXDsFLz87P1OFZR43HI1GZ9uKD6/wjy8DT6HPF1ojkZjSBd+7fRIDidfo6EsTqOiseOcRlMlUKMrlmPpfXMQJxiuT2B9k1MQ0n8KnI9LXw95nh2oASPng+SWdbky0gvkFFoIJVZiu8IQ0rtoiweE=,iv:DLsnLSOo+sQIgqPc0z7XDvabY9RkUKHn+uaRA0/vC7M=,tag:ns30ZHXsb+PPRMk4VikA3w==,type:str]
+    version: 3.13.3

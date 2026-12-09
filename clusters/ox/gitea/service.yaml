@@ -1,0 +1,28 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: gitea
+spec:
+  selector:
+    app.kubernetes.io/name: gitea
+  ports:
+    - name: http
+      port: 3000
+      targetPort: http
+---
+# Git over SSH: git@git.idjo.cc:<owner>/<repo>.git. nlb-public forwards port 22 to this
+# NodePort (infra repo: clouds/oci/loadbalancer.tf; keep the port in sync).
+apiVersion: v1
+kind: Service
+metadata:
+  name: gitea-ssh
+spec:
+  type: NodePort
+  externalTrafficPolicy: Local   # keep the client IP the NLB preserves
+  selector:
+    app.kubernetes.io/name: gitea
+  ports:
+    - name: ssh
+      port: 22
+      targetPort: ssh
+      nodePort: 30022

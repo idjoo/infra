@@ -5,6 +5,7 @@ resources:
   - tailscale
   - arr
   - homepage
+  - gitea
   - cnpg-system
   - databases
   - traefik

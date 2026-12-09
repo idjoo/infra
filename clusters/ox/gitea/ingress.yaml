@@ -1,0 +1,26 @@
+# https://git.idjo.cc through Traefik (nlb-public → NodePort 30443), certificate from Let's
+# Encrypt. Needs a DNS-only (unproxied) Cloudflare A record git.idjo.cc → 161.118.214.250, so
+# SSH on port 22 reaches the NLB too.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: gitea
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt
+spec:
+  ingressClassName: traefik
+  rules:
+    - host: git.idjo.cc
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: gitea
+                port:
+                  name: http
+  tls:
+    - hosts:
+        - git.idjo.cc
+      secretName: gitea-tls
