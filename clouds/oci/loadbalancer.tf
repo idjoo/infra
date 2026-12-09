@@ -1,21 +1,23 @@
 # Public front door for the ox cluster: one Network Load Balancer (Always Free) that
-# forwards 80/443/22 to Traefik's fixed NodePorts on dragon (clusters/ox/traefik). Traefik
+# forwards 80/443/22 to Traefik on dragon at 80/443/2222 (sshd keeps 22), the ports k3s's ServiceLB binds
+# for Traefik's LoadBalancer Service (clusters/ox/traefik). Traefik
 # routes by hostname, so every public app shares this one public IP. Port 22 is Gitea SSH
 # (git.idjo.cc), through Traefik's `ssh` entrypoint (clusters/ox/gitea/ingressroutetcp.yaml).
 #
-# Client source IPs are preserved, so Traefik sees real clients. That is why dragon's
-# subnet allows the NodePorts from anywhere (see sl-public in network.tf).
+# Client source IPs are preserved, so dragon's subnet allows these ports from anywhere (see
+# sl-public in network.tf). ServiceLB rewrites the source on its way to Traefik, so the
+# listeners also send the client IP in a PROXY protocol v2 header, which Traefik reads.
 #
 # dragon needs return routing for the NLB's health checks, which come from subnet-public, a
 # subnet that is directly connected on dragon's other VNIC (idjoo/dotfiles
 # modules/nixos/k3s/public-ingress.nix).
 
 locals {
-  # NodePorts on dragon. Keep in sync with clusters/ox/traefik/helmrelease.yaml.
+  # Ports on dragon. Keep in sync with clusters/ox/traefik/helmrelease.yaml (exposedPort).
   nlb_ports = {
-    http  = { listener = 80, node_port = 30080, target = "Traefik" }
-    https = { listener = 443, node_port = 30443, target = "Traefik" }
-    ssh   = { listener = 22, node_port = 30022, target = "Traefik" }
+    http  = { listener = 80, backend = 80, target = "Traefik" }
+    https = { listener = 443, backend = 443, target = "Traefik" }
+    ssh   = { listener = 22, backend = 2222, target = "Traefik" }
   }
 }
 
@@ -38,7 +40,7 @@ resource "oci_network_load_balancer_backend_set" "ox" {
 
   health_checker {
     protocol = "TCP"
-    port     = each.value.node_port
+    port     = each.value.backend
   }
 }
 
@@ -49,7 +51,7 @@ resource "oci_network_load_balancer_backend" "dragon" {
   backend_set_name         = oci_network_load_balancer_backend_set.ox[each.key].name
   name                     = "dragon-${each.key}"
   ip_address               = oci_core_instance.dragon.create_vnic_details[0].private_ip
-  port                     = each.value.node_port
+  port                     = each.value.backend
 }
 
 resource "oci_network_load_balancer_listener" "ox" {
@@ -60,6 +62,7 @@ resource "oci_network_load_balancer_listener" "ox" {
   default_backend_set_name = oci_network_load_balancer_backend_set.ox[each.key].name
   port                     = each.value.listener
   protocol                 = "TCP"
+  is_ppv2enabled           = true
 }
 
 # Only the NLB gets this group, so opening 80/443 here doesn't open them on dragon's
@@ -91,15 +94,15 @@ resource "oci_core_network_security_group_security_rule" "nlb_public_to_dragon" 
   for_each = local.nlb_ports
 
   network_security_group_id = oci_core_network_security_group.nlb_public.id
-  description               = "To ${each.value.target} ${each.key} NodePort on dragon"
+  description               = "To ${each.value.target} ${each.key} on dragon"
   direction                 = "EGRESS"
   protocol                  = "6"
   destination_type          = "CIDR_BLOCK"
   destination               = oci_core_subnet.private.cidr_block
   tcp_options {
     destination_port_range {
-      min = each.value.node_port
-      max = each.value.node_port
+      min = each.value.backend
+      max = each.value.backend
     }
   }
 }
