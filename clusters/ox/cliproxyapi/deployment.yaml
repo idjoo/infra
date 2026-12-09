@@ -17,6 +17,9 @@ spec:
       labels:
         app.kubernetes.io/name: cliproxyapi
     spec:
+      # The Services are named hub/cliproxyapi, so service links would inject HUB_PORT=tcp://…
+      # and break the hub, which reads HUB_PORT as its listen port.
+      enableServiceLinks: false
       securityContext:
         runAsUser: 1000
         runAsGroup: 100
@@ -66,6 +69,9 @@ spec:
       labels:
         app.kubernetes.io/name: hub
     spec:
+      # The Services are named hub/cliproxyapi, so service links would inject HUB_PORT=tcp://…
+      # and break the hub, which reads HUB_PORT as its listen port.
+      enableServiceLinks: false
       securityContext:
         runAsUser: 1000
         runAsGroup: 100
