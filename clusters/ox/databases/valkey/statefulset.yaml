@@ -2,6 +2,7 @@
 # Standalone, one pod. Each app takes its own DB number (list below) or key prefix.
 # The password is in valkey-auth.sops.yaml; apps keep a copy in their own Secret.
 #   db 0: tracearr
+#   db 1: gitea (cache, sessions, queues)
 # valkey-io/valkey-operator was skipped: it only does cluster mode, which breaks BullMQ
 # (Tracearr's queue) with CROSSSLOT errors.
 apiVersion: apps/v1

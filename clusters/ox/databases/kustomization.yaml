@@ -1,8 +1,9 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 # No `namespace:` here: postgres.yaml is a Flux Kustomization that lives in flux-system,
-# next to the sops-age key it decrypts with. valkey/ sets its own namespace.
+# next to the sops-age key it decrypts with. mysql/ and valkey/ set their own namespace.
 resources:
   - namespace.yaml
+  - mysql
   - valkey
   - postgres.yaml

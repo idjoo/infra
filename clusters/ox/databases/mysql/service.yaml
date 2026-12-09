@@ -1,0 +1,30 @@
+# Shared MySQL: the OCI HeatWave Always Free DB system `mysql-shared` (clouds/oci/mysql.tf) at
+# 10.0.0.20, outside the cluster. Apps use mysql.databases.svc.cluster.local:3306 with TLS
+# (the server requires it; its certificate is self-signed, so clients skip verification).
+# Admin login: mysql-admin.sops.yaml. Each app gets its own database and user:
+#   gitea
+apiVersion: v1
+kind: Service
+metadata:
+  name: mysql
+spec:
+  ports:
+    - name: mysql
+      port: 3306
+      targetPort: 3306
+---
+apiVersion: discovery.k8s.io/v1
+kind: EndpointSlice
+metadata:
+  name: mysql-1
+  labels:
+    kubernetes.io/service-name: mysql
+    endpointslice.kubernetes.io/managed-by: flux
+addressType: IPv4
+ports:
+  - name: mysql
+    port: 3306
+    protocol: TCP
+endpoints:
+  - addresses:
+      - 10.0.0.20

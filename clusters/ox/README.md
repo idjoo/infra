@@ -41,6 +41,9 @@ app manifests leave it out. A new folder must be added to the root `kustomizatio
   and a `Database`) plus a `<app>-credentials.sops.yaml`. For Redis, use the shared Valkey
   (`valkey.databases.svc.cluster.local:6379`) with the next free DB number listed in
   `databases/valkey/statefulset.yaml`.
+  For apps that only speak MySQL, use the shared MySQL (`mysql.databases.svc.cluster.local:3306`,
+  OCI HeatWave Always Free, TLS required): create a database and user with the admin login
+  in `databases/mysql/mysql-admin.sops.yaml` and list the app in `databases/mysql/service.yaml`.
 - **Secrets:** SOPS-encrypted `*.sops.yaml` files (see `/.sops.yaml`), which Flux decrypts
   with the cluster's age key. To edit one: `sops clusters/ox/<ns>/<name>.sops.yaml`.
 - **Images:** pinned as `tag@sha256:digest`.
