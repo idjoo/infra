@@ -1,0 +1,78 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: vaultwarden
+  labels:
+    app.kubernetes.io/name: vaultwarden
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: vaultwarden
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: vaultwarden
+    spec:
+      enableServiceLinks: false
+      securityContext:
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+      containers:
+        - name: vaultwarden
+          image: docker.io/vaultwarden/server:1.37.5@sha256:4fe17f415f90087377d37c755e0ea3cf189dcc6794e49cdd2a9adbb4937d9e1f
+          env:
+            - name: TZ
+              value: Asia/Jakarta
+            - name: ROCKET_PORT   # unprivileged, since the pod doesn't run as root
+              value: "8080"
+            - name: DOMAIN
+              value: https://vault.idjo.cc
+            - name: SIGNUPS_ALLOWED
+              value: "false"
+            - name: IP_HEADER   # Traefik sets it from the client IP the NLB preserves
+              value: X-Forwarded-For
+            - name: RSA_KEY_FILENAME   # reads /secrets/rsa_key.pem
+              value: /secrets/rsa_key
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: vaultwarden-env
+                  key: DATABASE_URL
+            - name: ADMIN_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: vaultwarden-env
+                  key: ADMIN_TOKEN
+          ports:
+            - name: http
+              containerPort: 8080
+          readinessProbe:
+            httpGet:
+              path: /alive
+              port: http
+          livenessProbe:
+            httpGet:
+              path: /alive
+              port: http
+            initialDelaySeconds: 30
+            periodSeconds: 30
+          volumeMounts:
+            - name: data
+              mountPath: /data
+            - name: rsa-key
+              mountPath: /secrets
+              readOnly: true
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: vaultwarden
+        - name: rsa-key
+          secret:
+            secretName: vaultwarden-env
+            items:
+              - key: rsa_key.pem
+                path: rsa_key.pem

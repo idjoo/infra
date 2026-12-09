@@ -6,6 +6,7 @@ resources:
   - arr
   - homepage
   - gitea
+  - vaultwarden
   - cnpg-system
   - databases
   - traefik

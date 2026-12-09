@@ -1,0 +1,13 @@
+# Vaultwarden: https://vault.idjo.cc (public through nlb-public). Moved off Cloud Run + Neon
+# (GCP idjo-project) on 2026-12-09. Vault data is the `vaultwarden` database on the shared
+# Postgres; the PVC only holds the icon cache and temp files.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: vaultwarden
+resources:
+  - namespace.yaml
+  - vaultwarden-env.sops.yaml
+  - pvc.yaml
+  - deployment.yaml
+  - service.yaml
+  - ingress.yaml

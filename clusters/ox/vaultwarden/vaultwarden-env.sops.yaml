@@ -1,0 +1,35 @@
+# DATABASE_URL (shared Postgres, see databases/postgres/vaultwarden.yaml), ADMIN_TOKEN (for
+# /admin) and the RSA key that signs login tokens, all carried over from Cloud Run.
+apiVersion: v1
+kind: Secret
+metadata:
+    name: vaultwarden-env
+type: Opaque
+stringData:
+    DATABASE_URL: ENC[AES256_GCM,data:yYiEFzqPqS8og+LnzijWd6UxDp2InYJhtleqKhLePDhdd899EHZW91cl61dloThLEdwomkKJJ6vVXWtULRMVkIE9oi6fBuKIVIRzIIU8fsL+RmhiQiWrKrVDtjnTyRdmCRzb7wnVlRQaNZ7D6ixYW0QflY9qYp9KgW6d9g==,iv:GtOlKIyi3VW9JPyJ14+N35h9AHGQJpB4CLAu5DFAKsE=,tag:gqhHYZ55w8Bgp+9i8FlGew==,type:str]
+    ADMIN_TOKEN: ENC[AES256_GCM,data:xR2y3SEAuggzekjd7kMB6pKPDJe5Z8mykBMl6W44+W+SM+/DFZDOa6+4HZJhaJ/cG/tW972U2GvrfBf/MwP1lH2YFd/AUh9bOrcHsqZRDhmiXzzkbN4UylUMMyYKih4HpQ==,iv:fKPtMMlK6z3H702byoQlfkT9teribD2fIO79PGlGM00=,tag:AekjM+eWBf7mUo/GDHyVLw==,type:str]
+    rsa_key.pem: ENC[AES256_GCM,data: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,iv:QO8c8nji3mYzpr+SQsXjbDeL8Kwb6wCAyuyDykRfpxo=,tag:lKLoFsRh88CAbqxRiUmg1w==,type:str]
+sops:
+    age:
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBRT2ZrakR0ZndGV0NaRlVw
+            QUhYejQrUWJrdDdTUXhjVFlhUDlLTnlLL1NVCnRKQUVtNk45c1RmeGZYRXV4cWN5
+            cXBHcjBlR3NxZXJWMEdIL0pqQ3BSbWcKLS0tIEdzV2RqYVdZT21pL3VIWjN5RHp5
+            cVQ3NisyUEZic2dPbndBcU4yT1MrYmcKVS3FB3rgSxv8qMfThT8OFjCQl0nnPyph
+            AKUFPZBwd/2IxHhHJiuyIuCMCXcaD16w6jCeURs/IoiqSQztWG7cNQ==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age1rp5qaut9v7lwrv5z3j5zwkrwr56j49unla054ntpm9qcrkeln4tsuzzzrs
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBFWUFoaExXQVVhTzdBOCtK
+            akQzVSt4Tnpta3haQU5UQ0JSTVZMNzNtdGxnCmNaQnYzNk5UanorWWl5MHZCQXF3
+            ZDhtNzFkVS83RldEaUthRkM5cXJJTk0KLS0tIFZRUVp1MUdUa3hlell5UzVPT1Vy
+            WkZhZDlhWHQvVmpZcjdQUEluRWxTYWsKeeDrxxYOVmc6YWpHK/Vx9fWmBd6b8FOV
+            84CiNgxqui5npKz7gUD6eu2g00/vWRIeaC6pmTJ3NWtyu2wm15Rveg==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age1k2e5cle465gaw404avc69j7st02234g2wsueuccc4tk5gdhg4d3sgww8q3
+    encrypted_regex: ^(data|stringData)$
+    lastmodified: "2026-12-09T01:56:52Z"
+    mac: ENC[AES256_GCM,data:SHIilMiuD4uex3PZ/emXJgHm1TaqrAO3gG9ajWm51NaYlAMHW0K15KYYpT9/apE6uryn7q2gI17/aXDpaHsolk5BTFhLQZL/yhEoxVG/bXXfLgslWr86saiFtNObt+p4MowfyVLnotm4DKo3anClm3QtSZVEB7ySYrnIu4YdlJ0=,iv:1Z73CNm17dfJlG2EIxLpA2AzYIyqJ09sRgscNnbvzZM=,tag:cs3u8yrCulGXErHBTqq3Tw==,type:str]
+    version: 3.13.3

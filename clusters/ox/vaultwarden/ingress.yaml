@@ -1,0 +1,25 @@
+# https://vault.idjo.cc through Traefik (nlb-public), certificate from Let's Encrypt.
+# DNS: DNS-only (unproxied) Cloudflare A record vault.idjo.cc → 161.118.214.250.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: vaultwarden
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt
+spec:
+  ingressClassName: traefik
+  rules:
+    - host: vault.idjo.cc
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: vaultwarden
+                port:
+                  name: http
+  tls:
+    - hosts:
+        - vault.idjo.cc
+      secretName: vaultwarden-tls
