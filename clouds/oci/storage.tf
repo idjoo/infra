@@ -19,7 +19,7 @@ resource "oci_objectstorage_namespace_metadata" "s3" {
 resource "oci_objectstorage_bucket" "gitea_packages" {
   compartment_id        = local.compartment_id
   namespace             = data.oci_objectstorage_namespace.ns.namespace
-  name                  = "gitea-packages"
+  name                  = "idjo-gitea"
   access_type           = "NoPublicAccess"
   storage_tier          = "Standard"
   auto_tiering          = "Disabled"
@@ -52,13 +52,13 @@ resource "oci_identity_user" "gitea_packages" {
   compartment_id = local.tenancy_id
   name           = "gitea-packages"
   email          = "gitea-packages@idjo.cc"
-  description    = "S3-compatible Object Storage user for Gitea packages (gitea-packages bucket only)"
+  description    = "S3-compatible Object Storage user for Gitea packages (idjo-gitea only)"
 }
 
 resource "oci_identity_group" "gitea_packages" {
   compartment_id = local.tenancy_id
   name           = "gitea-packages"
-  description    = "Access to the gitea-packages Object Storage bucket"
+  description    = "Access to the idjo-gitea Object Storage bucket"
 }
 
 resource "oci_identity_user_group_membership" "gitea_packages" {
@@ -69,7 +69,7 @@ resource "oci_identity_user_group_membership" "gitea_packages" {
 resource "oci_identity_policy" "gitea_packages" {
   compartment_id = local.compartment_id
   name           = "gitea-packages-storage"
-  description    = "Allow gitea-packages group and Object Storage lifecycle service to manage gitea-packages"
+  description    = "Allow gitea-packages group and Object Storage lifecycle service to manage idjo-gitea"
   statements = [
     "Allow group ${oci_identity_group.gitea_packages.name} to read buckets in compartment ${oci_identity_compartment.homelab.name} where target.bucket.name='${oci_objectstorage_bucket.gitea_packages.name}'",
     "Allow group ${oci_identity_group.gitea_packages.name} to manage objects in compartment ${oci_identity_compartment.homelab.name} where target.bucket.name='${oci_objectstorage_bucket.gitea_packages.name}'",
