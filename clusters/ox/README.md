@@ -25,6 +25,7 @@ the app has an official chart:
 | `gitea/`     | Gitea at git.idjo.cc (official Helm chart), the primary home of this repo   |
 | `vaultwarden/` | Vaultwarden at vault.idjo.cc                                              |
 | `artex/`     | ARTEX at artex.wyvern-vector.ts.net, its own Tailscale node out through Mullvad |
+| `cliproxyapi/` | CLIProxyAPI + its hub dashboard at hub.wyvern-vector.ts.net                |
 
 A namespace folder's `kustomization.yaml` sets `namespace:` for everything under it, so
 app manifests leave it out. A new folder must be added to the root `kustomization.yaml`.
