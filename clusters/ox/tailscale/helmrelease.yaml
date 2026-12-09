@@ -1,7 +1,8 @@
 # The Tailscale Kubernetes Operator (tailnet device `ox`):
 #   - Service  `type: LoadBalancer` + `loadBalancerClass: tailscale` → tailnet device
 #   - Ingress  `ingressClassName: tailscale` → https://<name>.wyvern-vector.ts.net
-#   - Funnel: add `tailscale.com/funnel: "true"` to a tailscale Ingress
+#   - Funnel: add `tailscale.com/funnel: "true"` to a tailscale Ingress *without* the
+#     proxy-group annotation (ProxyGroup Ingresses are Tailscale Services; no Funnel)
 #   - kubectl over the tailnet via its API server proxy: `tailscale configure kubeconfig ox`
 #
 # Tailnet prerequisites (see the tailscale-operator docs):
