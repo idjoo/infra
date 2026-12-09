@@ -70,7 +70,7 @@ spec:
               value: "true"
             # Webhooks may call public hosts plus Flux's in-cluster receiver (push-based sync
             # of idjo/infra; see clusters/ox/flux-system/receiver.yaml).
-            - name: GITEA__webhook__ALLOWED_HOST_LIST
+            - name: GITEA__security__ALLOWED_HOST_LIST
               value: external,webhook-receiver.flux-system.svc.cluster.local
             - name: GITEA__log__LEVEL
               value: Info
