@@ -44,16 +44,3 @@ resource "oci_core_instance" "dragon" {
     prevent_destroy = true
   }
 }
-
-# Secondary VNIC: public subnet with a public IP (Tailscale direct connections).
-resource "oci_core_vnic_attachment" "dragon_public" {
-  instance_id  = oci_core_instance.dragon.id
-  display_name = "vnicattachment20261204230702"
-
-  create_vnic_details {
-    subnet_id        = oci_core_subnet.public.id
-    display_name     = "vnic-public"
-    private_ip       = "10.0.1.15"
-    assign_public_ip = "true"
-  }
-}

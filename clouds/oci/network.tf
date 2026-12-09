@@ -51,7 +51,9 @@ resource "oci_core_route_table" "private" {
 
 # --- Security lists ---------------------------------------------------------
 
-# Attached to subnet-public (dragon's public VNIC).
+# Attached to subnet-public, which now holds only nlb-public (its own traffic rules are the
+# NSG in loadbalancer.tf). The name is historical: dragon used to have a public-IP VNIC here
+# for Tailscale direct connections.
 resource "oci_core_security_list" "tailscale" {
   compartment_id = local.compartment_id
   vcn_id         = oci_core_vcn.homelab.id
@@ -60,28 +62,6 @@ resource "oci_core_security_list" "tailscale" {
   egress_security_rules {
     destination = "0.0.0.0/0"
     protocol    = "all"
-  }
-
-  ingress_security_rules {
-    description = "Tailscale direct"
-    protocol    = "17" # UDP
-    source      = "0.0.0.0/0"
-    udp_options {
-      min = 41641
-      max = 41641
-    }
-  }
-
-  # Static endpoints of the ox ingress ProxyGroup (one NodePort per replica; see
-  # clusters/ox/tailscale/proxyclass.yaml), so tailnet clients reach it directly, not via DERP.
-  ingress_security_rules {
-    description = "Tailscale direct (ox ingress proxies)"
-    protocol    = "17" # UDP
-    source      = "0.0.0.0/0"
-    udp_options {
-      min = 30641
-      max = 30642
-    }
   }
 
   # ICMP type 3 code 4: path MTU discovery

@@ -7,10 +7,6 @@
 # Client source IPs are preserved, so dragon's subnet allows these ports from anywhere (see
 # sl-public in network.tf). ServiceLB rewrites the source on its way to Traefik, so the
 # listeners also send the client IP in a PROXY protocol v2 header, which Traefik reads.
-#
-# dragon needs return routing for the NLB's health checks, which come from subnet-public, a
-# subnet that is directly connected on dragon's other VNIC (idjoo/dotfiles
-# modules/nixos/k3s/public-ingress.nix).
 
 locals {
   # Ports on dragon. Keep in sync with clusters/ox/traefik/helmrelease.yaml (exposedPort).
@@ -65,8 +61,8 @@ resource "oci_network_load_balancer_listener" "ox" {
   is_ppv2enabled           = true
 }
 
-# Only the NLB gets this group, so opening 80/443 here doesn't open them on dragon's
-# public VNIC, which shares subnet-public.
+# The NLB's own rules, kept apart from sl-tailscale (subnet-public's list) so they only
+# ever apply to the NLB.
 resource "oci_core_network_security_group" "nlb_public" {
   compartment_id = local.compartment_id
   vcn_id         = oci_core_vcn.homelab.id
