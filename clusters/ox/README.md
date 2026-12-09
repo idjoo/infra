@@ -9,7 +9,8 @@ SOPS age key) come from NixOS, in `idjoo/dotfiles` → `modules/nixos/k3s/flux.n
 
 ## Layout
 
-One folder per namespace, plain manifests organised with Kustomize:
+One folder per namespace, organised with Kustomize: plain manifests, or a HelmRelease where
+the app has an official chart:
 
 | Folder       | What                                                                        |
 |--------------|-----------------------------------------------------------------------------|
@@ -21,6 +22,8 @@ One folder per namespace, plain manifests organised with Kustomize:
 | `databases/` | The shared PostgreSQL (`postgres/`, CNPG + TimescaleDB) and Valkey (`valkey/`) |
 | `traefik/`   | Public ingress controller behind the OCI load balancer `nlb-public`         |
 | `cert-manager/` | Let's Encrypt certificates for public Ingresses (`issuers/` holds the ClusterIssuers) |
+| `gitea/`     | Gitea at git.idjo.cc (official Helm chart), the primary home of this repo   |
+| `vaultwarden/` | Vaultwarden at vault.idjo.cc                                              |
 
 A namespace folder's `kustomization.yaml` sets `namespace:` for everything under it, so
 app manifests leave it out. A new folder must be added to the root `kustomization.yaml`.
@@ -36,6 +39,8 @@ app manifests leave it out. A new folder must be added to the root `kustomizatio
   OCI Network Load Balancer `nlb-public` (161.118.214.250, `clouds/oci/loadbalancer.tf`)
   forwards 80/443 to Traefik's NodePorts 30080/30443; point a DNS-only (unproxied)
   Cloudflare record at it. Use Tailscale Funnel instead for quick, temporary sharing.
+  Raw TCP (Gitea SSH on port 22) goes through a dedicated Traefik entrypoint and an
+  `IngressRouteTCP`, as in `gitea/ingressroutetcp.yaml`.
 - **Databases:** never run a per-app database. Use the shared PostgreSQL
   (`pg-rw.databases.svc.cluster.local:5432`): add `databases/postgres/<app>.yaml` (a `DatabaseRole`
   and a `Database`) plus a `<app>-credentials.sops.yaml`. For Redis, use the shared Valkey
