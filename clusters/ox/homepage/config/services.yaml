@@ -98,6 +98,7 @@
     - ARTEX:
         icon: mdi-shield-search
         href: https://artex.wyvern-vector.ts.net
+        siteMonitor: http://artex.artex.svc.cluster.local:8787
     - MausBot:
         icon: mdi-robot
         href: https://maus.wyvern-vector.ts.net
