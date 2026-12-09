@@ -1,0 +1,42 @@
+# ARTEX (namespace artex): postgresql://artex:<password>@10.43.54.32:5432/artex
+# Password: artex-credentials.sops.yaml (artex/artex-env.sops.yaml holds the same one as
+# ARTEX_PG_PASSWORD). Restored from the Komodo stack's postgres:16 volume on 2026-12-09.
+apiVersion: postgresql.cnpg.io/v1
+kind: DatabaseRole
+metadata:
+  name: artex
+spec:
+  cluster:
+    name: pg
+  name: artex
+  login: true
+  passwordSecret:
+    name: artex-credentials
+---
+apiVersion: postgresql.cnpg.io/v1
+kind: Database
+metadata:
+  name: artex
+spec:
+  cluster:
+    name: pg
+  name: artex
+  owner: artex
+  databaseReclaimPolicy: retain
+---
+# The primary at a fixed ClusterIP, for ARTEX only. Its pod routes everything except this one
+# address into the Mullvad tunnel and uses public DNS, so it can't look up pg-rw by name and
+# needs an address that never changes (pg-rw's would, if CNPG ever recreated it).
+apiVersion: v1
+kind: Service
+metadata:
+  name: pg-artex
+spec:
+  clusterIP: 10.43.54.32
+  selector:
+    cnpg.io/cluster: pg
+    cnpg.io/instanceRole: primary
+  ports:
+    - name: postgres
+      port: 5432
+      targetPort: 5432
