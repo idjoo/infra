@@ -90,8 +90,7 @@ spec:
               mountPath: /var/lib/tailscale
       containers:
         - name: artex
-          image: docker.io/library/artex:b8cd251   # local build, see kustomization.yaml
-          imagePullPolicy: Never
+          image: git.idjo.cc/idjo/artex:210a97c@sha256:a8123eabccf9e889f62192deadea8478ff54dbccb9011eb4b988aa370863aa6f
           securityContext:
             # ARTEX runs as root and drops agent processes to an unprivileged executor uid;
             # no setuid path back to root (compose's no-new-privileges).
