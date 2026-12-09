@@ -1,3 +1,5 @@
+# Gitea's data, mounted at /data in the chart's layout: gitea/conf/app.ini,
+# git/gitea-repositories, lfs, avatars, attachments, ssh (host keys Flux trusts), and so on.
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:

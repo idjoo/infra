@@ -1,0 +1,10 @@
+# The official Gitea chart (https://gitea.com/gitea/helm-gitea), published as an OCI artifact.
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: OCIRepository
+metadata:
+  name: gitea
+spec:
+  url: oci://docker.gitea.com/charts/gitea
+  ref:
+    tag: 12.7.0
+  interval: 24h

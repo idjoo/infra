@@ -1,0 +1,124 @@
+# Gitea from the official chart, without its bundled databases: the database is `gitea` on
+# the shared MySQL (OCI HeatWave), and cache, sessions and queues use Valkey db 1 (both in
+# clusters/ox/databases). Non-secret settings are in `gitea.config` below. Passwords, Valkey
+# URLs and Gitea's own keys come from the gitea-env Secret through additionalConfigFromEnvs.
+#
+# The init containers write app.ini on the PVC (/data/gitea/conf/app.ini) from these values
+# on every start. Once app.ini exists, they never overwrite SECRET_KEY, INTERNAL_TOKEN,
+# JWT_SECRET or LFS_JWT_SECRET.
+#
+# Services: gitea-http (web, behind the Ingress) and gitea-ssh (port 22). Both are ClusterIP.
+# Public SSH comes in through Traefik (ingressroutetcp.yaml), and Flux clones
+# ssh://git@gitea-ssh.gitea.svc.cluster.local/idjo/infra directly.
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: gitea
+spec:
+  interval: 1h
+  chartRef:
+    kind: OCIRepository
+    name: gitea
+  install:
+    remediation:
+      retries: 3
+  upgrade:
+    remediation:
+      retries: 3
+  values:
+    image:
+      tag: 1.27.3
+      rootless: true
+      digest: sha256:1c17ecaead42eb3b5391553d8708103a4beb0e86edf5b9ebc1eb269c318845f2
+    # One replica on a ReadWriteOnce volume: stop the old pod before starting the new one.
+    strategy:
+      type: Recreate
+    deployment:
+      env:
+        - name: TZ
+          value: Asia/Jakarta
+    persistence:
+      create: false
+      claimName: gitea   # pvc.yaml
+    service:
+      http:
+        clusterIP: ""
+      ssh:
+        clusterIP: ""   # a real ClusterIP, so port 22 maps to the pod's 2222
+    ingress:
+      enabled: true
+      className: traefik
+      annotations:
+        cert-manager.io/cluster-issuer: letsencrypt
+      hosts:
+        - host: git.idjo.cc
+          paths:
+            - path: /
+              pathType: Prefix
+      tls:
+        - hosts:
+            - git.idjo.cc
+          secretName: gitea-tls
+    # The chart's bundled databases are off; Gitea uses the shared ones.
+    valkey-cluster:
+      enabled: false
+    valkey:
+      enabled: false
+    postgresql:
+      enabled: false
+    postgresql-ha:
+      enabled: false
+    gitea:
+      # Don't create the chart's default admin (gitea_admin). Accounts already live in MySQL.
+      admin:
+        username: ""
+        password: ""
+      config:
+        server:
+          DOMAIN: git.idjo.cc
+          ROOT_URL: https://git.idjo.cc/
+          SSH_DOMAIN: git.idjo.cc
+          SSH_PORT: 22
+          SSH_LISTEN_PORT: 2222
+          START_SSH_SERVER: true
+          LFS_START_SERVER: true
+        database:
+          DB_TYPE: mysql
+          HOST: mysql.databases.svc.cluster.local:3306
+          NAME: gitea
+          USER: gitea
+          SSL_MODE: skip-verify   # TLS without verifying OCI's self-signed cert
+          CHARSET: utf8mb4
+        cache:
+          ADAPTER: redis
+        session:
+          PROVIDER: redis
+        queue:
+          TYPE: redis
+        indexer:
+          ISSUE_INDEXER_TYPE: bleve
+        service:
+          DISABLE_REGISTRATION: true
+        security:
+          # Webhooks may call public hosts plus Flux's in-cluster receiver (push-based sync
+          # of idjo/infra; see clusters/ox/flux-system/receiver.yaml).
+          ALLOWED_HOST_LIST: external,webhook-receiver.flux-system.svc.cluster.local
+        log:
+          LEVEL: Info
+      additionalConfigFromEnvs:
+        - name: GITEA__DATABASE__PASSWD
+          valueFrom: {secretKeyRef: {name: gitea-env, key: GITEA__database__PASSWD}}
+        - name: GITEA__CACHE__HOST
+          valueFrom: {secretKeyRef: {name: gitea-env, key: GITEA__cache__HOST}}
+        - name: GITEA__SESSION__PROVIDER_CONFIG
+          valueFrom: {secretKeyRef: {name: gitea-env, key: GITEA__session__PROVIDER_CONFIG}}
+        - name: GITEA__QUEUE__CONN_STR
+          valueFrom: {secretKeyRef: {name: gitea-env, key: GITEA__queue__CONN_STR}}
+        - name: GITEA__SECURITY__SECRET_KEY
+          valueFrom: {secretKeyRef: {name: gitea-env, key: GITEA__security__SECRET_KEY}}
+        - name: GITEA__SECURITY__INTERNAL_TOKEN
+          valueFrom: {secretKeyRef: {name: gitea-env, key: GITEA__security__INTERNAL_TOKEN}}
+        - name: GITEA__OAUTH2__JWT_SECRET
+          valueFrom: {secretKeyRef: {name: gitea-env, key: GITEA__oauth2__JWT_SECRET}}
+        - name: GITEA__SERVER__LFS_JWT_SECRET
+          valueFrom: {secretKeyRef: {name: gitea-env, key: GITEA__server__LFS_JWT_SECRET}}
