@@ -1,0 +1,31 @@
+apiVersion: v1
+kind: Secret
+metadata:
+    name: artex-env
+type: Opaque
+stringData:
+    ARTEX_PG_PASSWORD: ENC[AES256_GCM,data:UNeNegWrownGqdXCdVwIi5MqYTYLhrs=,iv:lvYcaD7BFEW+6Aonhe7eheahGmdjVTNu800YjrRvqbg=,tag:xrqEUp115YmNBp14+dmGFQ==,type:str]
+sops:
+    age:
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSAzRkFmc09iY3FJSkNNUFlD
+            OTVzZDNqMldObjJvNkpjUkgyZUlvaExFUTJnClZJU0YrTS9TQlpmTmcxZzRIV0t4
+            eFZsZnNIZ0NLQ1dBZ3R2eUw1RGhYU3MKLS0tIFZxU3RiVURVclhGNDMxNkExQlJP
+            NnFkOGJIUHJTRXh1RFBieUdLdUdKVmMKZLD6Vk2OeZ4zZzxvJTV2QdGO/5vruUQx
+            nXrhKdjXEoKx3A23/o51rcvruoWx49kjXJ2VglSKvqYQRk+AtAJepQ==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age1rp5qaut9v7lwrv5z3j5zwkrwr56j49unla054ntpm9qcrkeln4tsuzzzrs
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBXMTlTYnNrVFJIVWZRYlZP
+            YWhWZW5iY2pqbVFNUi9rTGZmc1VWWGNLNzN3ClZjanM0NGtINFEyV1pUbVhtSHBE
+            YzhtbUN1ZnMyVzgrQWRXbEMzcVUrR1UKLS0tIG84TkJOU3FPTkdFeGhlQXhlQXpG
+            dmZablF1NnltYUJYTFdUM2hpZTA4SjAKi5188goYF3Z54c16NbKLjtk7COWZWRIi
+            96BQikhLBNx3B6H3QDNda/zDu+VMv1v4zRl5XXWtOdOvTP24S75H9A==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age1k2e5cle465gaw404avc69j7st02234g2wsueuccc4tk5gdhg4d3sgww8q3
+    encrypted_regex: ^(data|stringData)$
+    lastmodified: "2026-12-09T08:53:20Z"
+    mac: ENC[AES256_GCM,data:MnMC6vH661bcHILXHwJLaBi/WCIP6Nnd8ZOeu88FGELt77ICTu244kYdboPOFfmLSV6ykoTKRyV9JkYkR6jghzDFYiQkMbD9VEecxzuVjvtnAW+1sHd7AAapRlw8xCcq+aAyspO1H1PmxCn2FJNgW4DNyPVpYtEEe78tcGDtYfw=,iv:KyG72V2O5Jm0+YPNb/Tg3oKYbYKZc3RsjntzQ0VKFic=,tag:UpGskd7m6bFBHrrW8oR0+A==,type:str]
+    version: 3.13.3

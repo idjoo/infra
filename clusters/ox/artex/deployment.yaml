@@ -1,0 +1,147 @@
+# ARTEX, with all of its outbound traffic sent out over Mullvad.
+#
+# The tailscale sidecar makes this pod its own Tailscale node, dragon-artex (tag:artex), whose
+# only route out is the Mullvad exit node sg-sin-wg-001 (100.110.81.102). The tailnet policy
+# gives tag:artex the Mullvad attr and internet only, no tailnet access. Dragon itself must NOT
+# use Mullvad (Real-Debrid blocks VPN IPs), which is why this is a separate node. Node state
+# lives in /var/lib/stacks/artex/vpn.
+# To re-create the node: put a one-time, pre-approved tag:artex auth key in vpn/authkey and set
+# TS_AUTHKEY=file:/var/lib/tailscale/authkey, deploy, then remove both again (a missing key file
+# makes `tailscale up` fail on every restart).
+#
+# Kill switch: before tailscaled starts, OUTPUT drops everything except loopback, tailscale0,
+# tailscaled's own packets (fwmark 0x80000), replies on established connections (the tailnet
+# ingress and kubelet probes come in from this node's pod subnet), and Postgres. If the tunnel
+# is down ARTEX has no internet instead of scanning from dragon's address, and agents can't
+# reach any other pod or Service in the cluster.
+# Postgres is the fixed ClusterIP of databases/pg-artex. An `ip rule` ahead of tailscale's
+# (5210+) keeps it out of the tunnel: with an exit node on, every address outside the pod's own
+# subnet, ClusterIPs and the cluster DNS included, is routed to Mullvad. That is also why DNS
+# goes to public resolvers through the tunnel, which keeps target lookups from leaking.
+# Check the VPN: kubectl -n artex exec deploy/artex -c artex -- curl -s https://am.i.mullvad.net/json
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: artex
+  labels:
+    app.kubernetes.io/name: artex
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate   # one dragon-artex node, one data dir
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: artex
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: artex
+    spec:
+      enableServiceLinks: false
+      automountServiceAccountToken: false   # agents run shell commands; no API token for them
+      dnsPolicy: None
+      dnsConfig:
+        nameservers:
+          - 1.1.1.1
+          - 9.9.9.9
+      initContainers:
+        - name: tailscale   # native sidecar: starts first and runs for the pod's lifetime
+          image: tailscale/tailscale:v1.106.4@sha256:f35eb2bb8142b452a8f3bd04b163406200c3a28cb11437b539efdec9bad23a9c
+          restartPolicy: Always
+          command:
+            - /bin/sh
+            - -euc
+            - |
+              pg=10.43.54.32
+              for t in iptables-nft ip6tables-nft; do
+                $t -F OUTPUT   # a sidecar restart keeps the pod's netns and its old rules
+                $t -A OUTPUT -o lo -j ACCEPT
+                $t -A OUTPUT -o tailscale0 -j ACCEPT
+                $t -A OUTPUT -m mark --mark 0x80000/0xff0000 -j ACCEPT
+                $t -A OUTPUT -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
+                $t -P OUTPUT DROP
+              done
+              iptables-nft -A OUTPUT -d "$pg" -p tcp --dport 5432 -j ACCEPT
+              ip rule del to "$pg" lookup main priority 5000 2>/dev/null || true
+              ip rule add to "$pg" lookup main priority 5000
+              exec /usr/local/bin/containerboot
+          env:
+            - name: TS_HOSTNAME
+              value: dragon-artex
+            - name: TS_AUTHKEY   # first login only; removed right after
+              value: file:/var/lib/tailscale/authkey
+            - name: TS_STATE_DIR
+              value: /var/lib/tailscale
+            - name: TS_KUBE_SECRET   # empty: keep state in TS_STATE_DIR, not a Kubernetes Secret
+              value: ""
+            - name: TS_USERSPACE
+              value: "false"
+            - name: TS_DEBUG_FIREWALL_MODE
+              value: nftables   # dragon has no legacy iptables filter table
+            - name: TS_EXTRA_ARGS
+              value: --advertise-tags=tag:artex --exit-node=100.110.81.102 --exit-node-allow-lan-access
+          securityContext:
+            privileged: true   # kernel-mode tailscale needs /dev/net/tun and NET_ADMIN
+          startupProbe:   # hold ARTEX back until the node is up
+            exec:
+              command: ["tailscale", "--socket=/tmp/tailscaled.sock", "ip", "-4"]
+            periodSeconds: 2
+            failureThreshold: 60
+          volumeMounts:
+            - name: vpn
+              mountPath: /var/lib/tailscale
+      containers:
+        - name: artex
+          image: docker.io/library/artex:b8cd251   # local build, see kustomization.yaml
+          imagePullPolicy: Never
+          securityContext:
+            # ARTEX runs as root and drops agent processes to an unprivileged executor uid;
+            # no setuid path back to root (compose's no-new-privileges).
+            allowPrivilegeEscalation: false
+          envFrom:
+            - secretRef:
+                name: artex-env   # ARTEX_PG_PASSWORD; LLM keys live in ARTEX's own settings
+          env:
+            - name: ARTEX_PG_HOST
+              value: 10.43.54.32   # databases/pg-artex
+            - name: ARTEX_PG_PORT
+              value: "5432"
+            - name: ARTEX_PG_USER
+              value: artex
+            - name: ARTEX_PG_DBNAME
+              value: artex
+            - name: ARTEX_PG_SSLMODE
+              value: disable
+            - name: ARTEX_JWT_KEY_DIR
+              value: /app/keys
+          ports:
+            - name: http
+              containerPort: 8787
+          readinessProbe:
+            tcpSocket:
+              port: http
+            periodSeconds: 10
+          volumeMounts:
+            - name: data
+              mountPath: /app/data
+            - name: keys
+              mountPath: /app/keys
+            - name: skills   # read from the source checkout, so edits need no image rebuild
+              mountPath: /app/skills
+      volumes:
+        - name: vpn
+          hostPath:
+            path: /var/lib/stacks/artex/vpn
+            type: Directory
+        - name: data
+          hostPath:
+            path: /var/lib/stacks/artex/data
+            type: Directory
+        - name: keys
+          hostPath:
+            path: /var/lib/stacks/artex/keys
+            type: Directory
+        - name: skills
+          hostPath:
+            path: /home/idjo/documents/artex/skills
+            type: Directory

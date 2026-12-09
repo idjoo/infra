@@ -1,0 +1,21 @@
+# ARTEX autonomous pentest platform: https://artex.wyvern-vector.ts.net (tailnet only).
+# Moved off the Komodo stack (stacks/artex) on 2026-12-09. Data is the `artex` database on the
+# shared Postgres plus hostPath state in /var/lib/stacks/artex; all of its outbound traffic
+# leaves through Mullvad (see deployment.yaml).
+#
+# The image is built locally from /home/idjo/documents/artex and imported into k3s's containerd
+# (there is no registry). To upgrade: check out the new commit, then on dragon
+#   docker build --build-arg ARTEX_VERSION=<sha> -t docker.io/library/artex:<sha> ~/documents/artex
+#   docker save docker.io/library/artex:<sha> | sudo k3s ctr -n k8s.io images import -
+#   sudo k3s ctr -n k8s.io images label docker.io/library/artex:<sha> io.cri-containerd.pinned=pinned
+# and bump the tag in deployment.yaml. Pinned images survive kubelet image GC; unpin and
+# `k3s ctr -n k8s.io images rm` the old tag afterwards.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: artex
+resources:
+  - namespace.yaml
+  - artex-env.sops.yaml
+  - deployment.yaml
+  - service.yaml
+  - ingress.yaml

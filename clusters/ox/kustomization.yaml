@@ -7,6 +7,7 @@ resources:
   - homepage
   - gitea
   - vaultwarden
+  - artex
   - cnpg-system
   - databases
   - traefik
