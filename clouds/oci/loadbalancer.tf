@@ -1,7 +1,7 @@
 # Public front door for the ox cluster: one Network Load Balancer (Always Free) that
-# forwards 80/443 to Traefik's fixed NodePorts on dragon (clusters/ox/traefik). Traefik
-# routes by hostname, so every public app shares this one public IP. Port 22 is Gitea's SSH
-# (git.idjo.cc), straight to its NodePort (clusters/ox/gitea/service.yaml).
+# forwards 80/443/22 to Traefik's fixed NodePorts on dragon (clusters/ox/traefik). Traefik
+# routes by hostname, so every public app shares this one public IP. Port 22 is Gitea SSH
+# (git.idjo.cc), through Traefik's `ssh` entrypoint (clusters/ox/gitea/ingressroutetcp.yaml).
 #
 # Client source IPs are preserved, so Traefik sees real clients. That is why dragon's
 # subnet allows the NodePorts from anywhere (see sl-public in network.tf).
@@ -11,12 +11,11 @@
 # modules/nixos/k3s/public-ingress.nix).
 
 locals {
-  # NodePorts on dragon. Keep in sync with clusters/ox/traefik/helmrelease.yaml and
-  # clusters/ox/gitea/service.yaml.
+  # NodePorts on dragon. Keep in sync with clusters/ox/traefik/helmrelease.yaml.
   nlb_ports = {
     http  = { listener = 80, node_port = 30080, target = "Traefik" }
     https = { listener = 443, node_port = 30443, target = "Traefik" }
-    ssh   = { listener = 22, node_port = 30022, target = "Gitea" }
+    ssh   = { listener = 22, node_port = 30022, target = "Traefik" }
   }
 }
 
