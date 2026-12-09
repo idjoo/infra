@@ -3,7 +3,7 @@
 #
 # The sync needs two Secrets that can't come from this repo, because Flux needs them to read
 # it. Both are rendered on dragon by sops-nix (idjoo/dotfiles modules/nixos/k3s/flux.nix):
-#   - flux-system: the read-only deploy key `flux-ox`
+#   - flux-system: the read-only deploy key `flux-ox` (on Gitea and GitHub) and known_hosts
 #   - sops-age: the cluster's age key, which decrypts the *.sops.yaml files here
 apiVersion: fluxcd.controlplane.io/v1
 kind: FluxInstance
@@ -30,11 +30,14 @@ spec:
   wait: true
   sync:
     kind: GitRepository
-    url: ssh://git@github.com/idjoo/infra
+    # Gitea over in-cluster SSH. Pushes trigger a fetch through the gitea Receiver
+    # (receiver.yaml), so the interval is only a fallback for a missed webhook.
+    # If Gitea is down: set url to ssh://git@github.com/idjoo/infra (Gitea's push mirror).
+    url: ssh://git@gitea-ssh.gitea.svc.cluster.local/idjo/infra
     ref: refs/heads/master
     path: clusters/ox
     pullSecret: flux-system
-    interval: 1m
+    interval: 1h
   kustomize:
     patches:
       # The operator generates the sync Kustomization; this adds SOPS decryption.
