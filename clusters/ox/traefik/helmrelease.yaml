@@ -1,4 +1,4 @@
-# Public ingress: the OCI Network Load Balancer nlb-public (161.118.214.250) forwards 80/443
+# Public ingress: the OCI Network Load Balancer nlb-public (161.118.214.250) forwards 80/443/22
 # to the fixed NodePorts below (infra repo: clouds/oci/loadbalancer.tf). Only Ingresses with
 # `ingressClassName: traefik` are served; tailnet-only apps keep the tailscale class.
 # Replies to the NLB need return routing on dragon (idjoo/dotfiles modules/nixos/k3s/public-ingress.nix).
@@ -56,3 +56,11 @@ spec:
               permanent: true
       websecure:
         nodePort: 30443
+      # Gitea SSH (git@git.idjo.cc): routed by clusters/ox/gitea/ingressroutetcp.yaml.
+      ssh:
+        port: 2222
+        exposedPort: 22
+        expose:
+          default: true
+        protocol: TCP
+        nodePort: 30022
