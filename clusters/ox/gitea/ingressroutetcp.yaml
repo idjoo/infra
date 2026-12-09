@@ -1,4 +1,4 @@
-# git@git.idjo.cc: nlb-public:22 → Traefik's `ssh` entrypoint (NodePort 30022, see
+# git@git.idjo.cc: nlb-public:22 → dragon:2222, Traefik's `ssh` entrypoint (see
 # clusters/ox/traefik/helmrelease.yaml) → gitea-ssh. SSH has no SNI, so the entrypoint is
 # Gitea's alone and the route matches everything.
 apiVersion: traefik.io/v1alpha1

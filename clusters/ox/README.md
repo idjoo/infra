@@ -37,13 +37,13 @@ app manifests leave it out. A new folder must be added to the root `kustomizatio
 - **Reaching an app from the internet:** an `Ingress` with `ingressClassName: traefik`,
   the annotation `cert-manager.io/cluster-issuer: letsencrypt` and a `tls:` block. The
   OCI Network Load Balancer `nlb-public` (161.118.214.250, `clouds/oci/loadbalancer.tf`)
-  forwards 80/443 to Traefik's NodePorts 30080/30443; point a DNS-only (unproxied)
-  Cloudflare record at it. Use Tailscale Funnel instead for quick, temporary sharing.
+  forwards 80/443 to Traefik, which k3s's ServiceLB serves on dragon's ports 80/443; point
+  a DNS-only (unproxied) Cloudflare record at it. Use Tailscale Funnel instead for quick, temporary sharing.
   Raw TCP (Gitea SSH on port 22) goes through a dedicated Traefik entrypoint and an
   `IngressRouteTCP`, as in `gitea/ingressroutetcp.yaml`.
-- **Service types:** ClusterIP only. NodePort is reserved for what has to be reached on
-  dragon itself: Traefik's entrypoints (the NLB's only backend) and the Tailscale proxies'
-  direct-connection ports. A new public port becomes a Traefik entrypoint, not an app NodePort.
+- **Service types:** ClusterIP only. Traefik is the one LoadBalancer Service (served by
+  ServiceLB, no NodePorts); NodePort is only for the Tailscale proxies' direct-connection
+  ports. A new public port becomes a Traefik entrypoint, not an app NodePort.
 - **Databases:** never run a per-app database. Use the shared PostgreSQL
   (`pg-rw.databases.svc.cluster.local:5432`): add `databases/postgres/<app>.yaml` (a `DatabaseRole`
   and a `Database`) plus a `<app>-credentials.sops.yaml`. For Redis, use the shared Valkey
