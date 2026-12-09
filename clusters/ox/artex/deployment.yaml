@@ -68,8 +68,6 @@ spec:
           env:
             - name: TS_HOSTNAME
               value: dragon-artex
-            - name: TS_AUTHKEY   # first login only; removed right after
-              value: file:/var/lib/tailscale/authkey
             - name: TS_STATE_DIR
               value: /var/lib/tailscale
             - name: TS_KUBE_SECRET   # empty: keep state in TS_STATE_DIR, not a Kubernetes Secret
