@@ -23,6 +23,25 @@ resource "oci_core_nat_gateway" "main" {
   public_ip_id   = "ocid1.publicip.oc1.ap-singapore-1.aaaaaaaautrtpseaefea3nnvl24eomgfim57qg3upir7kgdtdlecpkokeixq"
 }
 
+# Private path to OCI services (Object Storage, etc.) so dragon reaches them inside Oracle's
+# network instead of hairpinning through the NAT gateway.
+data "oci_core_services" "osn" {
+  filter {
+    name   = "cidr_block"
+    values = ["all-sin-services-in-oracle-services-network"]
+  }
+}
+
+resource "oci_core_service_gateway" "main" {
+  compartment_id = local.compartment_id
+  vcn_id         = oci_core_vcn.homelab.id
+  display_name   = "sgw-main"
+
+  services {
+    service_id = data.oci_core_services.osn.services[0].id
+  }
+}
+
 # --- Route tables -----------------------------------------------------------
 
 resource "oci_core_route_table" "public" {
@@ -46,6 +65,12 @@ resource "oci_core_route_table" "private" {
     destination       = "0.0.0.0/0"
     destination_type  = "CIDR_BLOCK"
     network_entity_id = oci_core_nat_gateway.main.id
+  }
+
+  route_rules {
+    destination       = data.oci_core_services.osn.services[0].cidr_block
+    destination_type  = "SERVICE_CIDR_BLOCK"
+    network_entity_id = oci_core_service_gateway.main.id
   }
 }
 
