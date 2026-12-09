@@ -52,8 +52,8 @@ spec:
       dind:
         enabled: false
       runner:
-        tag: 5.2.3
-        digest: sha256:29aebfb521b00b9c10b6f13ca70b776d1f8f77be8f24d8ce78ed75c5252320bf
+        tag: 6.2.0   # newer than the chart default; 6.x added kubernetes.transfer
+        digest: sha256:925419dcd27524bcd461bb8c8de7dfca5a8bcd9762c61d4135a64d97c848291c
         resources:
           requests: {cpu: 20m, memory: 32Mi}
           limits: {memory: 512Mi}
