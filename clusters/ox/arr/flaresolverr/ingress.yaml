@@ -1,4 +1,5 @@
 # https://flaresolverr.wyvern-vector.ts.net (Tailscale Service svc:flaresolverr)
+# Funnel: public, and FlareSolverr has no auth — anyone with the URL can use it.
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
@@ -6,6 +7,7 @@ metadata:
   annotations:
     tailscale.com/proxy-group: ingress
     tailscale.com/tags: tag:server
+    tailscale.com/funnel: "true"
 spec:
   ingressClassName: tailscale
   defaultBackend:
