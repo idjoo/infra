@@ -115,6 +115,7 @@
     - CLIProxyAPI hub:
         icon: mdi-swap-horizontal
         href: https://hub.wyvern-vector.ts.net
+        siteMonitor: http://hub.cliproxyapi.svc.cluster.local:8320
     - Tailscale:
         icon: tailscale-light.png
         href: https://login.tailscale.com/admin/machines
