@@ -97,6 +97,19 @@ spec:
           TYPE: redis
         indexer:
           ISSUE_INDEXER_TYPE: bleve
+        packages:
+          # Store package blobs (container layers, etc.) in OCI Object Storage instead of
+          # dragon's local PVC (clouds/oci/storage.tf). Credentials come from gitea-env.
+          ENABLED: true
+          STORAGE_TYPE: minio
+          MINIO_ENDPOINT: aximzhlt56zn.compat.objectstorage.ap-singapore-1.oraclecloud.com
+          MINIO_BUCKET: gitea-packages
+          MINIO_LOCATION: ap-singapore-1
+          MINIO_BASE_PATH: packages/
+          MINIO_USE_SSL: true
+          MINIO_BUCKET_LOOKUP_TYPE: path
+          MINIO_CHECKSUM_ALGORITHM: md5
+          SERVE_DIRECT: true
         service:
           DISABLE_REGISTRATION: true
         oauth2:
@@ -129,3 +142,7 @@ spec:
           valueFrom: {secretKeyRef: {name: gitea-env, key: GITEA__oauth2__JWT_SECRET}}
         - name: GITEA__SERVER__LFS_JWT_SECRET
           valueFrom: {secretKeyRef: {name: gitea-env, key: GITEA__server__LFS_JWT_SECRET}}
+        - name: GITEA__PACKAGES__MINIO_ACCESS_KEY_ID
+          valueFrom: {secretKeyRef: {name: gitea-env, key: GITEA__packages__MINIO_ACCESS_KEY_ID}}
+        - name: GITEA__PACKAGES__MINIO_SECRET_ACCESS_KEY
+          valueFrom: {secretKeyRef: {name: gitea-env, key: GITEA__packages__MINIO_SECRET_ACCESS_KEY}}

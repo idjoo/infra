@@ -2,7 +2,8 @@
 # and Traefik. Runs from the official Helm chart (helmrelease.yaml).
 # Sign-up is off; create accounts with `gitea admin user create` in the pod.
 # Database `gitea` on the shared MySQL; cache, sessions and queues on Valkey db 1
-# (both in clusters/ox/databases). Repositories, LFS and attachments are on the PVC.
+# (both in clusters/ox/databases). Repositories, LFS and attachments are on the PVC;
+# package blobs live in OCI Object Storage (clouds/oci/storage.tf).
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 namespace: gitea

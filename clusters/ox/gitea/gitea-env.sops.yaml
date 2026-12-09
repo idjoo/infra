@@ -13,6 +13,8 @@ stringData:
     GITEA__cache__HOST: ENC[AES256_GCM,data:WLv/K0HU7stIyAorho/b7EMXwKuUtF1D9v9x1nrY5qb4y1NzYP8qYE+tsUajRHsCZ9HsqmiuJk7uo7NlqaZu1c3WpvULT/9GUWB4zYkuwse+DUxbZMSwVMO0JLA+KUj0LL4rb2yQ9EBOUUIcAGqVqPnGJuxf4Facd3Y=,iv:XaGJcQpdvrf+qV5rhDQ3lkGy5rUFOg/aqklLNEacuXQ=,tag:xy0m/sSnsAcWSPzvZl7H5g==,type:str]
     GITEA__session__PROVIDER_CONFIG: ENC[AES256_GCM,data:kgf8/gsIlIQvf+qDbC6ICoCUvtta0TMK+pFIau8YfpoS0Wp5fhi82w4nUqdGfk+8CmM3BicPY0VhRXhv6AFGryKHiZ4Ahl87+I+Ql4pfyvUJESiKWjw5hhgWW8CDg7BaqGrkvhlLe+ebIzSiZeu6upeYqMJOC6IMXvM=,iv:m+dGLq79wtdF9H4ccQlsOKjEH5vyI78mnOcL7nedPfM=,tag:Db8f7xg3Vw5mMHFH9xfG2Q==,type:str]
     GITEA__queue__CONN_STR: ENC[AES256_GCM,data:uBFymbGr8GXWprax6cjsLeLOdyc1Fhn2i8S3TCx4jt+Q/HOp45CeZum/+n2E01NaflAJmK40OMlsmX1nQG9ro4T1r0ZbGxxr/PIcuBWFdVNdwCx7sj4ejrx0U7HMEYZl5irsot75ukT/rtxLvZ+mzfBBfwCYQFMTk3U=,iv:2N3Sa2M5r6hE4YkbDQtCxqXBt6p2CPPzWnfl/wTBkSA=,tag:Q1BhRXll9PXfAf25M35TBw==,type:str]
+    GITEA__packages__MINIO_ACCESS_KEY_ID: ENC[AES256_GCM,data:HKGtKg7DDhyCKYp9HP3r7bdzNdzGlR2zWwn/N2vvaMoIMZaZZt551Q==,iv:43fA5V7RGSoI8MEdQDI6xwmunyjWWFqIVYZdzke9AI4=,tag:As2d4k7Fp/bCt1LWWSzecw==,type:str]
+    GITEA__packages__MINIO_SECRET_ACCESS_KEY: ENC[AES256_GCM,data:BEqGEj+HwOnUgEOcqc2nMGVMmgqjPY9lTJvB/Gu3p2/sim9RYfmCTXviRTY=,iv:y2sIGoHAwbXO/TWLGHNAouJG1F5PdNNWNr2N1LWxvHY=,tag:wiIg9bc96LYzlMRDTifsdA==,type:str]
 sops:
     age:
         - enc: |
@@ -34,6 +36,6 @@ sops:
             -----END AGE ENCRYPTED FILE-----
           recipient: age1k2e5cle465gaw404avc69j7st02234g2wsueuccc4tk5gdhg4d3sgww8q3
     encrypted_regex: ^(data|stringData)$
-    lastmodified: "2026-12-09T01:11:20Z"
-    mac: ENC[AES256_GCM,data:b+/H2jeZIJMCZhC2vd8N5FrAXDsFLz87P1OFZR43HI1GZ9uKD6/wjy8DT6HPF1ojkZjSBd+7fRIDidfo6EsTqOiseOcRlMlUKMrlmPpfXMQJxiuT2B9k1MQ0n8KnI9LXw95nh2oASPng+SWdbky0gvkFFoIJVZiu8IQ0rtoiweE=,iv:DLsnLSOo+sQIgqPc0z7XDvabY9RkUKHn+uaRA0/vC7M=,tag:ns30ZHXsb+PPRMk4VikA3w==,type:str]
+    lastmodified: "2026-12-09T19:19:13Z"
+    mac: ENC[AES256_GCM,data:X105KQI0dTYGVyy65x2KT22jjGDePSzqIxnLrgGi9/lHdT8Gzqf6LrMW+PDqzVxou7k4qv/9cWeVULtJkaEL7gFwAADVKZHGIwWRirhTdQfpJ9sR2jtCMEJRtlHlxgEZwY8xTAlSHXfXsSnKTGwRhMIjcNMzCNvYzBhju4D05mQ=,iv:PXrQl0S9c7xwuDS1a5cxzb0lCAq4ZkU795ZtxYO+5fs=,tag:hXguynMRmD1o1Ur0RD5UoQ==,type:str]
     version: 3.13.3
