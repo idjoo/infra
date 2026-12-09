@@ -1,0 +1,12 @@
+# Gitea Actions runner for git.idjo.cc, registered instance-wide (any org or repo can use it).
+# Each job runs as its own pod in this namespace (the runner's Kubernetes backend): no Docker
+# daemon and nothing privileged. Its own namespace because the runner's Role can create pods,
+# exec into them and create Secrets: that power stays away from Gitea itself.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: gitea-actions
+resources:
+  - namespace.yaml
+  - runner-token.sops.yaml
+  - gitrepository.yaml
+  - helmrelease.yaml

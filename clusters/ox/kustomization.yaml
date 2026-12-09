@@ -6,6 +6,7 @@ resources:
   - arr
   - homepage
   - gitea
+  - gitea-actions
   - vaultwarden
   - artex
   - cliproxyapi

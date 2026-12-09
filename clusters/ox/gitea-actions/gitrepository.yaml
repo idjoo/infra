@@ -1,0 +1,18 @@
+# The official Gitea Actions runner chart (https://gitea.com/gitea/helm-actions), from git:
+# native Kubernetes jobs (statefulset.dind.enabled, serviceAccount, rbac) are on main but not
+# in a release yet (latest is 0.1.4). Pinned to that commit; move to
+# oci://docker.gitea.com/charts/actions once a release includes it.
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: GitRepository
+metadata:
+  name: helm-actions
+spec:
+  url: https://gitea.com/gitea/helm-actions.git
+  ref:
+    commit: 5039cb180beb2e5ebc5ee37a1961d99feb07a1d3   # feat: support native Kubernetes runner jobs (#194)
+  interval: 24h
+  ignore: |
+    /*
+    !/Chart.yaml
+    !/values.yaml
+    !/templates/

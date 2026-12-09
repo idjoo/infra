@@ -22,7 +22,8 @@ the app has an official chart:
 | `databases/` | The shared PostgreSQL (`postgres/`, CNPG + TimescaleDB) and Valkey (`valkey/`) |
 | `traefik/`   | Public ingress controller behind the OCI load balancer `nlb-public`         |
 | `cert-manager/` | Let's Encrypt certificates for public Ingresses (`issuers/` holds the ClusterIssuers) |
-| `gitea/`     | Gitea at git.idjo.cc (official Helm chart), the primary home of this repo, plus its Actions runner |
+| `gitea/`     | Gitea at git.idjo.cc (official Helm chart), the primary home of this repo   |
+| `gitea-actions/` | Gitea Actions runner; each CI job runs as a pod here (no Docker daemon, unprivileged) |
 | `vaultwarden/` | Vaultwarden at vault.idjo.cc                                              |
 | `artex/`     | ARTEX at artex.wyvern-vector.ts.net, its own Tailscale node out through Mullvad |
 | `cliproxyapi/` | CLIProxyAPI + its hub dashboard at hub.wyvern-vector.ts.net                |

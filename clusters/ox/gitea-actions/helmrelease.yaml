@@ -1,0 +1,123 @@
+# Gitea Actions runner (StatefulSet gitea-actions-runner, one container, ~20Mi idle). It polls
+# Gitea and starts one pod per job (up to runner.capacity at once), removed when the job ends.
+#
+# Labels (runs-on):
+#   ubuntu-latest, ubuntu-24.04, ubuntu-22.04   Gitea's runner images (multi-arch; dragon is arm64)
+#   build                                       adds a rootless BuildKit sidecar for image builds
+#
+# Image builds: `runs-on: [ubuntu-latest, build]`, then
+#   docker buildx create --name ci --driver remote tcp://127.0.0.1:1234 --use
+# and docker/build-push-action (or `docker buildx build --push`) as usual. BuildKit runs as
+# uid 1000 with seccomp and AppArmor unconfined (rootless BuildKit needs both); not privileged.
+#
+# Not supported by this backend: Docker container actions, `docker://` steps, and a job's
+# `container: options/volumes/credentials`. Plain `docker build`/`docker run` don't work
+# either: there is no Docker daemon, only BuildKit.
+#
+# Registration: the token in runner-token.sops.yaml, used once; the runner then keeps its
+# credentials in /data/.runner on its PVC. Labels are re-sent on every start, so changing
+# them here needs no re-registration.
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: gitea-actions
+spec:
+  interval: 1h
+  chart:
+    spec:
+      chart: ./
+      sourceRef:
+        kind: GitRepository
+        name: helm-actions
+      reconcileStrategy: Revision
+  install:
+    remediation:
+      retries: 3
+  upgrade:
+    remediation:
+      retries: 3
+  values:
+    enabled: true
+    giteaRootURL: http://gitea-http.gitea.svc.cluster.local:3000
+    existingSecret: gitea-runner-token
+    existingSecretKey: token
+    serviceAccount:
+      create: true
+    rbac:
+      create: true   # pods, pods/exec, pods/log, secrets in this namespace only
+    statefulset:
+      timezone: Asia/Jakarta
+      persistence:
+        size: 20Gi   # /data: registration (.runner) and the actions cache
+      dind:
+        enabled: false
+      runner:
+        tag: 5.2.3
+        digest: sha256:29aebfb521b00b9c10b6f13ca70b776d1f8f77be8f24d8ce78ed75c5252320bf
+        resources:
+          requests: {cpu: 20m, memory: 32Mi}
+          limits: {memory: 512Mi}
+        config: |
+          log:
+            level: info
+          runner:
+            file: /data/.runner
+            capacity: 3
+            timeout: 3h
+            labels:
+              - ubuntu-latest:kubernetes://docker.gitea.com/runner-images:ubuntu-latest
+              - ubuntu-24.04:kubernetes://docker.gitea.com/runner-images:ubuntu-24.04
+              - ubuntu-22.04:kubernetes://docker.gitea.com/runner-images:ubuntu-22.04
+              - build:kubernetes://docker.gitea.com/runner-images:ubuntu-latest
+          cache:
+            # actions/cache and setup-* caching, served from the runner pod (job pods reach
+            # it on the runner's pod IP).
+            enabled: true
+            dir: /data/cache
+            port: 8088
+            repo_size_limit: 5GB
+          kubernetes:
+            transfer:
+              # Actions and workspaces go to job pods over the pod network instead of through
+              # the API server; falls back to the API server if that fails.
+              mode: auto
+              port: 8089
+            pod_template:
+              spec:
+                enableServiceLinks: false
+                containers:
+                  - name: job
+                    resources:
+                      requests: {cpu: 100m, memory: 256Mi}
+                      limits: {memory: 6Gi}
+            pod_templates:
+              build:
+                spec:
+                  initContainers:
+                    # Native sidecar: starts before the job container, stops with the pod.
+                    - name: buildkitd
+                      image: moby/buildkit:v0.35.1-rootless@sha256:7d02292556e66feea6d2d89b7ec143503b57e4f59a4efc6b7ece8547e4d3e5be
+                      restartPolicy: Always
+                      args:
+                        - --addr
+                        - tcp://127.0.0.1:1234
+                        - --oci-worker-no-process-sandbox
+                      securityContext:
+                        runAsUser: 1000
+                        runAsGroup: 1000
+                        seccompProfile: {type: Unconfined}
+                        appArmorProfile: {type: Unconfined}
+                      startupProbe:
+                        exec:
+                          command: [buildctl, --addr, tcp://127.0.0.1:1234, debug, workers]
+                        periodSeconds: 2
+                        failureThreshold: 30
+                      resources:
+                        requests: {cpu: 100m, memory: 256Mi}
+                        limits: {memory: 6Gi}
+                      volumeMounts:
+                        - name: buildkitd
+                          mountPath: /home/user/.local/share/buildkit
+                  volumes:
+                    - name: buildkitd
+                      emptyDir: {}

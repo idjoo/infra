@@ -1,6 +1,5 @@
 # Gitea: https://git.idjo.cc, SSH at git@git.idjo.cc (port 22), both public through nlb-public
 # and Traefik. Runs from the official Helm chart (helmrelease.yaml).
-# Actions runs on gitea-actions-runner (runner-helmrelease.yaml).
 # Sign-up is off; create accounts with `gitea admin user create` in the pod.
 # Database `gitea` on the shared MySQL; cache, sessions and queues on Valkey db 1
 # (both in clusters/ox/databases). Repositories, LFS and attachments are on the PVC.
@@ -14,6 +13,3 @@ resources:
   - ocirepository.yaml
   - helmrelease.yaml
   - ingressroutetcp.yaml
-  - runner-token.sops.yaml
-  - runner-ocirepository.yaml
-  - runner-helmrelease.yaml

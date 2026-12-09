@@ -1,4 +1,4 @@
-# Registration token for the Gitea Actions runner (runner-helmrelease.yaml), instance-wide.
+# Registration token for the Gitea Actions runner (helmrelease.yaml), instance-wide.
 # Made with `gitea actions generate-runner-token` in the gitea pod. It is only used for the
 # first registration; the runner then keeps its own credentials in /data/.runner on its PVC.
 apiVersion: v1
