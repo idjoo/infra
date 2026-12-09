@@ -1,6 +1,7 @@
 # Public front door for the ox cluster: one Network Load Balancer (Always Free) that
 # forwards 80/443 to Traefik's fixed NodePorts on dragon (clusters/ox/traefik). Traefik
-# routes by hostname, so every public app shares this one public IP.
+# routes by hostname, so every public app shares this one public IP. Port 22 is Gitea's SSH
+# (git.idjo.cc), straight to its NodePort (clusters/ox/gitea/service.yaml).
 #
 # Client source IPs are preserved, so Traefik sees real clients. That is why dragon's
 # subnet allows the NodePorts from anywhere (see sl-public in network.tf).
@@ -10,10 +11,12 @@
 # modules/nixos/k3s/public-ingress.nix).
 
 locals {
-  # Traefik's NodePorts. Keep in sync with clusters/ox/traefik/helmrelease.yaml.
+  # NodePorts on dragon. Keep in sync with clusters/ox/traefik/helmrelease.yaml and
+  # clusters/ox/gitea/service.yaml.
   nlb_ports = {
-    http  = { listener = 80, node_port = 30080 }
-    https = { listener = 443, node_port = 30443 }
+    http  = { listener = 80, node_port = 30080, target = "Traefik" }
+    https = { listener = 443, node_port = 30443, target = "Traefik" }
+    ssh   = { listener = 22, node_port = 30022, target = "Gitea" }
   }
 }
 
@@ -89,7 +92,7 @@ resource "oci_core_network_security_group_security_rule" "nlb_public_to_dragon" 
   for_each = local.nlb_ports
 
   network_security_group_id = oci_core_network_security_group.nlb_public.id
-  description               = "To Traefik ${each.key} NodePort on dragon"
+  description               = "To ${each.value.target} ${each.key} NodePort on dragon"
   direction                 = "EGRESS"
   protocol                  = "6"
   destination_type          = "CIDR_BLOCK"

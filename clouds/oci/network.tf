@@ -133,13 +133,13 @@ resource "oci_core_security_list" "public" {
     }
   }
 
-  # Traefik's NodePorts, reached through nlb-public (loadbalancer.tf). The NLB preserves
+  # Traefik's and Gitea SSH's NodePorts, reached through nlb-public (loadbalancer.tf). The NLB preserves
   # client IPs, so the source is anyone; this subnet has no public IPs, so only the NLB
   # can actually deliver here.
   dynamic "ingress_security_rules" {
     for_each = local.nlb_ports
     content {
-      description = "Traefik ${ingress_security_rules.key} via nlb-public"
+      description = "${ingress_security_rules.value.target} ${ingress_security_rules.key} via nlb-public"
       protocol    = "6"
       source      = "0.0.0.0/0"
       tcp_options {
