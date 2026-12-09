@@ -100,8 +100,8 @@ spec:
         service:
           DISABLE_REGISTRATION: true
         oauth2:
-          # Only pre-register tea's OAuth app: dragon and dog log in with `tea login add --oauth`.
-          DEFAULT_APPLICATIONS: tea
+          # Pre-register no built-in OAuth apps: every device uses a personal access token.
+          DEFAULT_APPLICATIONS: ""
         security:
           # Webhooks may call public hosts plus Flux's in-cluster receiver (push-based sync
           # of idjo/infra; see clusters/ox/flux-system/receiver.yaml).
