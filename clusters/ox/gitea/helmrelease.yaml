@@ -103,7 +103,7 @@ spec:
           ENABLED: true
           STORAGE_TYPE: minio
           MINIO_ENDPOINT: aximzhlt56zn.compat.objectstorage.ap-singapore-1.oraclecloud.com
-          MINIO_BUCKET: gitea-packages
+          MINIO_BUCKET: idjo-gitea
           MINIO_LOCATION: ap-singapore-1
           MINIO_BASE_PATH: packages/
           MINIO_USE_SSL: true
