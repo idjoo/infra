@@ -14,9 +14,7 @@ resources:
   - flaresolverr
   - houndarr
   - jellyfin
-  - lidarr
   - prowlarr
-  - qbittorrent
   - radarr
   - recyclarr
   - seerr
