@@ -1,0 +1,75 @@
+# Gitea Actions runner (act_runner), registered instance-wide, so every org and repo on
+# git.idjo.cc can use it. StatefulSet gitea-actions-runner: the runner container plus a
+# Docker-in-Docker sidecar. Each job runs as a container in that Docker daemon.
+#
+# The DinD sidecar is privileged (the chart hardcodes it), so a CI job effectively has root on
+# dragon. Only push workflows you trust.
+#
+# The runner registers through the in-cluster Service with the token in runner-token.sops.yaml,
+# then keeps its credentials in /data/.runner on its PVC. To re-register (new token, changed
+# labels), delete /data/.runner or the PVC and restart the pod.
+#
+# Jobs get the Docker socket (container.docker_host: automount), so `docker build` and
+# docker/build-push-action work. Job containers clone from https://git.idjo.cc (Gitea's
+# ROOT_URL), which pods reach through nlb-public.
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: gitea-actions
+spec:
+  interval: 1h
+  dependsOn:
+    - name: gitea
+  chartRef:
+    kind: OCIRepository
+    name: gitea-actions
+  install:
+    remediation:
+      retries: 3
+  upgrade:
+    remediation:
+      retries: 3
+  values:
+    enabled: true
+    giteaRootURL: http://gitea-http.gitea.svc.cluster.local:3000
+    existingSecret: gitea-runner-token
+    existingSecretKey: token
+    statefulset:
+      timezone: Asia/Jakarta
+      persistence:
+        size: 20Gi   # registration (.runner) and the actions cache
+      runner:
+        tag: 5.2.3
+        digest: sha256:29aebfb521b00b9c10b6f13ca70b776d1f8f77be8f24d8ce78ed75c5252320bf
+        resources:
+          requests: {cpu: 50m, memory: 64Mi}
+          limits: {memory: 1Gi}
+        config: |
+          log:
+            level: info
+          runner:
+            file: /data/.runner
+            capacity: 2
+            timeout: 3h
+            # Read at registration only (see above). Images are multi-arch; dragon is arm64.
+            labels:
+              - ubuntu-latest:docker://docker.gitea.com/runner-images:ubuntu-latest
+              - ubuntu-24.04:docker://docker.gitea.com/runner-images:ubuntu-24.04
+              - ubuntu-22.04:docker://docker.gitea.com/runner-images:ubuntu-22.04
+          cache:
+            # actions/cache and setup-* caching. The cache server runs in the runner container;
+            # job containers reach it on the pod IP through DinD's NAT.
+            enabled: true
+            dir: /data/cache
+            port: 8088
+          container:
+            require_docker: true
+            docker_timeout: 300s
+            docker_host: automount
+            force_pull: false
+      dind:
+        tag: 29.9.2-dind
+        digest: sha256:9e79b879b177fbd72c34376a3dd3d91747da5db49e1f560f76aea59561471977
+        resources:
+          requests: {cpu: 100m, memory: 256Mi}
+          limits: {memory: 8Gi}

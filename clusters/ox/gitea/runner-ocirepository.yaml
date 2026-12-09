@@ -1,0 +1,11 @@
+# The official Gitea Actions runner chart (https://gitea.com/gitea/helm-actions), published as
+# an OCI artifact.
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: OCIRepository
+metadata:
+  name: gitea-actions
+spec:
+  url: oci://docker.gitea.com/charts/actions
+  ref:
+    tag: 0.1.4
+  interval: 24h
