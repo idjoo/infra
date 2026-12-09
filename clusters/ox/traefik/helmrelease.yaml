@@ -37,14 +37,20 @@ spec:
         safeNaming: true
       kubernetesIngress:
         ingressClass: traefik
+    # k3s's ServiceLB serves this LoadBalancer Service: its svclb pod binds each port below
+    # (8080/8443/2222) on dragon and forwards to Traefik. ServiceLB rewrites the source address,
+    # so the NLB sends the client IP in a PROXY protocol v2 header instead, which Traefik trusts
+    # only from pod IPs (where svclb connects from).
     service:
       spec:
-        type: NodePort
-        # Keep the client IP the NLB preserves (no SNAT to another node; ox has one anyway).
+        type: LoadBalancer
         externalTrafficPolicy: Local
     ports:
       web:
+        exposedPort: 8080
         nodePort: 30080
+        proxyProtocol:
+          trustedIPs: [10.42.0.0/16]
         # Let cert-manager's HTTP-01 challenges through on plain HTTP; everything else is
         # redirected to HTTPS.
         allowACMEByPass: true
@@ -55,12 +61,17 @@ spec:
               scheme: https
               permanent: true
       websecure:
+        exposedPort: 8443
         nodePort: 30443
+        proxyProtocol:
+          trustedIPs: [10.42.0.0/16]
       # Gitea SSH (git@git.idjo.cc): routed by clusters/ox/gitea/ingressroutetcp.yaml.
       ssh:
         port: 2222
-        exposedPort: 22
+        exposedPort: 2222
         expose:
           default: true
         protocol: TCP
         nodePort: 30022
+        proxyProtocol:
+          trustedIPs: [10.42.0.0/16]
