@@ -54,14 +54,6 @@
           type: radarr
           url: http://radarr.arr.svc.cluster.local:7878
           key: "{{HOMEPAGE_VAR_RADARR_KEY}}"
-    - Lidarr:
-        icon: lidarr.png
-        href: https://lidarr.wyvern-vector.ts.net
-        siteMonitor: http://lidarr.arr.svc.cluster.local:8686/ping
-        widget:
-          type: lidarr
-          url: http://lidarr.arr.svc.cluster.local:8686
-          key: "{{HOMEPAGE_VAR_LIDARR_KEY}}"
     - Prowlarr:
         icon: prowlarr.png
         href: https://prowlarr.wyvern-vector.ts.net
@@ -88,16 +80,6 @@
         href: https://decypharr.wyvern-vector.ts.net
         description: Real-Debrid bridge
         siteMonitor: http://decypharr.arr.svc.cluster.local:8282
-    - qBittorrent:
-        icon: qbittorrent.png
-        href: https://qbittorrent.wyvern-vector.ts.net
-        description: Music downloads, over Mullvad
-        siteMonitor: http://qbittorrent.arr.svc.cluster.local:8080
-        widget:
-          type: qbittorrent
-          url: http://qbittorrent.arr.svc.cluster.local:8080   # auth bypassed for the pod CIDR (AuthSubnetWhitelist)
-          username: ""
-          password: ""
 
 - Apps:
     - T3 Code:
