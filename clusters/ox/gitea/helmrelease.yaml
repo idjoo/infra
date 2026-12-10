@@ -119,6 +119,7 @@ spec:
           # Webhooks may call public hosts (EGRESS_MODE lax, the default since Gitea 28) plus
           # Flux's in-cluster receiver for push-based sync of idjo/infra
           # (clusters/ox/flux-system/receiver.yaml). Gitea 28 dropped the `external` preset.
+          EGRESS_MODE: lax
           ALLOWED_HOST_LIST: webhook-receiver.flux-system.svc.cluster.local
           # Requests arrive from Traefik (a pod IP), which passes the client IP in
           # X-Forwarded-For. Trust that header from pod IPs only, one hop deep.
