@@ -1,20 +1,20 @@
-# https://flaresolverr.wyvern-vector.ts.net, a standalone operator proxy (tag:k8s).
+# https://byparr.wyvern-vector.ts.net, a standalone operator proxy (tag:k8s).
 # Not on the `ingress` ProxyGroup like the other apps: ProxyGroup Ingresses are
 # Tailscale Services, and those can't use Funnel.
-# Funnel: public, and FlareSolverr has no auth — anyone with the URL can use it.
+# Funnel: public, and Byparr has no auth — anyone with the URL can use it.
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
-  name: flaresolverr
+  name: byparr
   annotations:
     tailscale.com/funnel: "true"
 spec:
   ingressClassName: tailscale
   defaultBackend:
     service:
-      name: flaresolverr
+      name: byparr
       port:
         name: http
   tls:
     - hosts:
-        - flaresolverr
+        - byparr

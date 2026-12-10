@@ -1,0 +1,56 @@
+# Byparr: a FlareSolverr-compatible Cloudflare solver (same POST /v1 API on 8191).
+# Prowlarr uses it as its FlareSolverr indexer proxy at http://byparr.arr.svc.cluster.local:8191.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: byparr
+  labels:
+    app.kubernetes.io/name: byparr
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: byparr
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: byparr
+    spec:
+      enableServiceLinks: false
+      containers:
+        - name: byparr
+          # 3.1.0, not 3.1.1: 3.1.1 shipped amd64-only and dragon is arm64.
+          # The only change in 3.1.1 is tini -s, which matters only when tini isn't PID 1.
+          image: ghcr.io/thephaseless/byparr:3.1.0@sha256:d7950b23caae2649a81cb2dc0946e152eaa91ac026246597d85b7f0fe73eb8f7
+          env:
+            - name: TZ
+              value: Asia/Jakarta
+            # Set both so start-up doesn't depend on a GeoIP lookup of dragon's egress IP.
+            - name: BROWSER_TIMEZONE
+              value: Asia/Jakarta
+            - name: BROWSER_LOCALE
+              value: en-US
+          ports:
+            - name: http
+              containerPort: 8191
+          # The port stays closed until the GeoIP download at start-up finishes.
+          readinessProbe:
+            tcpSocket:
+              port: http
+            periodSeconds: 10
+          volumeMounts:
+            # The browser writes a lot; keep it in RAM. Never mount over /cache,
+            # which holds the browser baked into the image.
+            - name: tmp
+              mountPath: /tmp
+            - name: shm
+              mountPath: /dev/shm
+      volumes:
+        - name: tmp
+          emptyDir:
+            medium: Memory
+            sizeLimit: 1Gi
+        - name: shm
+          emptyDir:
+            medium: Memory
+            sizeLimit: 1Gi
