@@ -28,7 +28,7 @@ resource "oci_core_instance" "dragon" {
 
   metadata = {
     ssh_authorized_keys = join("\n", [
-      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDU/Xo4ax3/WcsICw4thl4oDurw6j2ThuOlcWAxQBQoy adrianus.vian.habirowo@devoteam.com",
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINSqZBcmmAwQzh9z9Qiw4GJLapUAfD7kH0Vw1vGs7EKR idjo@dragon",
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOWyabW5NL2Ul6e1/FIn/nbx+Dl1GlpBOtNDRhba6YLd vian@idjo.cc",
     ])
   }
@@ -42,5 +42,8 @@ resource "oci_core_instance" "dragon" {
 
   lifecycle {
     prevent_destroy = true
+    # ssh_authorized_keys only seeds the first boot; NixOS owns authorized_keys
+    # (dotfiles keys.nix). Changing metadata would force a replacement.
+    ignore_changes = [metadata]
   }
 }
