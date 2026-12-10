@@ -27,9 +27,9 @@ spec:
       retries: 3
   values:
     image:
-      tag: 1.27.3
+      tag: 28.4.0
       rootless: true
-      digest: sha256:1c17ecaead42eb3b5391553d8708103a4beb0e86edf5b9ebc1eb269c318845f2
+      digest: sha256:15ab7fadb44981a2b781f40c712cad07066197f395100ea1c6326e14e5bb073a
     # One replica on a ReadWriteOnce volume: stop the old pod before starting the new one.
     strategy:
       type: Recreate
@@ -116,9 +116,10 @@ spec:
           # Pre-register no built-in OAuth apps: every device uses a personal access token.
           DEFAULT_APPLICATIONS: ""
         security:
-          # Webhooks may call public hosts plus Flux's in-cluster receiver (push-based sync
-          # of idjo/infra; see clusters/ox/flux-system/receiver.yaml).
-          ALLOWED_HOST_LIST: external,webhook-receiver.flux-system.svc.cluster.local
+          # Webhooks may call public hosts (EGRESS_MODE lax, the default since Gitea 28) plus
+          # Flux's in-cluster receiver for push-based sync of idjo/infra
+          # (clusters/ox/flux-system/receiver.yaml). Gitea 28 dropped the `external` preset.
+          ALLOWED_HOST_LIST: webhook-receiver.flux-system.svc.cluster.local
           # Requests arrive from Traefik (a pod IP), which passes the client IP in
           # X-Forwarded-For. Trust that header from pod IPs only, one hop deep.
           REVERSE_PROXY_LIMIT: 1
