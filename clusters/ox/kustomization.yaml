@@ -14,3 +14,4 @@ resources:
   - databases
   - traefik
   - cert-manager
+  - headlamp

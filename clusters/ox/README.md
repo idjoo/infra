@@ -27,6 +27,7 @@ the app has an official chart:
 | `vaultwarden/` | Vaultwarden at vault.idjo.cc                                              |
 | `artex/`     | ARTEX at artex.wyvern-vector.ts.net, its own Tailscale node out through Mullvad |
 | `cliproxyapi/` | CLIProxyAPI + its hub dashboard at hub.wyvern-vector.ts.net                |
+| `headlamp/`  | Headlamp cluster UI with the Flux plugin at headlamp.wyvern-vector.ts.net (tailnet = auth) |
 
 A namespace folder's `kustomization.yaml` sets `namespace:` for everything under it, so
 app manifests leave it out. A new folder must be added to the root `kustomization.yaml`.

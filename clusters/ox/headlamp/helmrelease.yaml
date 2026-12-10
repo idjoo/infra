@@ -1,0 +1,54 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: headlamp
+spec:
+  interval: 1h
+  chart:
+    spec:
+      chart: headlamp
+      version: 0.46.0
+      sourceRef:
+        kind: HelmRepository
+        name: headlamp
+  values:
+    fullnameOverride: headlamp
+    image:
+      tag: v0.46.0@sha256:8a0ef97527544baa2b35825940ddf4db6e2d09c30cd5aa31fd269ff604cc8b75
+    config:
+      # No login screen: every visitor acts as the pod's cluster-admin service account.
+      # Access is gated by the tailnet alone (the Ingress is Tailscale-only).
+      unsafeUseServiceAccountToken: true
+    # The Flux plugin, installed by an init container instead of the chart's
+    # pluginsManager sidecar (a long-running Node container). Bump the version and
+    # sha256 together: https://github.com/headlamp-k8s/plugins/releases
+    initContainers:
+      - name: install-flux-plugin
+        image: alpine:3.23.3@sha256:25109184c71bdad752c8312a8623239686a9a2071e8825f20acb8f2198c3f659
+        command:
+          - sh
+          - -euc
+          - |
+            wget -qO /tmp/flux.tgz "https://github.com/headlamp-k8s/plugins/releases/download/flux-${VERSION}/headlamp-k8s-flux-${VERSION}.tar.gz"
+            echo "${SHA256}  /tmp/flux.tgz" | sha256sum -c -
+            tar xzf /tmp/flux.tgz -C /headlamp/plugins
+        env:
+          - name: VERSION
+            value: 0.8.0
+          - name: SHA256
+            value: 48abf409e6f6e5b7898532d036e38c3d8b4329d646f2b3bf9af10f5f5a2b924f
+        volumeMounts:
+          - name: plugins
+            mountPath: /headlamp/plugins
+    volumes:
+      - name: plugins
+        emptyDir: {}
+    volumeMounts:
+      - name: plugins
+        mountPath: /headlamp/plugins
+    resources:
+      requests:
+        cpu: 10m
+        memory: 64Mi
+      limits:
+        memory: 256Mi
