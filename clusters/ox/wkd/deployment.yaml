@@ -1,0 +1,53 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: wkd
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: wkd
+  template:
+    metadata:
+      labels:
+        app: wkd
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 101
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: nginx
+          image: nginxinc/nginx-unprivileged:1.27-alpine
+          ports:
+            - name: http
+              containerPort: 8080
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
+          resources:
+            requests: { cpu: 5m, memory: 16Mi }
+            limits: { memory: 64Mi }
+          volumeMounts:
+            - name: conf
+              mountPath: /etc/nginx/conf.d
+            - name: keys
+              mountPath: /srv/.well-known/openpgpkey/idjo.cc
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: conf
+          configMap:
+            name: wkd-nginx
+        - name: keys
+          configMap:
+            name: wkd-keys
+            items:
+              - { key: policy, path: policy }
+              - { key: 8rxcwesyadsba8iwy35tdk5p8a7km747, path: hu/8rxcwesyadsba8iwy35tdk5p8a7km747 }
+              - { key: yafuzgxat4myos4kpdojmxr68wq3daph, path: hu/yafuzgxat4myos4kpdojmxr68wq3daph }
+        - name: tmp
+          emptyDir: {}

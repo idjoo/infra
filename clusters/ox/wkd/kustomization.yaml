@@ -1,0 +1,19 @@
+# Public keys come from the dotfiles repo (keys/*.asc). Regenerate hu/ with:
+#   gpg --export --export-filter 'keep-uid=mbox=<addr>' <fpr> > hu/$(gpg-wks-client --print-wkd-hash <addr> | cut -d' ' -f1)
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: wkd
+resources:
+  - namespace.yaml
+  - deployment.yaml
+  - service.yaml
+  - ingress.yaml
+configMapGenerator:
+  - name: wkd-nginx
+    files:
+      - default.conf=nginx.conf
+  - name: wkd-keys
+    files:
+      - policy
+      - hu/8rxcwesyadsba8iwy35tdk5p8a7km747
+      - hu/yafuzgxat4myos4kpdojmxr68wq3daph

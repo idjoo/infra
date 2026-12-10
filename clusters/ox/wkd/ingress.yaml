@@ -1,0 +1,25 @@
+# https://openpgpkey.idjo.cc: OpenPGP Web Key Directory (advanced method) for idjo.cc.
+# DNS: DNS-only (unproxied) Cloudflare A record openpgpkey.idjo.cc → 161.118.214.250.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: wkd
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt
+spec:
+  ingressClassName: traefik
+  rules:
+    - host: openpgpkey.idjo.cc
+      http:
+        paths:
+          - path: /.well-known/openpgpkey/
+            pathType: Prefix
+            backend:
+              service:
+                name: wkd
+                port:
+                  name: http
+  tls:
+    - hosts:
+        - openpgpkey.idjo.cc
+      secretName: wkd-tls
