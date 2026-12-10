@@ -118,9 +118,11 @@ spec:
         security:
           # Webhooks may call public hosts (EGRESS_MODE lax, the default since Gitea 28) plus
           # Flux's in-cluster receiver for push-based sync of idjo/infra
-          # (clusters/ox/flux-system/receiver.yaml). Gitea 28 dropped the `external` preset.
+          # (clusters/ox/flux-system/receiver.yaml). Gitea 28 dropped the `external` preset and
+          # checks the resolved IP, so a hostname alone is not enough: allow the k3s Service
+          # CIDR on port 80 (the receiver is a ClusterIP Service).
           EGRESS_MODE: lax
-          ALLOWED_HOST_LIST: webhook-receiver.flux-system.svc.cluster.local
+          ALLOWED_HOST_LIST: 10.43.0.0/16:80
           # Requests arrive from Traefik (a pod IP), which passes the client IP in
           # X-Forwarded-For. Trust that header from pod IPs only, one hop deep.
           REVERSE_PROXY_LIMIT: 1
