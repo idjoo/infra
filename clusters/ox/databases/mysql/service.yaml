@@ -3,6 +3,8 @@
 # (the server requires it; its certificate is self-signed, so clients skip verification).
 # Admin login: mysql-admin.sops.yaml. Each app gets its own database and user:
 #   gitea
+#   k3s (k3s's own datastore via kine, used by dragon itself, not through this Service;
+#        see idjoo/dotfiles modules/nixos/k3s)
 apiVersion: v1
 kind: Service
 metadata:
