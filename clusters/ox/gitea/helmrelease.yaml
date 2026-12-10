@@ -59,6 +59,12 @@ spec:
         - hosts:
             - git.idjo.cc
           secretName: gitea-tls
+    # Gitea signs the commits it makes itself (web edits, merges, wiki, initial commits)
+    # with its own key, gitea@idjo.cc, which the personal key certified. The key is imported
+    # into /data/git/.gnupg by the chart's configure-gpg init container.
+    signing:
+      enabled: true
+      existingSecret: gitea-signing   # gitea-signing.sops.yaml
     # The chart's bundled databases are off; Gitea uses the shared ones.
     valkey-cluster:
       enabled: false
@@ -110,6 +116,20 @@ spec:
           MINIO_BUCKET_LOOKUP_TYPE: path
           MINIO_CHECKSUM_ALGORITHM: md5
           SERVE_DIRECT: true
+        repository:
+          # A signature counts as verified only if it is from a collaborator who is also
+          # the committer.
+          DEFAULT_TRUST_MODEL: collaboratorcommitter
+        repository.signing:
+          SIGNING_KEY: D30B6CF07CBF4392A96024E0C5149CD19A9E0AF4
+          SIGNING_NAME: Gitea
+          SIGNING_EMAIL: gitea@idjo.cc
+          INITIAL_COMMIT: always
+          WIKI: always
+          # Sign web edits only for users with a key on file and 2FA on; sign merges only
+          # when the base branch and every merged commit are already signed.
+          CRUD_ACTIONS: pubkey, twofa
+          MERGES: pubkey, twofa, basesigned, commitssigned
         service:
           DISABLE_REGISTRATION: true
         oauth2:

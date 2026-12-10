@@ -1,0 +1,34 @@
+# Gitea's instance signing key (gitea@idjo.cc, D30B6CF07CBF4392A96024E0C5149CD19A9E0AF4):
+# secret subkeys only, certified by the personal key. Loaded by the chart's configure-gpg init
+# container (signing.existingSecret in helmrelease.yaml).
+apiVersion: v1
+kind: Secret
+metadata:
+    name: gitea-signing
+type: Opaque
+stringData:
+    privateKey: ENC[AES256_GCM,data:L0LfWUzhSVtYpGwPdmV0h79ysljVau+lxXD9xrOEvhtOwUjw8R+ROf6XrnEgqZ/Pq/RXnd5/LjUqIgaO5iPE5NNS3sc6EYwdDdfskRywsVXKA2Rn3tgtAlJ0HhFQ9EQyPVTvndGqAzA6RBNEQwEyRn1RR1VfBq6RVrdL3EwSLZFvK7FBAmV47p31Dq9jZ2gXf0/oW9jxwzM3vfs6zVTTHVMQaBZ6JmLiq1fqoni83rUrTKXUcjYRcavvA9kQ8dtsoyGnhYZloLRDSo0OTBdmsPcRc71aWbqukUMLVM0l6gFg9vt5m6nT4SC8kmSqRzFIS6tsif0fP06oUtmELNyAdWvzQKjJMk6wiqz3MCoJQjNeH1E0q49jL8KxhBPRh+vm1lvFNHdyD15SB/KvdT2rBMiSlRsJYPsewWiLOvIwCemdGOmWzZ4BRplnGQP/nvnAvxuieK9dUk2VDZ5XRN5hhVbCixqavgMxgPTV740WOwQI6k4gszZnOP+kGtajdvB4X4AxYPUJ+5zdjwPO/ouato+5FiViZcXFmwIx0LomshH/K3vfcKatwjsi8Y40H/HNBPbgRHdE/Jq9mVkqghabkgo4igaR4ucjQbXb2VkAK+AaHRLSDd4KIXgrF4B7H/n/PS2JyWpSeB6SRM1Iv+ROGfc2mlki080kvGvR3qU0IVBMUKwLErb59EvfXiLGxB3zLPiZDcomYKldm1PxbEvrFXqmEwfH2RShOw7iBKZjBX5rP+3qUJYVVLT4oFq7et4togxENbbp8MByHV9sGAbR9eG2RRLNnv7Dk2AaRKgd79w2i03FYQ4m525RcrUaN0ow03P3qpZotf8KzOmYRPqdOVJWkUKqETXLwLgyZgQ5ZRggCtppcYoi7Qyrv1xPbbw0hJqTsYC16ICU815BlQMsRxyiTV0Ut2nhhHDpwG91VWrK3+n7g9ASYmasQgy6dCwYiJo8U8vrcNF5bzrjqh7uj/Iq54+866oZzCpBHAEtRPFkerOrt1m4nXxgpWQPdlc2eFKxq0CE9YB7XwA+UjQaP4z/Ms6bFK5G1XkEzIUwgrLG+xWmIgckyVejgRucALF8D1qP2ijqr/yPS1E1DnDFTyzt7z8kcvuE3TKNREHT1jwHTRR7pBTdPsWeZWVIe/xvna0uU3hZwS2geuDgn8OJGtE0lLKkH4p6+YFuzytkPHYzkWINfBwL72hATf1D5iCce90WLlsvYfnDWOjZQWAtoZBQZ9Z4OPqp71d7YZL9aLslLivUD9IluXVaHfDrCCsSpjDD8xip0/PNPkbMwN8Rt2f3HPl5gqfFRPXdMzFTOG/F+lIy0AlCH8dw2SKiZ208gGj6ng==,iv:2n4hsI2Wn6cYbJ4K7HxXDRusllTa0/S+PWYUebFogek=,tag:KXfQxuKdAvUPK7j6ocZnVA==,type:str]
+sops:
+    age:
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBiejAzZzRTWkYzQisyc0JL
+            bnlYc1ljOVY0WDlUVWMraENWM01sc2JoSWpVCi83M2ZQTFkwcDZWVk13YnBvR0xX
+            VEFFZW9GcG1hTnJVa0M2bnROeFg0cEkKLS0tIHJ5N3lET1NieTFTWHFDalNidjhX
+            K0l6QzFhTW85VmRMZUlHekdUNkEveDQK/DE7Gmd/zlGcE3ySbZHU65msrp6iqrHU
+            4b7oQ2yfxY/cdziS/1Gh3lTkYBGafcX9blHxfIarZygdp70jkcRObw==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age1rp5qaut9v7lwrv5z3j5zwkrwr56j49unla054ntpm9qcrkeln4tsuzzzrs
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBYaDJ4bkJ6LzJmbFFVcFhC
+            dWxya3BXZENGVlB5R0dDeVUzZ0Vma1gzckQ0Clp4dnYzSHZ2V2NJOGN4RGx4OURO
+            b0p4Uk00UUVxbzllTHdxNFAwUDNyN1kKLS0tIC96RERRL2wwSmZqZlBRYzA4aUIr
+            bVlXVlpkVTJkZVRUcEZ6V1dVVDdwWlkKF2813ywVRjWsDOZYisUVZOZLWyBXN9y/
+            v2c8tuHxsifnOBW38LFF4kfnGqDN1EoxBC5r32bpacRo1vRc0Y24JQ==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age1k2e5cle465gaw404avc69j7st02234g2wsueuccc4tk5gdhg4d3sgww8q3
+    encrypted_regex: ^(data|stringData)$
+    lastmodified: "2026-12-10T22:25:08Z"
+    mac: ENC[AES256_GCM,data:qcmqjCpPx3pnfY5keLfhcF2g7wWkeP2D7l6QPtiEgeQnAAOZV17kW0T/qBx7lyoA5hfoBt5j3mKWm0v/i2zwbsv5tglXvRoy4IJ+VL6MmIARbTHrwrcP7RR7duf3BeV8Hwqm/r9wTQWIBV30pIWHLMzWeUojIOimCZT4I/zBbxU=,iv:JIXaqA+5IEw2LTIRP7CTrMwHlxfXlwEMldoqC1MtawQ=,tag:H3pEj7TJ31JAJ3O805Lppg==,type:str]
+    version: 3.13.3
