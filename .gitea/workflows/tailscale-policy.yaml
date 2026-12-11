@@ -1,0 +1,53 @@
+# Tailnet policy GitOps (https://tailscale.com/docs/gitops): tests tailscale/policy.hujson
+# on pull requests and applies it on pushes to master.
+#
+# Auth is a Tailscale OAuth client with only the policy_file scope (repo secrets
+# TS_OAUTH_ID / TS_OAUTH_SECRET). gitops-pusher keeps the policy's ETag in
+# version-cache.json (kept in the actions cache) and refuses to apply if someone
+# changed the policy in the admin console since the last run.
+name: tailscale-policy
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - tailscale/policy.hujson
+      - .gitea/workflows/tailscale-policy.yaml
+  pull_request:
+    paths:
+      - tailscale/policy.hujson
+      - .gitea/workflows/tailscale-policy.yaml
+  workflow_dispatch:
+
+concurrency:
+  group: tailscale-policy
+  cancel-in-progress: false
+
+jobs:
+  policy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/cache@v4
+        with:
+          path: ./version-cache.json
+          key: tailscale-version-cache-${{ github.run_id }}
+          restore-keys: tailscale-version-cache-
+      - name: Test policy
+        if: github.event_name == 'pull_request'
+        uses: tailscale/gitops-acl-action@v1
+        with:
+          oauth-client-id: ${{ secrets.TS_OAUTH_ID }}
+          oauth-secret: ${{ secrets.TS_OAUTH_SECRET }}
+          tailnet: "-"
+          policy-file: tailscale/policy.hujson
+          action: test
+      - name: Apply policy
+        if: github.event_name != 'pull_request'
+        uses: tailscale/gitops-acl-action@v1
+        with:
+          oauth-client-id: ${{ secrets.TS_OAUTH_ID }}
+          oauth-secret: ${{ secrets.TS_OAUTH_SECRET }}
+          tailnet: "-"
+          policy-file: tailscale/policy.hujson
+          action: apply
