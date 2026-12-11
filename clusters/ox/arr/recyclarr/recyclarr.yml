@@ -8,6 +8,7 @@
 # the floors are lowered so worse-scored releases stay eligible as fallbacks: when Decypharr
 # answers 451, Sonarr/Radarr move on to the next release in the same search.
 #   min_format_score -20000: LQ groups, x265 (HD), HDR etc. are tried last instead of rejected.
+#   Language: Not Original scores -30000, below that floor, so dubs are still rejected outright.
 #   min size 0: small x265 encodes are fine for streaming; nothing is stored locally anyway.
 #
 # Profiles: "720p > 1080p > 2160p" is the default (lighter on the home line); "1080p > 2160p"
@@ -109,6 +110,14 @@ radarr:
             score: -5000
           - name: "1080p > 2160p"
             score: -5000
+      # Below the -20000 floor: a dub (e.g. a German-only release) is never a fallback.
+      - trash_ids:
+          - d6e9318c875905d6cfb5bee961afcea9 # Language: Not Original
+        assign_scores_to:
+          - name: "720p > 1080p > 2160p"
+            score: -30000
+          - name: "1080p > 2160p"
+            score: -30000
 
 sonarr:
   tv:
@@ -207,3 +216,11 @@ sonarr:
             score: -5000
           - name: "1080p > 2160p"
             score: -5000
+      # Below the -20000 floor: a dub (e.g. a German-only release) is never a fallback.
+      - trash_ids:
+          - ae575f95ab639ba5d15f663bf019e3e8 # Language: Not Original
+        assign_scores_to:
+          - name: "720p > 1080p > 2160p"
+            score: -30000
+          - name: "1080p > 2160p"
+            score: -30000
