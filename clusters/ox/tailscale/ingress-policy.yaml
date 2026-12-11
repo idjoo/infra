@@ -1,0 +1,39 @@
+# Every Tailscale Ingress goes on the `ingress` ProxyGroup: no standalone operator proxies
+# and no Funnel. Public apps go through Traefik and the OCI load balancer instead.
+# (Standalone proxies are one pod and one tailnet device per app and not HA; their only
+# extra feature was Funnel, which ProxyGroup Ingresses can't do.)
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicy
+metadata:
+  name: tailscale-ingress-proxygroup-only
+spec:
+  failurePolicy: Fail
+  matchConstraints:
+    resourceRules:
+      - apiGroups: [networking.k8s.io]
+        apiVersions: [v1]
+        operations: [CREATE, UPDATE]
+        resources: [ingresses]
+  matchConditions:
+    - name: tailscale-ingress-class
+      expression: object.spec.?ingressClassName.orValue('') == 'tailscale'
+  validations:
+    - expression: >-
+        object.metadata.?annotations[?'tailscale.com/proxy-group'].orValue('') == 'ingress'
+      message: >-
+        Tailscale Ingresses must use the ingress ProxyGroup: add the annotations
+        tailscale.com/proxy-group: ingress and tailscale.com/tags: tag:server.
+        Standalone proxies are not allowed.
+    - expression: >-
+        !object.metadata.?annotations[?'tailscale.com/funnel'].hasValue()
+      message: >-
+        Tailscale Funnel is not used here: expose public apps through Traefik
+        (ingressClassName: traefik) instead.
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicyBinding
+metadata:
+  name: tailscale-ingress-proxygroup-only
+spec:
+  policyName: tailscale-ingress-proxygroup-only
+  validationActions: [Deny]

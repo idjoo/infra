@@ -37,12 +37,13 @@ app manifests leave it out. A new folder must be added to the root `kustomizatio
 - **Reaching an app from another pod:** `http://<service>.<namespace>.svc.cluster.local:<port>`.
 - **Reaching an app from the tailnet:** a Tailscale `Ingress`, which becomes
   `https://<host>.wyvern-vector.ts.net`. It uses the annotations
-  `tailscale.com/proxy-group: ingress` and `tailscale.com/tags: tag:server`.
+  `tailscale.com/proxy-group: ingress` and `tailscale.com/tags: tag:server`. Standalone
+  proxies and Funnel are rejected at admission (`tailscale/ingress-policy.yaml`).
 - **Reaching an app from the internet:** an `Ingress` with `ingressClassName: traefik`,
   the annotation `cert-manager.io/cluster-issuer: letsencrypt` and a `tls:` block. The
   OCI Network Load Balancer `nlb-public` (161.118.214.250, `clouds/oci/loadbalancer.tf`)
   forwards 80/443 to Traefik, which k3s's ServiceLB serves on dragon's ports 80/443; point
-  a DNS-only (unproxied) Cloudflare record at it. Use Tailscale Funnel instead for quick, temporary sharing.
+  a DNS-only (unproxied) Cloudflare record at it.
   Raw TCP (Gitea SSH on port 22) goes through a dedicated Traefik entrypoint and an
   `IngressRouteTCP`, as in `gitea/ingressroutetcp.yaml`.
 - **Service types:** ClusterIP only. Traefik is the one LoadBalancer Service (served by

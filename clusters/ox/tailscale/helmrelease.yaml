@@ -1,8 +1,8 @@
 # The Tailscale Kubernetes Operator (tailnet device `ox`):
 #   - Service  `type: LoadBalancer` + `loadBalancerClass: tailscale` → tailnet device
-#   - Ingress  `ingressClassName: tailscale` → https://<name>.wyvern-vector.ts.net
-#   - Funnel: add `tailscale.com/funnel: "true"` to a tailscale Ingress *without* the
-#     proxy-group annotation (ProxyGroup Ingresses are Tailscale Services; no Funnel)
+#   - Ingress  `ingressClassName: tailscale` → https://<name>.wyvern-vector.ts.net, always on
+#     the `ingress` ProxyGroup. Standalone proxies and Funnel are blocked (ingress-policy.yaml);
+#     public apps go through Traefik.
 #   - kubectl over the tailnet via its API server proxy: `tailscale configure kubeconfig ox`
 #
 # Tailnet prerequisites (see the tailscale-operator docs):
@@ -13,7 +13,6 @@
 #     autoApprovers.services allowing tag:k8s to host tag:server Services
 #   - a grant giving you `tailscale.com/cap/kubernetes` impersonation of system:masters on
 #     tag:k8s-operator, for the API server proxy
-#   - nodeAttrs `{"target": ["tag:k8s"], "attr": ["funnel"]}` so operator proxies can use Funnel
 apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
 metadata:

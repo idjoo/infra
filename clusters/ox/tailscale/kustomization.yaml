@@ -7,5 +7,6 @@ resources:
   - helmrepository.yaml
   - helmrelease.yaml
   - operator-oauth.sops.yaml
+  - ingress-policy.yaml
   - proxyclass.yaml
   - proxygroup.yaml
