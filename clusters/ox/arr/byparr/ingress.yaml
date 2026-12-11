@@ -1,10 +1,11 @@
-# https://byparr.wyvern-vector.ts.net, tailnet only, on a standalone operator
-# proxy (tag:k8s). It was Funnelled (public) until 2026-12-12; to re-enable, add
-# `tailscale.com/funnel: "true"` (only works off the `ingress` ProxyGroup).
+# https://byparr.wyvern-vector.ts.net (Tailscale Service svc:byparr, tailnet only).
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
   name: byparr
+  annotations:
+    tailscale.com/proxy-group: ingress
+    tailscale.com/tags: tag:server
 spec:
   ingressClassName: tailscale
   defaultBackend:
