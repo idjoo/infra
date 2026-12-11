@@ -126,8 +126,8 @@ spec:
           SIGNING_EMAIL: gitea@idjo.cc
           INITIAL_COMMIT: always
           WIKI: always
-          # Sign web edits only for users with a key on file and 2FA on; sign merges only
-          # when the base branch and every merged commit are already signed.
+          # Sign web edits and merges only for users with a key on file and 2FA on. Merges skip
+          # basesigned/commitssigned: unsigned bot PRs and history would otherwise block signing forever.
           CRUD_ACTIONS: pubkey, twofa
           MERGES: pubkey, twofa
         service:
