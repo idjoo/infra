@@ -128,6 +128,13 @@
 	//   },
 	// ],
 	"grants": [
+		// Peer relay on dragon-tail (100.114.34.97, UDP 40000): peers that can't connect directly
+		// (dragon is behind OCI's hard NAT) relay through it instead of DERP Singapore.
+		{
+			"src": ["*"],
+			"dst": ["100.114.34.97"],
+			"app": {"tailscale.com/cap/relay": []},
+		},
 		{
 			"src": ["autogroup:member"],
 			"dst": ["tag:server"],
