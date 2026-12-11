@@ -63,6 +63,11 @@ spec:
               value: "30"
             - name: DECYPHARR_USENET__PROVIDERS__0__BACKBONE
               value: usenetexpress
+            # STAT every article before reporting "completed". At the 1% default, releases with
+            # DMCA'd chunks pass, then sit in the arr queues as importPending (ffprobe I/O error)
+            # instead of failing so Sonarr/Radarr blocklist them and grab another.
+            - name: DECYPHARR_USENET__IMPORT_AVAILABILITY_SAMPLE_PERCENT
+              value: "100"
           envFrom:
             - secretRef:
                 name: media-env
