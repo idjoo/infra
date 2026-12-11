@@ -51,9 +51,10 @@ spec:
               value: radarr
             - name: DECYPHARR_ARRS__1__HOST
               value: http://radarr.arr.svc.cluster.local:7878
-            # NewsDemon 1TB block (UsenetExpress backbone); login in media-env.
+            # NewsDemon 1TB block (UsenetExpress backbone); login in media-env. The EU server keeps
+            # articles the US one has dropped to DMCA notices (spot-checked 2026-12-11).
             - name: DECYPHARR_USENET__PROVIDERS__0__HOST
-              value: news.newsdemon.com
+              value: eu.newsdemon.com
             - name: DECYPHARR_USENET__PROVIDERS__0__PORT
               value: "563"
             - name: DECYPHARR_USENET__PROVIDERS__0__SSL
