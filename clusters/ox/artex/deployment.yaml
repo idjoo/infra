@@ -10,14 +10,15 @@
 # makes `tailscale up` fail on every restart).
 #
 # Kill switch: before tailscaled starts, OUTPUT drops everything except loopback, tailscale0,
-# tailscaled's own packets (fwmark 0x80000), replies on established connections (the tailnet
-# ingress and kubelet probes come in from this node's pod subnet), and Postgres. If the tunnel
-# is down ARTEX has no internet instead of scanning from dragon's address, and agents can't
-# reach any other pod or Service in the cluster.
-# Postgres is the fixed ClusterIP of databases/pg-artex. An `ip rule` ahead of tailscale's
-# (5210+) keeps it out of the tunnel: with an exit node on, every address outside the pod's own
-# subnet, ClusterIPs and the cluster DNS included, is routed to Mullvad. That is also why DNS
-# goes to public resolvers through the tunnel, which keeps target lookups from leaking.
+# tailscaled's own packets (fwmark 0x80000), replies on established connections, and the
+# cluster itself (pods 10.42.0.0/16, Services 10.43.0.0/16): the cluster is one flat network,
+# so ARTEX reaches and is reached by any pod or Service, on any node. If the tunnel is down
+# ARTEX has no internet instead of scanning from dragon's address.
+# An `ip rule` ahead of tailscale's (5210+) keeps the cluster ranges out of the tunnel: with an
+# exit node on, every address outside the pod's own subnet would otherwise be routed to
+# Mullvad, including replies to the ingress proxy on dragon-tail. DNS still goes to public
+# resolvers through the tunnel (dnsPolicy None), which keeps target lookups from leaking, so
+# use ClusterIPs, not Service names (Postgres is databases/pg-artex, 10.43.54.32).
 # Check the VPN: kubectl -n artex exec deploy/artex -c artex -- curl -s https://am.i.mullvad.net/json
 apiVersion: apps/v1
 kind: Deployment
@@ -52,7 +53,6 @@ spec:
             - /bin/sh
             - -euc
             - |
-              pg=10.43.54.32
               for t in iptables-nft ip6tables-nft; do
                 $t -F OUTPUT   # a sidecar restart keeps the pod's netns and its old rules
                 $t -A OUTPUT -o lo -j ACCEPT
@@ -61,9 +61,11 @@ spec:
                 $t -A OUTPUT -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
                 $t -P OUTPUT DROP
               done
-              iptables-nft -A OUTPUT -d "$pg" -p tcp --dport 5432 -j ACCEPT
-              ip rule del to "$pg" lookup main priority 5000 2>/dev/null || true
-              ip rule add to "$pg" lookup main priority 5000
+              for cidr in 10.42.0.0/16 10.43.0.0/16; do   # cluster pods and Services
+                iptables-nft -A OUTPUT -d "$cidr" -j ACCEPT
+                ip rule del to "$cidr" lookup main priority 5000 2>/dev/null || true
+                ip rule add to "$cidr" lookup main priority 5000
+              done
               exec /usr/local/bin/containerboot
           env:
             - name: TS_HOSTNAME
