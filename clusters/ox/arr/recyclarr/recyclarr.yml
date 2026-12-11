@@ -8,7 +8,8 @@
 # the floors are lowered so worse-scored releases stay eligible as fallbacks: when Decypharr
 # answers 451, Sonarr/Radarr move on to the next release in the same search.
 #   min_format_score -20000: LQ groups, x265 (HD), HDR etc. are tried last instead of rejected.
-#   Language: Not Original scores -30000, below that floor, so dubs are still rejected outright.
+#   Language: Not Original scores below each profile floor (-30000; anime -20000), so dubs are
+#   still rejected outright.
 #   min size 0: small x265 encodes are fine for streaming; nothing is stored locally anyway.
 #
 # Profiles: "720p > 1080p > 2160p" is the default (lighter on the home line); "1080p > 2160p"
@@ -224,3 +225,7 @@ sonarr:
             score: -30000
           - name: "1080p > 2160p"
             score: -30000
+          # Anime floor is -10000, so -20000 rejects dub-only releases there too. Dual-audio
+          # keeps the Japanese track, so it doesn't match and stays allowed.
+          - name: "Anime 1080p > SD"
+            score: -20000
