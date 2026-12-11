@@ -51,6 +51,17 @@ spec:
               value: radarr
             - name: DECYPHARR_ARRS__1__HOST
               value: http://radarr.arr.svc.cluster.local:7878
+            # NewsDemon 1TB block (UsenetExpress backbone); login in media-env.
+            - name: DECYPHARR_USENET__PROVIDERS__0__HOST
+              value: news.newsdemon.com
+            - name: DECYPHARR_USENET__PROVIDERS__0__PORT
+              value: "563"
+            - name: DECYPHARR_USENET__PROVIDERS__0__SSL
+              value: "true"
+            - name: DECYPHARR_USENET__PROVIDERS__0__MAX_CONNECTIONS
+              value: "30"
+            - name: DECYPHARR_USENET__PROVIDERS__0__BACKBONE
+              value: usenetexpress
           envFrom:
             - secretRef:
                 name: media-env
