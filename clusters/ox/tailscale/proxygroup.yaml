@@ -7,5 +7,6 @@ metadata:
 spec:
   type: ingress
   replicas: 2
+  proxyClass: ingress   # spreads the replicas across nodes (proxyclass.yaml)
   tags:
     - tag:k8s
