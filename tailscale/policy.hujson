@@ -93,8 +93,6 @@
 		{"target": ["100.126.79.91"], "attr": ["mullvad"]},
 		{"target": ["100.84.132.1"], "attr": ["mullvad"]},
 		{"target": ["100.103.49.2"], "attr": ["mullvad"]},
-		// Tailscale operator proxies on k3s (dragon) may serve Funnel (tailscale.com/funnel annotation)
-		{"target": ["tag:k8s"], "attr": ["funnel"]},
 	],
 
 	"tagOwners": {
