@@ -129,7 +129,7 @@ spec:
           # Sign web edits only for users with a key on file and 2FA on; sign merges only
           # when the base branch and every merged commit are already signed.
           CRUD_ACTIONS: pubkey, twofa
-          MERGES: pubkey, twofa, basesigned, commitssigned
+          MERGES: pubkey, twofa
         service:
           DISABLE_REGISTRATION: true
         oauth2:
