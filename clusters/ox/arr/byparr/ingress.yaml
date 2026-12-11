@@ -1,13 +1,10 @@
-# https://byparr.wyvern-vector.ts.net, a standalone operator proxy (tag:k8s).
-# Not on the `ingress` ProxyGroup like the other apps: ProxyGroup Ingresses are
-# Tailscale Services, and those can't use Funnel.
-# Funnel: public, and Byparr has no auth — anyone with the URL can use it.
+# https://byparr.wyvern-vector.ts.net, tailnet only, on a standalone operator
+# proxy (tag:k8s). It was Funnelled (public) until 2026-12-12; to re-enable, add
+# `tailscale.com/funnel: "true"` (only works off the `ingress` ProxyGroup).
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
   name: byparr
-  annotations:
-    tailscale.com/funnel: "true"
 spec:
   ingressClassName: tailscale
   defaultBackend:
