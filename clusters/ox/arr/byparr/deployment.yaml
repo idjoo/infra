@@ -16,6 +16,21 @@ spec:
       labels:
         app.kubernetes.io/name: byparr
     spec:
+      # Stateless, so it prefers the dragon-tail worker to take load off dragon.
+      # Preferred, not required: if dragon-tail is down it reschedules on dragon.
+      tolerations:
+        - key: dragon.idjo.cc/worker
+          operator: Exists
+          effect: NoSchedule
+      affinity:
+        nodeAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+            - weight: 100
+              preference:
+                matchExpressions:
+                  - key: kubernetes.io/hostname
+                    operator: In
+                    values: [dragon-tail]
       enableServiceLinks: false
       containers:
         - name: byparr
