@@ -10,7 +10,6 @@ resources:
   - media-env.sops.yaml
   - tracearr-env.sops.yaml
   - bazarr
-  - byparr
   - decypharr
   - houndarr
   - jellyfin
