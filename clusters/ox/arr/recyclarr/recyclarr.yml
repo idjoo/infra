@@ -9,7 +9,7 @@
 # answers 451, Sonarr/Radarr move on to the next release in the same search.
 #   min_format_score -20000: LQ groups, x265 (HD), HDR etc. are tried last instead of rejected.
 #   Language: Not Original scores below each profile floor (-30000; anime -20000), so dubs are
-#   still rejected outright.
+#   still rejected outright. VOSTFR (French-subtitled) releases get the same treatment.
 #   min size 0: small x265 encodes are fine for streaming; nothing is stored locally anyway.
 #
 # Profiles: "720p > 1080p > 2160p" is the default (lighter on the home line); "1080p > 2160p"
@@ -114,6 +114,14 @@ radarr:
       # Below the -20000 floor: a dub (e.g. a German-only release) is never a fallback.
       - trash_ids:
           - d6e9318c875905d6cfb5bee961afcea9 # Language: Not Original
+        assign_scores_to:
+          - name: "720p > 1080p > 2160p"
+            score: -30000
+          - name: "1080p > 2160p"
+            score: -30000
+      # French-subtitled (VOSTFR, SUBFRENCH) releases: the guide's -10000 is above the floor.
+      - trash_ids:
+          - 9172b2f683f6223e3a1846427b417a3d # VOSTFR
         assign_scores_to:
           - name: "720p > 1080p > 2160p"
             score: -30000
@@ -227,5 +235,16 @@ sonarr:
             score: -30000
           # Anime floor is -10000, so -20000 rejects dub-only releases there too. Dual-audio
           # keeps the Japanese track, so it doesn't match and stays allowed.
+          - name: "Anime 1080p > SD"
+            score: -20000
+      # French-subtitled (VOSTFR, SUBFRENCH) releases, e.g. Iruma-kun "saison 2 VOSTFR" from
+      # NanDesuKa. The guide's -10000 only equals the anime floor, so score below every floor.
+      - trash_ids:
+          - 07a32f77690263bb9fda1842db7e273f # VOSTFR
+        assign_scores_to:
+          - name: "720p > 1080p > 2160p"
+            score: -30000
+          - name: "1080p > 2160p"
+            score: -30000
           - name: "Anime 1080p > SD"
             score: -20000
