@@ -16,3 +16,4 @@ resources:
   - cert-manager
   - headlamp
   - wkd
+  - descheduler

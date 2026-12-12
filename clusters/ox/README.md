@@ -28,6 +28,7 @@ the app has an official chart:
 | `artex/`     | ARTEX at artex.wyvern-vector.ts.net, its own Tailscale node out through Mullvad |
 | `cliproxyapi/` | CLIProxyAPI + its hub dashboard at hub.wyvern-vector.ts.net                |
 | `headlamp/`  | Headlamp cluster UI with the Flux plugin at headlamp.wyvern-vector.ts.net (tailnet = auth) |
+| `descheduler/` | Evicts pods so they return to the node their preferred nodeAffinity names (e.g. dragon-tail) |
 
 A namespace folder's `kustomization.yaml` sets `namespace:` for everything under it, so
 app manifests leave it out. A new folder must be added to the root `kustomization.yaml`.
