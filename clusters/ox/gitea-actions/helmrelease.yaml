@@ -1,17 +1,23 @@
 # Gitea Actions runner (StatefulSet gitea-actions-runner, one container, ~20Mi idle). It polls
 # Gitea and starts one pod per job (up to runner.capacity at once), removed when the job ends.
+# The runner itself stays on dragon; its job pods run on dragon-tail (amd64) unless a job asks
+# for arm64.
 #
 # Labels (runs-on):
-#   ubuntu-latest, ubuntu-24.04, ubuntu-22.04   Gitea's runner images (multi-arch; dragon is arm64)
+#   ubuntu-latest, ubuntu-24.04, ubuntu-22.04   Gitea's runner images (multi-arch), on dragon-tail
 #   build                                       adds a rootless BuildKit sidecar for image builds
-#   amd64                                       runs the job on an amd64 worker (dragon-tail), natively
+#   arm64                                       runs the job on dragon (arm64) instead, natively
+#   amd64                                       explicit amd64; same as the default (kept for old workflows)
 #
-# Labels combine: each one in runs-on layers its pod template on, in order. So
-#   runs-on: [ubuntu-latest, amd64]          an x86_64 job
-#   runs-on: [ubuntu-latest, build, amd64]   a native amd64 image build (no QEMU)
-# dragon-tail has 2 GB: amd64 jobs are capped at 1536Mi and queue (Pending) when it is full.
+# Labels combine: each one in runs-on layers its pod template on, in order, over the shared
+# pod_template (maps merge key by key, so arm64's nodeSelector replaces the default one). So
+#   runs-on: ubuntu-latest           an x86_64 job on dragon-tail
+#   runs-on: [build, arm64]          a native arm64 image build on dragon (no QEMU)
+# dragon-tail has 2 GB: its jobs are capped at 1536Mi and queue (Pending) when it is full.
+# Jobs that need more memory can ask for arm64 (dragon, 6Gi cap). Neither node has QEMU, so
+# an image build must run on the node matching its --platform.
 #
-# Image builds: `runs-on: [ubuntu-latest, build]`, then
+# Image builds: `runs-on: [ubuntu-latest, build]` (add arm64 for an arm64 image), then
 #   docker buildx create --name ci --driver remote tcp://127.0.0.1:1234 --use
 # and docker/build-push-action (or `docker buildx build --push`) as usual. BuildKit runs as
 # uid 1000 with seccomp and AppArmor unconfined (rootless BuildKit needs both); not privileged.
@@ -76,6 +82,7 @@ spec:
               - ubuntu-22.04:kubernetes://docker.gitea.com/runner-images:ubuntu-22.04
               - build:kubernetes://docker.gitea.com/runner-images:ubuntu-latest
               - amd64:kubernetes://docker.gitea.com/runner-images:ubuntu-latest
+              - arm64:kubernetes://docker.gitea.com/runner-images:ubuntu-latest
           cache:
             # actions/cache and setup-* caching, served from the runner pod (job pods reach
             # it on the runner's pod IP).
@@ -89,28 +96,31 @@ spec:
               # the API server; falls back to the API server if that fails.
               mode: auto
               port: 8089
+            # Every job: dragon-tail (amd64), capped to fit its 2 GB.
             pod_template:
               spec:
                 enableServiceLinks: false
+                nodeSelector:
+                  kubernetes.io/arch: amd64
+                tolerations:
+                  - key: dragon.idjo.cc/worker
+                    operator: Exists
+                    effect: NoSchedule
                 containers:
                   - name: job
                     resources:
                       requests: {cpu: 100m, memory: 256Mi}
-                      limits: {memory: 6Gi}
+                      limits: {memory: 1536Mi}
             pod_templates:
-              amd64:
+              # The amd64 label needs no template: it is the default.
+              arm64:
                 spec:
                   nodeSelector:
-                    kubernetes.io/arch: amd64
-                  tolerations:
-                    - key: dragon.idjo.cc/worker
-                      operator: Exists
-                      effect: NoSchedule
+                    kubernetes.io/arch: arm64
                   containers:
                     - name: job
                       resources:
-                        requests: {cpu: 100m, memory: 256Mi}
-                        limits: {memory: 1536Mi}
+                        limits: {memory: 6Gi}
               build:
                 spec:
                   initContainers:
