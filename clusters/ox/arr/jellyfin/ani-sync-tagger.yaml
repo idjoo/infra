@@ -1,0 +1,41 @@
+# Ani-Sync (AniList sync plugin) should only see series/movies tagged `anime` in Jellyfin.
+# See ani-sync-tagger.py; the API key is a Jellyfin API key named ani-sync-tagger.
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: ani-sync-tagger
+spec:
+  schedule: "*/10 * * * *"
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 2
+  jobTemplate:
+    spec:
+      backoffLimit: 1
+      ttlSecondsAfterFinished: 3600
+      template:
+        spec:
+          restartPolicy: Never
+          enableServiceLinks: false
+          containers:
+            - name: tagger
+              image: docker.io/library/python:3.13-alpine@sha256:b47659d21a60135f52f162f9a9234784dcef99bdbaf6cd57c8486bfd0eddb29d
+              command: ["python", "/script/ani-sync-tagger.py"]
+              env:
+                - name: JELLYFIN_URL
+                  value: http://jellyfin.arr.svc.cluster.local:8096
+                - name: JELLYFIN_API_KEY
+                  valueFrom:
+                    secretKeyRef:
+                      name: ani-sync-tagger
+                      key: JELLYFIN_API_KEY
+              resources:
+                requests: {cpu: 10m, memory: 32Mi}
+                limits: {memory: 128Mi}
+              volumeMounts:
+                - name: script
+                  mountPath: /script
+          volumes:
+            - name: script
+              configMap:
+                name: ani-sync-tagger

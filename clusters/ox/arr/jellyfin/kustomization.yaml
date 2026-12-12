@@ -4,3 +4,9 @@ resources:
   - deployment.yaml
   - service.yaml
   - ingress.yaml
+  - ani-sync-tagger.yaml
+  - ani-sync-tagger.sops.yaml
+configMapGenerator:
+  - name: ani-sync-tagger
+    files:
+      - ani-sync-tagger.py

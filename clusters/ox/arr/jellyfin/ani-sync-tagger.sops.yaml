@@ -1,0 +1,31 @@
+apiVersion: v1
+kind: Secret
+metadata:
+    name: ani-sync-tagger
+    namespace: arr
+stringData:
+    JELLYFIN_API_KEY: ENC[AES256_GCM,data:iC9UKqH11pp1t8acKtyKRX4FSemHcuI17/1kn0/V5nU=,iv:y5+2yj+vrO6851AIAII2AHbw8LmPzEjoXcNm0g1ahvI=,tag:AqAPlMd4UDZ5CGUbwscVKQ==,type:str]
+sops:
+    age:
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBkdHNRZjJlSm16c0g3SDAy
+            TVlDNEJHYXYwNndqNWxsTzRCMVBrQ0JDL0h3CjZ5MGt2c2lncnIyQksyTU1yenNM
+            WmlQRHdhYWF4T1VQWC8vR0lwT01wdFEKLS0tIGx0cWJpL1BCRHlOVEE2enMwWHpE
+            UUk2Y0hEY2FWOUxvZTFFZnlRQXVYdDgK/v84Htd9Huedxnfh69mi0lRNLNFRMmQ/
+            HSzGIgZ0DS+beKVh2w5NqEPNRPDL2SNvWdXiE7B5GE7A8drEn9QXow==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age1rp5qaut9v7lwrv5z3j5zwkrwr56j49unla054ntpm9qcrkeln4tsuzzzrs
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSAxZkhQNFhnMHNDaXlxYlcv
+            YWtmTCtJcjlsVDN3WElEUkFxR0k3bFY1UDBNCll3VHdPcVcxL0V2VDl2ZGxEKzBa
+            aTNQcnZ1SWpLRmxMMDVwbjdSeDhPWEEKLS0tIFNHWjMvT1RnZ1ZBVlJzeUFydklP
+            N0pHcHNZUG1OM2xYWjRiVFZrcmNGU0EK8MMZaZk7zeuiwUAzFpgXjTf9H3MLo3r4
+            604g4sa5BnxnGkErMWd3YzvRJEjpshNKMOrHPwxno/nA9faXSLTpiQ==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age1k2e5cle465gaw404avc69j7st02234g2wsueuccc4tk5gdhg4d3sgww8q3
+    encrypted_regex: ^(data|stringData)$
+    lastmodified: "2026-12-12T21:03:43Z"
+    mac: ENC[AES256_GCM,data:Be3NDSAMlLoDnhOvxFwUPmc2FQ3tDcDbmoA5Q30lFviosjVV1mRUJuidg+2xx4EzDQJSHfwC/Gm80PcYyoGl5KH8W6Zzb0sxzL45CvmQPq63fWOY4rt3kBQ/Bh5kJdyEoQSQ5e+LxCuZpTqQttMYZSezdDqskBn/tVnHGeMoc/Q=,iv:GOcWoibj3uA0Sr94T8GOQwd55rZr7sNXtnxRVcgVrEE=,tag:eY//3Z3fOpz/kHe9xCXndw==,type:str]
+    version: 3.13.3
