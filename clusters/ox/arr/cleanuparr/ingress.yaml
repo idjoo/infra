@@ -1,0 +1,18 @@
+# https://cleanuparr.wyvern-vector.ts.net (Tailscale Service svc:cleanuparr)
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: cleanuparr
+  annotations:
+    tailscale.com/proxy-group: ingress
+    tailscale.com/tags: tag:server
+spec:
+  ingressClassName: tailscale
+  defaultBackend:
+    service:
+      name: cleanuparr
+      port:
+        name: http
+  tls:
+    - hosts:
+        - cleanuparr
