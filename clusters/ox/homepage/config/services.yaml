@@ -6,7 +6,7 @@
     - Jellyfin:
         icon: jellyfin.png
         href: https://jellyfin.wyvern-vector.ts.net
-        description: Movies, TV, anime, dramas, music
+        description: Movies, TV, anime, dramas
         siteMonitor: http://jellyfin.arr.svc.cluster.local:8096/health
         widget:
           type: jellyfin
