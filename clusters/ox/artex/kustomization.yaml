@@ -1,7 +1,6 @@
 # ARTEX autonomous pentest platform: https://artex.wyvern-vector.ts.net (tailnet only).
 # Moved off the Komodo stack (stacks/artex) on 2026-12-09. Data is the `artex` database on the
-# shared Postgres plus hostPath state in /var/lib/stacks/artex; all of its outbound traffic
-# leaves through Mullvad (see deployment.yaml).
+# shared Postgres plus hostPath state in /var/lib/stacks/artex.
 #
 # The image is built in Gitea Actions (idjo/artex, .gitea/workflows/image.yml) and pushed to
 # git.idjo.cc/idjo/artex:<short sha>. To upgrade: push or merge to idjo/artex's main branch,
