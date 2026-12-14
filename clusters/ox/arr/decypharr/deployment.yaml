@@ -51,8 +51,24 @@ spec:
               value: radarr
             - name: DECYPHARR_ARRS__1__HOST
               value: http://radarr.arr.svc.cluster.local:7878
-            # NewsDemon 1TB block (UsenetExpress backbone); login in media-env. The EU server keeps
-            # articles the US one has dropped to DMCA notices (spot-checked 2026-12-11).
+            # Usenet providers; logins in media-env. Primary: Newshosting unlimited (Omicron
+            # backbone). Backup: NewsDemon 1TB block (UsenetExpress), only asked for articles every
+            # primary lacks, so the block is spent on fills alone. Its EU server keeps articles the
+            # US one has dropped to DMCA notices (spot-checked 2026-12-11).
+            - name: DECYPHARR_USENET__PROVIDERS__1__HOST
+              value: news.newshosting.com   # news.eu.newshosting.com's TLS cert doesn't cover its name
+            - name: DECYPHARR_USENET__PROVIDERS__1__PORT
+              value: "563"
+            - name: DECYPHARR_USENET__PROVIDERS__1__SSL
+              value: "true"
+            - name: DECYPHARR_USENET__PROVIDERS__1__MAX_CONNECTIONS
+              value: "50"   # plan allows 100
+            - name: DECYPHARR_USENET__PROVIDERS__1__BACKBONE
+              value: omicron
+            - name: DECYPHARR_USENET__PROVIDERS__0__BACKUP
+              value: "true"
+            - name: DECYPHARR_USENET__PROVIDERS__0__PRIORITY
+              value: "1"
             - name: DECYPHARR_USENET__PROVIDERS__0__HOST
               value: eu.newsdemon.com
             - name: DECYPHARR_USENET__PROVIDERS__0__PORT
@@ -60,7 +76,7 @@ spec:
             - name: DECYPHARR_USENET__PROVIDERS__0__SSL
               value: "true"
             - name: DECYPHARR_USENET__PROVIDERS__0__MAX_CONNECTIONS
-              value: "30"
+              value: "20"
             - name: DECYPHARR_USENET__PROVIDERS__0__BACKBONE
               value: usenetexpress
             # STAT every article before reporting "completed". At the 1% default, releases with
