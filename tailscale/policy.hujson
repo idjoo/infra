@@ -20,18 +20,10 @@
 	"acls": [
 		// Allow all connections.
 		// Comment this section out if you want to define specific restrictions.
-		// Everything except tag:artex may reach everything (was src "*").
 		{
 			"action": "accept",
 			"src":    ["autogroup:member", "tag:server", "tag:exit", "tag:lb-whatsapp"],
 			"dst":    ["*:*"],
-		},
-		// tag:artex (ARTEX's VPN sidecar, dragon-artex: infra clusters/ox/artex) only gets the internet,
-		// through its Mullvad exit node; it can't reach tailnet devices.
-		{
-			"action": "accept",
-			"src":    ["tag:artex"],
-			"dst":    ["autogroup:internet:*"],
 		},
 
 		// Allow users in "group:example" to access "tag:example", but only from
@@ -88,8 +80,6 @@
 			"target": ["100.66.23.1"],
 			"attr":   ["funnel"],
 		},
-		// was Room 302 TV (100.93.67.81); its slot went to tag:artex
-		{"target": ["tag:artex"], "attr": ["mullvad"]},
 		{"target": ["100.126.79.91"], "attr": ["mullvad"]},
 		{"target": ["100.84.132.1"], "attr": ["mullvad"]},
 		{"target": ["100.103.49.2"], "attr": ["mullvad"]},
@@ -103,7 +93,6 @@
 		"tag:lb-whatsapp":  ["autogroup:admin"],
 		// tag:k8s-operator: Tailscale Ingresses on ox publish tag:server Services
 		"tag:server": ["autogroup:admin", "tag:k8s-operator"],
-		"tag:artex":  ["autogroup:admin"],
 		// the peer relay VPS `relay` (Sumopod, stock OS, not NixOS)
 		"tag:relay":  ["autogroup:admin"],
 	},
@@ -115,7 +104,6 @@
 	},
 
 	"tests": [
-		{"src": "tag:artex", "deny": ["100.66.23.1:8787", "100.103.49.2:22"]},
 		{"src": "tag:server", "accept": ["100.103.49.2:22"]},
 	],
 
