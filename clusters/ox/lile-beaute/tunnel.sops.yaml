@@ -1,0 +1,31 @@
+apiVersion: v1
+kind: Secret
+metadata:
+    name: tunnel
+    namespace: lile-beaute
+data:
+    TUNNEL_TOKEN: ENC[AES256_GCM,data:ZHYjxYznVlXPqRT8CpAvnzHpuCSmF3defD7duo+MazMp0+SBsBkq7OudQ0xrQNqc3WgwK/bIC2JAnRCy+wZ4ENJzas6XWz5MvbFYWTZJio/oPjQJeEZTyRU7sQ4wX+XAgEgmgC0ofJ9kLQ/nurEjuPmxukoPb32f6oQB7BN/z1ysdHgwWJVoTBes7FjTOr+yoHrhp2hKVSRDxakcxKUKFZuPHpUjAlzJsaZRacjLsYH+wxx8wzFejKZyMZGdSXSG5k0b8QmCjSEJkFkMCv7AarGktm3CwTLx9sFMR9M3kxrudgJ2+Dl03ecVfxeDYffUGiMIb1T1b6sv1qpd7Wk4yY9rnMj89X4DBCd+JApiY/Dx53naRpv0VI2rITsx7Jfj19JjpZTfp8aSEYv4O5H6yAb0WiSAsC72KuUoDyMhre8=,iv:orJZ9LOb2VAN7qSxT6or8nTcAAqsuCNOMhMchELk5OM=,tag:aedXyaJF8bCk3S9DCiz3nA==,type:str]
+sops:
+    age:
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBMYWlvZnJ3TkJaS01wSW0z
+            K0NseEhKeTFoYXVuamZWd1dJT2VCek9oL2hRCm9oWFVuVHM1YjcvQ1poYzk5bmtz
+            U211ejFVTVM2R3ZMa3JRZ3VKRkI5a2cKLS0tIHE3TExNRTZsNk9vL2lDb1NZMUo3
+            enBZYy91YWFQYUJKUmRMSWwzbWlLVzQKfNNTGaJir7P7dH9OSM7jUoRyhfn9k6Jm
+            yX4fvnkAYQasUaNvM8Yd2f3TOvv1IROWma+q8/MNpu2xZzhGxWmV0w==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age1rp5qaut9v7lwrv5z3j5zwkrwr56j49unla054ntpm9qcrkeln4tsuzzzrs
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBJSXlnWlZMZDhJdnRlZDJB
+            eWVDaG9uS2x2TkR6QTZickgwbmp6YzczQXdFCnJpekZkNm9sYlVqMnlaR2lrYWxn
+            cmZKMWZjQWhjVVdRL29SMGxES2RWd28KLS0tIGl4bjh3TFZsd0RsbTVocFdSaW9r
+            NW5hZ0xlSzhZUzNvZGJiR2ZNV205eUEKOpnNSR5eKUfND3qU4SSpaRRz0hQEGe/X
+            NwHlULKc+2G6VfIzyzm56WvEUkLTsHhtVl1/99YW00Fb43nysYCb8A==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age1k2e5cle465gaw404avc69j7st02234g2wsueuccc4tk5gdhg4d3sgww8q3
+    encrypted_regex: ^(data|stringData)$
+    lastmodified: "2026-12-14T23:24:30Z"
+    mac: ENC[AES256_GCM,data:Fz9olNpBX4qMx+07TgeJ6vzvW5ngNqG1qHuQBHvXuvEE9Qlcx2tAHyj4IPSbMgZZAks3WLPMejDTDrIuPsBNxXBz8K5HyInHEFI+EX/rdciZD2WRxPrX1c6MmqUGsDss4sECMl45WaAMaSUowQrOAYn2uyc+sflDTHaHN7wkuNQ=,iv:mX9SX8KUoGtURIKKW1CfRbazlPZ5mE2lzSSrgTyiHYQ=,tag:wjQbXwdmLqR1VPE5MfuDcQ==,type:str]
+    version: 3.13.3

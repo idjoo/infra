@@ -1,0 +1,48 @@
+apiVersion: v1
+kind: Secret
+metadata:
+    name: waha
+    namespace: lile-beaute
+data:
+    WHATSAPP_SWAGGER_USERNAME: ENC[AES256_GCM,data:w9qh14ZxKw4=,iv:4iPqGc6dxGko1HKWwRUOnuVA+mwI2kenpBPFNP7UU90=,tag:A+JPkaDPNGv+YtOq1bXyxw==,type:str]
+    WAHA_PUBLIC_URL: ENC[AES256_GCM,data:29F0sIW7giWRQdDqfSVMo/GMVfMSaDxNkbIm0rTu1a8TXbgqbBem+waFCcIMMu3dgNtVrA==,iv:X6nB8p9ef2xxsrxmS5db6nUV/UYp1fOj1cPwy6e2gec=,tag:9qdEbAzU4PglotwYoBBAiA==,type:str]
+    WHATSAPP_FILES_LIFETIME: ENC[AES256_GCM,data:Z2MqcA==,iv:lO6XADhYD5foIKW3xxMfwfdKUXJFBuowhizzWQg06dE=,tag:lj0eLB3sAKbWlPgG+IVNgQ==,type:str]
+    WAHA_LOG_LEVEL: ENC[AES256_GCM,data:KttZiwKPzBA=,iv:hDu2GPi1YUwnYJ4U7DsGnkRCDeH/Mv6R0aK9Qde1Uvo=,tag:Mpz+5Vy7sJweQVDJ/l9LPQ==,type:str]
+    WHATSAPP_DEFAULT_ENGINE: ENC[AES256_GCM,data:vNw9gCiAGN8=,iv:V9neha5qCoIFNOPG+KlqbazhXUwbl2AUUOgeVGbgS4A=,tag:OMQsnwNYaoKDiBdVhyavTw==,type:str]
+    WHATSAPP_SWAGGER_ENABLED: ENC[AES256_GCM,data:eki44hAl7Io=,iv:SV4ehbBVPnU/n8lRpFiZ5xhdvNh7IXzYdRHyRr1yniA=,tag:zqO61Qy3IgV/6M+8Zq6RNw==,type:str]
+    WAHA_DASHBOARD_PASSWORD: ENC[AES256_GCM,data:QMOC2/sgfFlr5bZly98nBW+fKkZGrkKbgsehKabm9trXlp0T5z2jkMNGHqw=,iv:cdIuqLRgoZBzqpQK0i33hKpLVPeVuNj5kTyGNxH5M+U=,tag:vY0VUd+oZMGFyxFLVFREtw==,type:str]
+    WAHA_MEDIA_STORAGE: ENC[AES256_GCM,data:+s1NfnRcbz0=,iv:cMzp8ja/HInHmzTKuE9HoXx2fgimpnRYXA9bDb/YYeU=,tag:ajJTeN+Zy5cUOd9UPq96Sw==,type:str]
+    WHATSAPP_FILES_FOLDER: ENC[AES256_GCM,data:EWWRsXhwFKigohs/AVkxSw==,iv:NqnB1mxzEFgS9mvm5XAV3fqfpn2n9Kd/U4cHjoE5M7Q=,tag:Af4BDQ5BweFjE4B3E+N9+w==,type:str]
+    WAHA_LOG_FORMAT: ENC[AES256_GCM,data:q5aWsx5K5wk=,iv:92dD/LfvYJCECvaMahZlhUdztXn6UsPEQHdrhO2zeMg=,tag:+HahJA+/Z8i4mMH4AI4DOA==,type:str]
+    WHATSAPP_START_SESSION: ENC[AES256_GCM,data:zZRwxia6BjaL9zgN,iv:LCiHmWzZT3OB5087RzkzGyhwwN28C4OUVrtI/lVpsi4=,tag:LZbzkLpRGaXxVYPqXv9F5A==,type:str]
+    WAHA_DASHBOARD_ENABLED: ENC[AES256_GCM,data:sjcAsbW3V9Y=,iv:j+aObms7iimwIr9THA7Z4wCFsOkpenSPGtvQhx5mRqA=,tag:3hG6JvzZ32vt0f39vRQzaA==,type:str]
+    WAHA_BASE_URL: ENC[AES256_GCM,data:OZgCTN1GKTGu/biTOPDJx3q0QOsYGEgDdo6biQ==,iv:lDUbWMJQN2THtsjH2Rn+aa343JQatUNrV+gCBG5xtEQ=,tag:cA+u0B8WZaZZeA7fivUWTQ==,type:str]
+    WHATSAPP_SWAGGER_PASSWORD: ENC[AES256_GCM,data:X1ktwLtGPI27lTr/+UBJDCufWs3oC8qdJhw6GgPEeZFaajieYHBmDU5A1NY=,iv:9IbuQ1g39jC8xP7KaVEEhRq2pJ9s/hwueojEnOSNpMc=,tag:/2sJ6XvG8NCBTokJJaCFbQ==,type:str]
+    WAHA_PRINT_QR: ENC[AES256_GCM,data:LoTn/Qhq1rU=,iv:nov6t1VrEiSVEsFJjeQcoMvD6GdkvUmbxAHmF2Q+r2o=,tag:f00g0nZ3AAAVR2o8Z7lLkQ==,type:str]
+    WAHA_CLIENT_DEVICE_NAME: ENC[AES256_GCM,data:JtYG2A==,iv:DsuW1E39QEU7oQnvSthmYbTqYlU1FC5wzVJSgCaH/Kk=,tag:853q7bG6JqBK6aB23WqrWQ==,type:str]
+    WAHA_API_KEY: ENC[AES256_GCM,data:EMtyH+m6CLxEEnJM2s4ZJdSBSFaTlxlZ3Hgx4uUaCX6eNwQa3GNCPGBCVao=,iv:MPBbSKYGyPEgVyfzTLU3h29kg3U1EDGNqtNmqyKDLiE=,tag:VC4qFR7J9ylwYNiitDG0ww==,type:str]
+    WAHA_DASHBOARD_USERNAME: ENC[AES256_GCM,data:Ka5ZgYqjfAc=,iv:Cs6qy7vLf9JQMNeG6pLCkUEL/hyZQ4iopprUlDd2WGs=,tag:wNUMBJwR5KO26kLad0sU9w==,type:str]
+sops:
+    age:
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSB0elpFMjV4bGUzSGtLdE9K
+            bU5pYUhtaGZ5T3BOV3RPNGREcFg2ek5LbHc4CjJhbzRCci9LZ2VITVQ0bjJVQ0ZJ
+            RjJocDY0SldtZlFIQnFqTWdNUzMvVDAKLS0tIHR5M0c1dW9qcnovWmJWblJyZ1F4
+            YVQ0VzNTK2wyanQ5cUlPMjVjd1JRTkUKPkngzkNaWxBkK3Ch+3JoxkFZv1hhUVj5
+            roEk8Bhr6mgr2Zu8fmLHFQH77CaOLQvX9cgviPaYtIbwnAPL5TBXOA==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age1rp5qaut9v7lwrv5z3j5zwkrwr56j49unla054ntpm9qcrkeln4tsuzzzrs
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSB5cThTTUgzZ01mVlpJNy9a
+            TVVISnl4cHp0amNGNFhRT1kxZlhZWEVJQ1dZCm5kZEw5aFA1dTRIbTAwbDNBaFh6
+            ZG1aYVVNMUV6QzlISVRQVXBVQzFBUmcKLS0tIGlla0dlYXdrSkUxZFM0ZExVRzBK
+            ZklEdTA2YmRoL3ZDRHVUZTlTVjR0aUUKi4oFTGwam6idDs+nfsYoqPEzbpAgWuYf
+            5nyXxUrYJwJGn0B6g8h5JTD/lqBb6bKYO/V85dej5qGFgMTA9tT0ng==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age1k2e5cle465gaw404avc69j7st02234g2wsueuccc4tk5gdhg4d3sgww8q3
+    encrypted_regex: ^(data|stringData)$
+    lastmodified: "2026-12-14T23:24:30Z"
+    mac: ENC[AES256_GCM,data:e+OV2UcONNTUoV5eVbpetDFBKZsniIHN0sB3EdSYB3dCayKrXhzeB0jhiWOKuistExKr7oRT5/9Ne/lJxL635qa1a3h02NRGFgXeieU08gOHMy5kBcLSXCn6wUIZlYMStRk8zKUU/i2z0kQTI20NikJhG0i1GSAlJuze8P4XBew=,iv:HmuroMhLGB/Jdy+R2FQoqCq0iT4EQwokJOqwFDMuXJo=,tag:SxaaYsiz12gMhX41ikGXzQ==,type:str]
+    version: 3.13.3

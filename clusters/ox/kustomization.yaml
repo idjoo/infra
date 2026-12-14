@@ -5,6 +5,7 @@ resources:
   - tailscale
   - arr
   - homepage
+  - lile-beaute
   - gitea
   - gitea-actions
   - vaultwarden

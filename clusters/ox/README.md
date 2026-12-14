@@ -18,6 +18,7 @@ the app has an official chart:
 | `tailscale/` | The Tailscale operator, and the `ingress` ProxyGroup that serves every Tailscale Ingress |
 | `arr/`       | The media stack, namespace `arr`, one sub-folder per app                    |
 | `homepage/`  | The tailnet start page, namespace `homepage`                                |
+| `lile-beaute/` | WAHA with its Cloudflare Tunnel sidecar and the existing dragon session |
 | `cnpg-system/` | CloudNativePG operator (never pruned)                                      |
 | `databases/` | The shared PostgreSQL (`postgres/`, CNPG + TimescaleDB) and Valkey (`valkey/`) |
 | `traefik/`   | Public ingress controller behind the OCI load balancer `nlb-public`         |

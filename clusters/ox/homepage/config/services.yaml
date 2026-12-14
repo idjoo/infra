@@ -220,21 +220,6 @@
         podSelector: app.kubernetes.io/name in (cliproxyapi, hub)
 
 - Infra:
-    - Komodo:
-        icon: komodo.svg
-        href: https://komodo.wyvern-vector.ts.net
-        description: Docker stacks on dragon
-        widget:
-          type: komodo
-          url: https://komodo.wyvern-vector.ts.net
-          key: "{{HOMEPAGE_VAR_KOMODO_KEY}}"
-          secret: "{{HOMEPAGE_VAR_KOMODO_SECRET}}"
-          showStacks: true
-          fields: ["total", "running", "down", "unhealthy"]
-          highlight:
-            unhealthy:
-              numeric:
-                - {level: danger, when: gt, value: 0}
     - Headlamp:
         icon: headlamp.svg
         href: https://headlamp.wyvern-vector.ts.net
