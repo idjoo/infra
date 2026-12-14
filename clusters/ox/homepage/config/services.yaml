@@ -189,7 +189,7 @@
           type: gitea
           url: http://gitea-http.gitea.svc.cluster.local:3000
           key: "{{HOMEPAGE_VAR_GITEA_KEY}}"
-          fields: ["repositories", "notifications", "issues", "pulls"]
+          fields: ["notifications", "issues", "pulls"]
     - Vaultwarden:
         icon: vaultwarden.svg
         href: https://vault.idjo.cc
@@ -198,7 +198,7 @@
         namespace: vaultwarden
         app: vaultwarden
     - ARTEX:
-        icon: https://artex.wyvern-vector.ts.net/icon.png
+        icon: /icons/artex.png  # local copy: ARTEX sends CORP same-origin, which blocks a cross-site <img>
         href: https://artex.wyvern-vector.ts.net
         description: Autonomous pentesting
         siteMonitor: http://artex.artex.svc.cluster.local:8787

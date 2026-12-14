@@ -23,3 +23,4 @@ configMapGenerator:
   - name: homepage-icons
     files:
       - config/icons/hub.svg
+      - config/icons/artex.png

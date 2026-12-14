@@ -173,3 +173,8 @@ input:focus-visible {
     row-gap: 0.5rem;
   }
 }
+
+/* Bookmark names stay on one line; the description truncates instead. */
+.bookmark-name {
+  white-space: nowrap;
+}
