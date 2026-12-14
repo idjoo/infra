@@ -1,0 +1,44 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: descheduler
+spec:
+  interval: 1h
+  chart:
+    spec:
+      chart: descheduler
+      version: 0.37.0
+      sourceRef:
+        kind: HelmRepository
+        name: descheduler
+  values:
+    kind: CronJob
+    schedule: "*/5 * * * *"
+    resources:
+      requests: {cpu: 20m, memory: 64Mi}
+      limits: {memory: 256Mi}
+    # Replaces the chart's default profile (lists aren't merged), which also rebalances by
+    # node utilisation, duplicates and restarts.
+    deschedulerPolicy:
+      profiles:
+        - name: prefer-nodes
+          pluginConfig:
+            - name: DefaultEvictor
+              args:
+                # Only evict when the pod fits (resources, taints, selectors) on another node.
+                nodeFit: true
+                podProtections:
+                  # Stateless apps use emptyDir/hostPath; evicting them is fine.
+                  defaultDisabled:
+                    - PodsWithLocalStorage
+                  extraEnabled:
+                    - PodsWithPVC
+            - name: RemovePodsViolatingNodeAffinity
+              args:
+                # Evicts a pod when another node matches its preferred nodeAffinity better.
+                nodeAffinityType:
+                  - preferredDuringSchedulingIgnoredDuringExecution
+          plugins:
+            deschedule:
+              enabled:
+                - RemovePodsViolatingNodeAffinity
