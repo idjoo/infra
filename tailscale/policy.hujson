@@ -104,6 +104,8 @@
 		// tag:k8s-operator: Tailscale Ingresses on ox publish tag:server Services
 		"tag:server": ["autogroup:admin", "tag:k8s-operator"],
 		"tag:artex":  ["autogroup:admin"],
+		// the peer relay VPS `relay` (Sumopod, stock OS, not NixOS)
+		"tag:relay":  ["autogroup:admin"],
 	},
 
 	"autoApprovers": {
@@ -126,11 +128,11 @@
 	//   },
 	// ],
 	"grants": [
-		// Peer relay on dragon-tail (100.114.34.97, UDP 40000): peers that can't connect directly
-		// (dragon is behind OCI's hard NAT) relay through it instead of DERP Singapore.
+		// Peer relay on `relay` (Sumopod VPS with a public IP, UDP 40000): peers that can't connect
+		// directly (dragon is behind OCI's hard NAT) relay through it instead of DERP Singapore.
 		{
 			"src": ["*"],
-			"dst": ["100.114.34.97"],
+			"dst": ["tag:relay"],
 			"app": {"tailscale.com/cap/relay": []},
 		},
 		{
