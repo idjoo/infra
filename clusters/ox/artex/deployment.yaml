@@ -16,7 +16,7 @@
 # ARTEX has no internet instead of scanning from dragon's address.
 # An `ip rule` ahead of tailscale's (5210+) keeps the cluster ranges out of the tunnel: with an
 # exit node on, every address outside the pod's own subnet would otherwise be routed to
-# Mullvad, including replies to the ingress proxy on dragon-tail. DNS still goes to public
+# Mullvad, including replies to the ingress proxies. DNS still goes to public
 # resolvers through the tunnel (dnsPolicy None), which keeps target lookups from leaking, so
 # use ClusterIPs, not Service names (Postgres is databases/pg-artex, 10.43.54.32).
 # Check the VPN: kubectl -n artex exec deploy/artex -c artex -- curl -s https://am.i.mullvad.net/json
