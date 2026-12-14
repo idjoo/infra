@@ -5,7 +5,7 @@
 :root {
   --idjo-bg: #293329;
   --idjo-text: #c5cac5;
-  --idjo-muted: #8a918a;
+  --idjo-muted: #aab1aa;
   --idjo-border: #3d4f3d;
   --idjo-hover: #7dba7d;
 }
@@ -114,6 +114,7 @@ input:focus-visible {
 }
 
 .service-block-label {
+  opacity: 1;
   color: var(--idjo-muted);
   letter-spacing: 0.04em;
 }
@@ -177,4 +178,17 @@ input:focus-visible {
 /* Bookmark names stay on one line; the description truncates instead. */
 .bookmark-name {
   white-space: nowrap;
+}
+
+/* The full relay version and address need room even in narrow desktop columns. */
+.service[data-name="Tailscale relay"] {
+  container-type: inline-size;
+}
+
+@container (max-width: 32rem) {
+  .service[data-name="Tailscale relay"] .service-container {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    overflow-wrap: anywhere;
+  }
 }
