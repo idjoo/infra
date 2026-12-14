@@ -1,4 +1,5 @@
 // qBittorrent WebUI API shim in front of Decypharr, for nzb360 (and other qBittorrent remotes).
+// Sonarr/Radarr's SABnzbd clients also go through it, for the delete fix further down.
 //
 // Decypharr fakes enough of the qBittorrent API for Sonarr/Radarr, but not the polling routes
 // that remote apps use: /api/v2/sync/maindata, /api/v2/transfer/info and a few small ones all
@@ -114,9 +115,31 @@ const proxy = (req, res) => {
   req.pipe(up);
 };
 
+// SABnzbd delete of an id Decypharr no longer has answers 500 "key not found" (v2.7.2), so the
+// arr never drops the item from its queue and retries forever. Real SABnzbd says success.
+// Upstream: https://github.com/sirrobot01/decypharr/issues/474 (fix PR #500). Drop this once
+// that ships.
+const isSabDelete = (path, url) =>
+  path === "/sabnzbd/api" && url.searchParams.get("name") === "delete";
+
+const sabDelete = async (req, res) => {
+  const r = await fetch(UPSTREAM + req.url, { headers: authHeaders(req) });
+  const body = await r.text();
+  // Only when every id failed as missing: any other failure still reaches the arr.
+  const failures = body.split("Failed to delete ").slice(1);
+  if (r.status === 500 && failures.length && failures.every((f) => f.includes("key not found"))) {
+    return send(res, 200, { status: true });
+  }
+  res.writeHead(r.status, { "content-type": r.headers.get("content-type") ?? "application/json" });
+  res.end(body);
+};
+
 http
   .createServer(async (req, res) => {
     const path = req.url.split("?")[0];
+    if (req.method === "GET" && isSabDelete(path, new URL(req.url, UPSTREAM))) {
+      return sabDelete(req, res).catch((e) => send(res, 502, String(e.message), "text/plain"));
+    }
     if (noops.has(path)) return send(res, 200, "", "text/plain");
     const route = routes[path];
     if (!route) return proxy(req, res);
