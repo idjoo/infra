@@ -27,11 +27,8 @@ spec:
             - secretRef:
                 name: waha
           ports:
-            # dragon's Tailscale Serve svc:whatsapp proxies to loopback.
             - name: http
               containerPort: 3000
-              hostPort: 3000
-              hostIP: 127.0.0.1
           readinessProbe:
             tcpSocket:
               port: http

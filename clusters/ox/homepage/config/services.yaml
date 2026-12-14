@@ -207,10 +207,6 @@
     - MausBot:
         icon: https://maus.wyvern-vector.ts.net/app-icon.svg
         href: https://maus.wyvern-vector.ts.net
-    - WAHA:
-        icon: whatsapp.svg
-        href: https://whatsapp.wyvern-vector.ts.net:3000/dashboard
-        description: WhatsApp HTTP API
     - CLIProxyAPI hub:
         icon: /icons/hub.svg
         href: https://hub.wyvern-vector.ts.net

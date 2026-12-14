@@ -5,7 +5,7 @@ metadata:
     namespace: lile-beaute
 data:
     WHATSAPP_SWAGGER_USERNAME: ENC[AES256_GCM,data:w9qh14ZxKw4=,iv:4iPqGc6dxGko1HKWwRUOnuVA+mwI2kenpBPFNP7UU90=,tag:A+JPkaDPNGv+YtOq1bXyxw==,type:str]
-    WAHA_PUBLIC_URL: ENC[AES256_GCM,data:29F0sIW7giWRQdDqfSVMo/GMVfMSaDxNkbIm0rTu1a8TXbgqbBem+waFCcIMMu3dgNtVrA==,iv:X6nB8p9ef2xxsrxmS5db6nUV/UYp1fOj1cPwy6e2gec=,tag:9qdEbAzU4PglotwYoBBAiA==,type:str]
+    WAHA_PUBLIC_URL: ENC[AES256_GCM,data:8JxU2oNeO9726kvfb7lqKq2Uzloj5c3j54Ov+DjU5mGKVzPt,iv:5GQakSFwX07wMHeC5iT22MxgrGVN5brSBvC6N5HEYI4=,tag:WiGgIUQimiqPoDBQtEkvbQ==,type:str]
     WHATSAPP_FILES_LIFETIME: ENC[AES256_GCM,data:Z2MqcA==,iv:lO6XADhYD5foIKW3xxMfwfdKUXJFBuowhizzWQg06dE=,tag:lj0eLB3sAKbWlPgG+IVNgQ==,type:str]
     WAHA_LOG_LEVEL: ENC[AES256_GCM,data:KttZiwKPzBA=,iv:hDu2GPi1YUwnYJ4U7DsGnkRCDeH/Mv6R0aK9Qde1Uvo=,tag:Mpz+5Vy7sJweQVDJ/l9LPQ==,type:str]
     WHATSAPP_DEFAULT_ENGINE: ENC[AES256_GCM,data:vNw9gCiAGN8=,iv:V9neha5qCoIFNOPG+KlqbazhXUwbl2AUUOgeVGbgS4A=,tag:OMQsnwNYaoKDiBdVhyavTw==,type:str]
@@ -43,6 +43,6 @@ sops:
             -----END AGE ENCRYPTED FILE-----
           recipient: age1k2e5cle465gaw404avc69j7st02234g2wsueuccc4tk5gdhg4d3sgww8q3
     encrypted_regex: ^(data|stringData)$
-    lastmodified: "2026-12-14T23:24:30Z"
-    mac: ENC[AES256_GCM,data:e+OV2UcONNTUoV5eVbpetDFBKZsniIHN0sB3EdSYB3dCayKrXhzeB0jhiWOKuistExKr7oRT5/9Ne/lJxL635qa1a3h02NRGFgXeieU08gOHMy5kBcLSXCn6wUIZlYMStRk8zKUU/i2z0kQTI20NikJhG0i1GSAlJuze8P4XBew=,iv:HmuroMhLGB/Jdy+R2FQoqCq0iT4EQwokJOqwFDMuXJo=,tag:SxaaYsiz12gMhX41ikGXzQ==,type:str]
+    lastmodified: "2026-12-14T23:34:25Z"
+    mac: ENC[AES256_GCM,data:Pw/gLH6eWcwB5BDznCV6okkuXtvnNSZ5kOUEWI7+fpMPFme2CoMDsPnFPPXp7EVZb/ACi2sawlr9TGFaf5GmeswdnHtGZPkxmAcfOXa6d2niGBzgDwwsH01mHY/6TPjG1c5o8Hzh4vMxGFD1yiuJRRynwht7gNLTP/xeD4/qXxI=,iv:QxAZ0vsqIXPBMLDpa8pH6ynCib5FsBN+4S/1eZGA6xA=,tag:+LZrnULfyIXLGRoa1R/9JA==,type:str]
     version: 3.13.3
