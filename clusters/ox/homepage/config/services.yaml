@@ -1,13 +1,19 @@
 # Tiles. href = what the browser opens (tailnet URLs); widget.url = what Homepage's server
-# calls (cluster DNS: <app>.arr.svc.cluster.local). Keys come from homepage.env.
+# calls (cluster DNS: <app>.<ns>.svc.cluster.local). Keys come from Secret homepage-env.
 # siteMonitor gives the status dot (checked from the server, so it uses internal URLs too).
+# namespace + app (label app.kubernetes.io/name) or podSelector add the pod's CPU/memory
+# (kubernetes.yaml, mode cluster); click the status to see them, or showStats: true.
+# Icons are the apps' real logos: dashboard-icons (name.png/svg), selfh.st (sh-*), the app's
+# own favicon URL, or /icons/* (config/icons, mounted into /app/public/icons).
 
 - Watch:
     - Jellyfin:
-        icon: jellyfin.png
+        icon: jellyfin.svg
         href: https://jellyfin.wyvern-vector.ts.net
         description: Movies, TV, anime, dramas
         siteMonitor: http://jellyfin.arr.svc.cluster.local:8096/health
+        namespace: arr
+        app: jellyfin
         widget:
           type: jellyfin
           url: http://jellyfin.arr.svc.cluster.local:8096
@@ -15,108 +21,284 @@
           version: 2
           enableBlocks: true
           enableNowPlaying: true
-          fields: ["movies", "series", "episodes", "songs"]
+          enableUser: true
+          showEpisodeNumber: true
+          expandOneStreamToTwoRows: false
+          fields: ["movies", "series", "episodes"]
     - Seerr:
-        icon: jellyseerr.png
+        icon: seerr.svg
         href: https://seerr.wyvern-vector.ts.net
         description: Ask for a movie or show
         siteMonitor: http://seerr.arr.svc.cluster.local:5055
+        namespace: arr
+        app: seerr
         widget:
           type: seerr
           url: http://seerr.arr.svc.cluster.local:5055
           key: "{{HOMEPAGE_VAR_SEERR_KEY}}"
-          fields: ["pending", "processing", "available"]
+          fields: ["pending", "processing", "available", "issues"]
+          highlight:
+            pending:
+              numeric:
+                - {level: warn, when: gt, value: 0}
+            issues:
+              numeric:
+                - {level: danger, when: gt, value: 0}
     - Tracearr:
-        icon: tracearr.png
+        icon: tracearr.svg
         href: https://tracearr.wyvern-vector.ts.net
         description: Who's watching, history, sharing rules
         siteMonitor: http://tracearr.arr.svc.cluster.local:3000/health
+        namespace: arr
+        app: tracearr
+        widget:
+          type: tracearr
+          url: http://tracearr.arr.svc.cluster.local:3000
+          key: "{{HOMEPAGE_VAR_TRACEARR_KEY}}"
+          view: summary
+          fields: ["streams", "transcodes", "directplay", "bitrate"]
+          highlight:
+            transcodes:
+              numeric:
+                - {level: warn, when: gt, value: 0}
     - Wizarr:
-        icon: wizarr.png
+        icon: wizarr.svg
         href: https://wizarr.wyvern-vector.ts.net
         description: Invite someone to Jellyfin
         siteMonitor: http://wizarr.arr.svc.cluster.local:5690/health
+        namespace: arr
+        app: wizarr
+    - Coming up:
+        icon: ical.svg
+        description: Episodes and movies due from Sonarr and Radarr
+        widget:
+          type: calendar
+          view: agenda
+          maxEvents: 12
+          previousDays: 1
+          showTime: true
+          timezone: Asia/Jakarta
+          integrations:
+            - type: sonarr
+              service_group: Media apps
+              service_name: Sonarr
+              baseUrl: https://sonarr.wyvern-vector.ts.net
+            - type: radarr
+              service_group: Media apps
+              service_name: Radarr
+              baseUrl: https://radarr.wyvern-vector.ts.net
 
 - Media apps:
     - Sonarr:
-        icon: sonarr.png
+        icon: sonarr.svg
         href: https://sonarr.wyvern-vector.ts.net
         siteMonitor: http://sonarr.arr.svc.cluster.local:8989/ping
+        namespace: arr
+        app: sonarr
         widget:
           type: sonarr
           url: http://sonarr.arr.svc.cluster.local:8989
           key: "{{HOMEPAGE_VAR_SONARR_KEY}}"
+          enableQueue: true
+          highlight:
+            queued:
+              numeric:
+                - {level: warn, when: gte, value: 10}
     - Radarr:
-        icon: radarr.png
+        icon: radarr.svg
         href: https://radarr.wyvern-vector.ts.net
         siteMonitor: http://radarr.arr.svc.cluster.local:7878/ping
+        namespace: arr
+        app: radarr
         widget:
           type: radarr
           url: http://radarr.arr.svc.cluster.local:7878
           key: "{{HOMEPAGE_VAR_RADARR_KEY}}"
+          enableQueue: true
+          fields: ["wanted", "missing", "queued", "movies"]
+          highlight:
+            queued:
+              numeric:
+                - {level: warn, when: gte, value: 10}
     - Prowlarr:
-        icon: prowlarr.png
+        icon: prowlarr.svg
         href: https://prowlarr.wyvern-vector.ts.net
         siteMonitor: http://prowlarr.arr.svc.cluster.local:9696/ping
+        namespace: arr
+        app: prowlarr
         widget:
           type: prowlarr
           url: http://prowlarr.arr.svc.cluster.local:9696
           key: "{{HOMEPAGE_VAR_PROWLARR_KEY}}"
+          fields: ["numberOfGrabs", "numberOfQueries", "numberOfFailGrabs", "numberOfFailQueries"]
+          highlight:
+            numberOfFailGrabs:
+              numeric:
+                - {level: warn, when: gt, value: 0}
     - Bazarr:
-        icon: bazarr.png
+        icon: bazarr.svg
         href: https://bazarr.wyvern-vector.ts.net
         siteMonitor: http://bazarr.arr.svc.cluster.local:6767
+        namespace: arr
+        app: bazarr
         widget:
           type: bazarr
           url: http://bazarr.arr.svc.cluster.local:6767
           key: "{{HOMEPAGE_VAR_BAZARR_KEY}}"
+    - Decypharr:
+        icon: sh-decypharr
+        href: https://decypharr.wyvern-vector.ts.net
+        description: Real-Debrid bridge
+        siteMonitor: http://decypharr.arr.svc.cluster.local:8282
+        namespace: arr
+        app: decypharr
+    - Cleanuparr:
+        icon: cleanuparr.png
+        href: https://cleanuparr.wyvern-vector.ts.net
+        description: Clears stalled and failed downloads
+        siteMonitor: http://cleanuparr.arr.svc.cluster.local:11011/health
+        namespace: arr
+        app: cleanuparr
     - Houndarr:
         icon: houndarr.png
         href: https://houndarr.wyvern-vector.ts.net
         description: Retries missing items every hour
         siteMonitor: http://houndarr.arr.svc.cluster.local:8877/api/health
-    - Decypharr:
-        icon: mdi-cloud-download
-        href: https://decypharr.wyvern-vector.ts.net
-        description: Real-Debrid bridge
-        siteMonitor: http://decypharr.arr.svc.cluster.local:8282
+        namespace: arr
+        app: houndarr
+    - Recyclarr:
+        icon: recyclarr.svg
+        description: Syncs TRaSH quality profiles (no UI)
+        namespace: arr
+        app: recyclarr
+        showStats: true
 
 - Apps:
     - T3 Code:
-        icon: mdi-code-braces
+        icon: sh-t3-code
         href: https://t3.wyvern-vector.ts.net
+        description: Coding agents
     - Gitea:
-        icon: gitea.png
+        icon: gitea.svg
         href: https://git.idjo.cc
         description: Git hosting (mirrors to GitHub)
         siteMonitor: http://gitea-http.gitea.svc.cluster.local:3000/api/healthz
+        namespace: gitea
+        app: gitea
+        widget:
+          type: gitea
+          url: http://gitea-http.gitea.svc.cluster.local:3000
+          key: "{{HOMEPAGE_VAR_GITEA_KEY}}"
+          fields: ["repositories", "notifications", "issues", "pulls"]
     - Vaultwarden:
-        icon: vaultwarden.png
+        icon: vaultwarden.svg
         href: https://vault.idjo.cc
         description: Passwords
         siteMonitor: http://vaultwarden.vaultwarden.svc.cluster.local:8080/alive
+        namespace: vaultwarden
+        app: vaultwarden
     - ARTEX:
-        icon: mdi-shield-search
+        icon: https://artex.wyvern-vector.ts.net/icon.png
         href: https://artex.wyvern-vector.ts.net
+        description: Autonomous pentesting
         siteMonitor: http://artex.artex.svc.cluster.local:8787
+        namespace: artex
+        app: artex
     - MausBot:
-        icon: mdi-robot
+        icon: https://maus.wyvern-vector.ts.net/app-icon.svg
         href: https://maus.wyvern-vector.ts.net
     - WAHA:
-        icon: whatsapp.png
+        icon: whatsapp.svg
         href: https://whatsapp.wyvern-vector.ts.net:3000/dashboard
         description: WhatsApp HTTP API
+    - CLIProxyAPI hub:
+        icon: /icons/hub.svg
+        href: https://hub.wyvern-vector.ts.net
+        description: Claude, Codex and Gemini subscriptions as one API
+        siteMonitor: http://hub.cliproxyapi.svc.cluster.local:8320
+        namespace: cliproxyapi
+        podSelector: app.kubernetes.io/name in (cliproxyapi, hub)
 
 - Infra:
     - Komodo:
-        icon: komodo.png
+        icon: komodo.svg
         href: https://komodo.wyvern-vector.ts.net
-        description: Deploy the stacks
-    - CLIProxyAPI hub:
-        icon: mdi-swap-horizontal
-        href: https://hub.wyvern-vector.ts.net
-        siteMonitor: http://hub.cliproxyapi.svc.cluster.local:8320
-    - Tailscale:
-        icon: tailscale-light.png
+        description: Docker stacks on dragon
+        widget:
+          type: komodo
+          url: https://komodo.wyvern-vector.ts.net
+          key: "{{HOMEPAGE_VAR_KOMODO_KEY}}"
+          secret: "{{HOMEPAGE_VAR_KOMODO_SECRET}}"
+          showStacks: true
+          fields: ["total", "running", "down", "unhealthy"]
+          highlight:
+            unhealthy:
+              numeric:
+                - {level: danger, when: gt, value: 0}
+    - Headlamp:
+        icon: headlamp.svg
+        href: https://headlamp.wyvern-vector.ts.net
+        description: Kubernetes UI for ox
+        siteMonitor: http://headlamp.headlamp.svc.cluster.local
+        namespace: headlamp
+        app: headlamp
+    - Tailscale relay:
+        icon: tailscale.svg
         href: https://login.tailscale.com/admin/machines
         target: _blank
+        description: Peer relay VPS (Sumopod)
+        widget:
+          type: tailscale
+          deviceid: nu1LmkLuWE11CNTRL
+          key: "{{HOMEPAGE_VAR_TAILSCALE_KEY}}"
+          fields: ["address", "last_seen", "client_version", "update_available"]
+          highlight:
+            update_available:
+              string:
+                - {level: warn, when: equals, value: "Yes"}
+
+- Cluster:
+    - Traefik:
+        icon: traefik.svg
+        description: Public ingress (git, vault, openpgpkey)
+        namespace: traefik
+        app: traefik
+        showStats: true
+    - cert-manager:
+        icon: cert-manager.svg
+        description: Let's Encrypt certificates
+        namespace: cert-manager
+        podSelector: app.kubernetes.io/instance=cert-manager
+        showStats: true
+    - Flux:
+        icon: flux-cd.svg
+        href: https://git.idjo.cc/idjo/infra
+        description: GitOps from idjo/infra
+        namespace: flux-system
+        podSelector: app.kubernetes.io/part-of=flux
+        showStats: true
+    - Postgres:
+        icon: postgresql.svg
+        description: CloudNativePG cluster pg
+        namespace: databases
+        podSelector: cnpg.io/cluster=pg
+        showStats: true
+    - Valkey:
+        icon: valkey.svg
+        description: Shared cache
+        namespace: databases
+        app: valkey
+        showStats: true
+    - Tailscale ingress:
+        icon: tailscale.svg
+        description: ProxyGroup serving *.wyvern-vector.ts.net
+        namespace: tailscale
+        podSelector: tailscale.com/parent-resource=ingress
+        showStats: true
+    - Gitea runner:
+        icon: gitea.svg
+        href: https://git.idjo.cc/idjo/infra/actions
+        description: Actions jobs (arm64, on dragon)
+        namespace: gitea-actions
+        app: actions-runner
+        showStats: true

@@ -1,1 +1,7 @@
-# unused
+# https://gethomepage.dev/configs/kubernetes/
+# In-cluster ServiceAccount (deployment.yaml, rbac.yaml): pod CPU/memory on tiles and the
+# kubernetes top-bar widget. Tiles live in services.yaml, so ingress discovery stays off.
+mode: cluster
+ingress: false
+traefik: false
+gateway: false

@@ -1,12 +1,31 @@
-# https://gethomepage.dev/configs/bookmarks/  — add your everyday sites here.
+# https://gethomepage.dev/configs/bookmarks/
 - Media:
     - Real-Debrid:
-        - abbr: RD
+        - icon: real-debrid.svg
           href: https://real-debrid.com/torrents
+          description: Torrents
     - Trakt:
-        - abbr: TR
+        - icon: trakt.svg
           href: https://trakt.tv
-- Code:
+          description: Watch history
+    - AniList:
+        - icon: si-anilist
+          href: https://anilist.co
+          description: Anime list
+- Code & cloud:
     - GitHub:
-        - abbr: GH
+        - icon: github.svg
           href: https://github.com
+          description: Push mirror
+    - Tailscale:
+        - icon: tailscale.svg
+          href: https://login.tailscale.com/admin/machines
+          description: Tailnet admin
+    - Oracle Cloud:
+        - icon: oracle-cloud.svg
+          href: https://cloud.oracle.com
+          description: dragon, NLB, buckets, HeatWave
+    - Cloudflare:
+        - icon: cloudflare.svg
+          href: https://dash.cloudflare.com
+          description: DNS for idjo.cc

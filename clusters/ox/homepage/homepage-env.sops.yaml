@@ -6,6 +6,11 @@ data:
     HOMEPAGE_VAR_RADARR_KEY: ENC[AES256_GCM,data:/X+JJuDQJHozy+egARiOoDNw0eLNCzrDvNHcUhvh6mnXbkmB2QXHKNUmHCo=,iv:9XujAQo6sBfczK/G+AOQD4JRRR2CDB+sLXSFzhukAak=,tag:oivfxBzkdYpDnEtP97CQaA==,type:str]
     HOMEPAGE_VAR_SEERR_KEY: ENC[AES256_GCM,data:48wPhLLVMfMQ3lgij5nnlzEqIbEvHxUwKI4jErO+KeJiCpb88b5806FcWkPn69ZYXUf3IeO7k/MNgz/m8LUc+Nn5R2FeMsbeHfxlfnoJLlKh+kR1DSPa7I2hKpM=,iv:NR1vwbCAS8lIWugoqBeQ/6lN8o8q3Pc5UMSNRQKuhyE=,tag:PFlqijBoclrpbWP5nZXi0A==,type:str]
     HOMEPAGE_VAR_SONARR_KEY: ENC[AES256_GCM,data:hYGsP9PIhmQ8s1ES1CApY64X8piCcUYlbXDdXBuKlInGOw3hcufpuwdW5mQ=,iv:A6IvbCf7zIl9CxEaJgk4CWnhVF4rPtCkGA6/qzKUjgA=,tag:wcRUSkULDsOFDP12nkFerg==,type:str]
+    HOMEPAGE_VAR_TRACEARR_KEY: ENC[AES256_GCM,data:M2KveIdqctKwo8CUKjPs6jhBzPZZ0CIqxGf7xO+gPr4i712GqYdkHTBX9CEfWEc1BefUzNIQdmXCiMs33it3WOUWvX8=,iv:3EHv9+f7udvyLQcnKSlm6d8WTdeCYkbQFf//fDiYFIg=,tag:REwgUymM/uk71lPqdvDvWQ==,type:str]
+    HOMEPAGE_VAR_GITEA_KEY: ENC[AES256_GCM,data:Y2kd2I0SFE9hWT/8gsZzNTFJIL/dQ52bEyt03bCpVKi27Op18fTC9vOjwVs+Kp2ofnewRvWb7QM=,iv:NurGsQguOkWhQjDAQHovoFrP6FDB6EriKniRYxJmdP8=,tag:41chCKbdaKHP/A1XpKmebQ==,type:str]
+    HOMEPAGE_VAR_KOMODO_KEY: ENC[AES256_GCM,data:ddCt4A29sALFc/nrinK/oOCVuUIgKQjr7KAwudOmxoj0LWpMqw+yjkNGI7H8wa/HXP+4cMPUr/JkyWCZ,iv:9CRxZL2JmaICVCguCcPepZhuGtfXtabric+IPTiaLCM=,tag:no/aGvpDfMiRWh+K9uDFOA==,type:str]
+    HOMEPAGE_VAR_KOMODO_SECRET: ENC[AES256_GCM,data:tHIFR5zNtd8cad0SRcEkkGAlLkeJ7uQ3mfBA5+6bp8XLPWkex86PUSPraDRpnV2afeoFVPzhbHb15sSs,iv:zkGCx+KVFVdbqYH65BImJfPUj4nL7WhgBcc4ArYECEM=,tag:scJl24WFowDm1eO4f2efGg==,type:str]
+    HOMEPAGE_VAR_TAILSCALE_KEY: ENC[AES256_GCM,data:eYkE75tRStnuVMlWWGb1dlOYWiQzE4cvTd0LGwkD7h6G8AWuJWJMQ1p5RRcqnzYdthDR6iNF+wQWLAcEnnEuWlDGiu5+EHM37XcBSyiYoTE=,iv:XyDUKKfTf7vm8nE4AMxyfrHDt/qh0uUwAmrZeevdniM=,tag:5vpF2ZME8CHGASK/PdNEdw==,type:str]
 kind: Secret
 metadata:
     name: homepage-env
@@ -31,6 +36,6 @@ sops:
             -----END AGE ENCRYPTED FILE-----
           recipient: age1k2e5cle465gaw404avc69j7st02234g2wsueuccc4tk5gdhg4d3sgww8q3
     encrypted_regex: ^(data|stringData)$
-    lastmodified: "2026-12-09T08:46:25Z"
-    mac: ENC[AES256_GCM,data:PJiK/5k1twupLJU1WF87LasXpJl5Ec/NvI6NMkS9VaLXB65lwycgbJaczcGAeL/TvOYGoYAue6sBCgagwS4R6s/xCKc/vqkn73aJhCiWuUN+crdHw8Ly6U4bUVrnjvjnJRjJAtDXy9cIWkEOEd5zXGgw8zXolvW8a8fUfemDDSM=,iv:hq7QPxrD64ApG7N4oNYkb1f2jZ2Qqn2JwICOSFkU4Vo=,tag:urCpcBU7iThHqGSK2KSJ8w==,type:str]
+    lastmodified: "2026-12-14T22:20:25Z"
+    mac: ENC[AES256_GCM,data:bVo3N/468iCO3a1Stkpd/5eqamT0yZgng/mM47mGBSvtxftFU1xFyJyZi27PtRhRwp3t+p/PKFiPu7kVFByZQSQQMVyknNG/IkZWpU9Q0dNt9upmjC5wfnZ8OkAB3+yHDS6K9f6646dQzqL/5LvuqG+cAGcudh+YWnwD5qGwvN8=,iv:che9iAjx9E+/146qRYJSduiqYNEW54TeRMe2P1mZK5M=,tag:UTcFzPfJ6X3EakOzT6clnw==,type:str]
     version: 3.13.3

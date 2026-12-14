@@ -4,6 +4,7 @@ namespace: homepage
 resources:
   - namespace.yaml
   - homepage-env.sops.yaml
+  - rbac.yaml
   - deployment.yaml
   - service.yaml
   - ingress.yaml
@@ -19,3 +20,6 @@ configMapGenerator:
       - config/services.yaml
       - config/settings.yaml
       - config/widgets.yaml
+  - name: homepage-icons
+    files:
+      - config/icons/hub.svg

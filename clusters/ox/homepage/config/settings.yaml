@@ -1,21 +1,71 @@
 # https://gethomepage.dev/configs/settings/
 title: dragon
+description: Start page for the ox cluster and the tailnet
 theme: dark
-color: slate
+color: slate          # retuned into idjo.cc's green-grey in custom.css
 headerStyle: clean
+cardStyle: hairline
+blockStyle: refined
 statusStyle: dot
+useEqualHeights: true
 hideVersion: true
+disableUpdateCheck: true   # the image is pinned by digest in deployment.yaml
+disableIndexing: true
 target: _self
+language: en
+
+blockHighlights:
+  levels:
+    good: "text-[#7dba7d]"
+    warn: "bg-amber-900/30 text-amber-200"
+    danger: "bg-rose-950/70 text-rose-300"
+
+# Type anywhere to open quick launch; it searches names and descriptions, then Google.
+quicklaunch:
+  searchDescriptions: true
+  showSearchSuggestions: true
+  provider: google
+
+# Tabs: home.wyvern-vector.ts.net/#home, #arr, #ops. Bookmarks have no tab, so every tab shows them.
 layout:
   Watch:
+    tab: Home
+    icon: jellyfin.svg
     style: row
-    columns: 3
-  Media apps:
+    columns: 5
+  Apps:
+    tab: Home
+    icon: sh-t3-code
     style: row
     columns: 4
-  Apps:
+  Media apps:
+    tab: Arr
+    icon: sonarr.svg
     style: row
     columns: 4
   Infra:
+    tab: Ops
+    icon: komodo.svg
+    style: row
+    columns: 3
+  Cluster:
+    tab: Ops
+    icon: k3s.svg
     style: row
     columns: 4
+  Media:
+    style: row
+    columns: 4
+  Code & cloud:
+    style: row
+    columns: 4
+
+# Installed as an app (Add to Home Screen), long-press the icon for these.
+pwa:
+  shortcuts:
+    - name: Home
+      url: "/#home"
+    - name: Arr
+      url: "/#arr"
+    - name: Ops
+      url: "/#ops"

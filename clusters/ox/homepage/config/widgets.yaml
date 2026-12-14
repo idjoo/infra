@@ -1,11 +1,33 @@
 # Top bar. https://gethomepage.dev/widgets/
+- logo:
+    icon: k3s.svg
+    href: https://headlamp.wyvern-vector.ts.net
+- kubernetes:
+    cluster:
+      show: true
+      cpu: true
+      memory: true
+      showLabel: true
+      label: ox
+    nodes:
+      show: true
+      cpu: true
+      memory: true
+      showLabel: true
 - resources:
-    label: dragon
-    cpu: true
-    memory: true
+    label: disk
     disk: /
+    uptime: true
+- openmeteo:
+    label: Jakarta
+    latitude: -6.2088
+    longitude: 106.8456
+    timezone: Asia/Jakarta
+    units: metric
+    cache: 15
 - search:
     provider: google
+    showSearchSuggestions: true
     target: _blank
 - datetime:
     text_size: md
