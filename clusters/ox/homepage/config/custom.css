@@ -138,3 +138,38 @@ input:focus-visible {
 .information-widget-resource .resource-usage > div {
   background-color: var(--idjo-hover) !important;
 }
+
+/* One status per tile. Tiles with both a siteMonitor and a namespace/app show two dots; the
+   k8s one stays (it opens the pod stats on click), the HTTP probe dot is dropped. */
+.service-tags:has(.service-app) .service-site-monitor {
+  display: none;
+}
+
+.service-tag .bg-emerald-500 {
+  background-color: var(--idjo-hover) !important;
+}
+
+/* Footer refresh button: same muted ink as the rest, not a stray bright glyph. */
+#revalidate svg {
+  color: var(--idjo-muted) !important;
+}
+
+/* Phones: tabs stay one row, the top bar drops the decorative logo and keeps a tight stack. */
+@media (max-width: 639px) {
+  #myTab {
+    display: flex;
+    gap: 2px;
+  }
+
+  #myTab > li {
+    flex: 1 1 0;
+  }
+
+  .information-widget-logo {
+    display: none;
+  }
+
+  #widgets-wrap {
+    row-gap: 0.5rem;
+  }
+}

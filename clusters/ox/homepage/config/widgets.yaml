@@ -15,7 +15,6 @@
       memory: true
       showLabel: true
 - resources:
-    label: disk
     disk: /
     uptime: true
 - openmeteo:

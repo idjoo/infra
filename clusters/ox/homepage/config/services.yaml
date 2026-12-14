@@ -56,7 +56,7 @@
           url: http://tracearr.arr.svc.cluster.local:3000
           key: "{{HOMEPAGE_VAR_TRACEARR_KEY}}"
           view: summary
-          fields: ["streams", "transcodes", "directplay", "bitrate"]
+          fields: ["streams", "transcodes", "directplay"]
           highlight:
             transcodes:
               numeric:
@@ -74,7 +74,7 @@
         widget:
           type: calendar
           view: agenda
-          maxEvents: 12
+          maxEvents: 6
           previousDays: 1
           showTime: true
           timezone: Asia/Jakarta
