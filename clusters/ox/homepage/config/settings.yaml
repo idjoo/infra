@@ -30,27 +30,22 @@ quicklaunch:
 layout:
   Watch:
     tab: Home
-    icon: jellyfin.svg
     style: row
     columns: 4
   Apps:
     tab: Home
-    icon: sh-t3-code
     style: row
     columns: 4
   Media apps:
     tab: Arr
-    icon: sonarr.svg
     style: row
     columns: 4
   Infra:
     tab: Ops
-    icon: komodo.svg
     style: row
     columns: 3
   Cluster:
     tab: Ops
-    icon: k3s.svg
     style: row
     columns: 4
   Media:

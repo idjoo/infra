@@ -192,3 +192,116 @@ input:focus-visible {
     overflow-wrap: anywhere;
   }
 }
+
+#mobile-details {
+  display: none;
+}
+
+@media (max-width: 639px) {
+  #mobile-details {
+    grid-area: 1 / 2;
+    display: block;
+    min-height: 44px;
+    padding: 0 12px;
+    border: 1px solid var(--idjo-border);
+    border-radius: 6px;
+    font-size: 14px;
+    color: var(--idjo-text);
+  }
+
+  #mobile-details[aria-pressed="true"] {
+    background: var(--idjo-hover);
+    color: var(--idjo-bg);
+  }
+
+  #widgets-wrap:has(#mobile-details) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+    align-items: center;
+  }
+
+  #widgets-wrap:has(#mobile-details) > :has(.information-widget-search) {
+    display: contents;
+  }
+
+  #widgets-wrap .widget-container {
+    grid-column: 1 / -1;
+  }
+
+  .information-widget-search {
+    grid-area: 1 / 1;
+    min-width: 0;
+  }
+
+  .information-widget-search > div {
+    height: 44px;
+    margin: 0;
+    min-width: 0;
+  }
+
+  .information-widget-search input {
+    min-height: 44px;
+    font-size: 16px;
+  }
+
+  body:has(#mobile-details[aria-pressed="false"]) {
+    #widgets-wrap .widget-container,
+    .service-description,
+    .service-card > :not(.service-title, .service-stats),
+    .service-card:not(:focus-within) > .service-stats,
+    .service[data-name="Coming up"],
+    .bookmark-description {
+      display: none;
+    }
+
+    .bookmark > a,
+    .service-card {
+      border: 0;
+      border-bottom: 1px solid var(--idjo-border);
+      border-radius: 0;
+      height: auto;
+      margin: 0;
+      padding: 0;
+    }
+
+    .services-group, .bookmarks-group {
+      padding-bottom: 16px;
+    }
+
+    .service-title {
+      min-height: 48px;
+      align-items: center;
+    }
+
+    .service-icon {
+      width: 44px;
+      min-height: 48px;
+    }
+
+    .service-icon img {
+      width: 26px !important;
+      height: 26px !important;
+    }
+
+    .service-name {
+      font-size: 15px;
+      padding-block: 12px;
+    }
+
+    .bookmark-group-name,
+    .service-group-name {
+      font-size: 16px;
+      color: var(--idjo-hover) !important;
+    }
+
+    .bookmark-icon {
+      border: 0;
+      min-height: 48px;
+    }
+
+    .services-list {
+      margin-top: 4px;
+    }
+  }
+}
