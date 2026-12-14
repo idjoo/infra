@@ -1,0 +1,2 @@
+# Flux drops *.png (and other media) from the source by default; homepage ships its own icons.
+!clusters/ox/homepage/config/icons/*.png
