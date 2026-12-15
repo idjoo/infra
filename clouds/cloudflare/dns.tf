@@ -106,3 +106,16 @@ resource "cloudflare_dns_record" "ens" {
   ttl     = 1
   proxied = false
 }
+
+# Internal: tailnet only. Resolves for anyone, but the address is a tailnet VIP, so only
+# tailnet devices can connect. One wildcard instead of a record per app keeps app names private.
+
+resource "cloudflare_dns_record" "int_wildcard" {
+  zone_id = local.zone_id
+  name    = "*.int.idjo.cc"
+  type    = "A"
+  content = local.int_ingress
+  ttl     = 1
+  proxied = false
+  comment = "Internal Traefik on ox (tailnet VIP, svc:int-ingress)"
+}

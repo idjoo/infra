@@ -21,4 +21,9 @@ locals {
 
   # OCI Network Load Balancer nlb-public (clouds/oci/loadbalancer.tf) → Traefik on ox.
   nlb_public = "161.118.214.250"
+
+  # Tailnet VIP of svc:int-ingress, the internal Traefik (clusters/ox/traefik-internal). Fixed
+  # while that Service exists; if it is ever recreated, read the new one from
+  # `kubectl -n traefik-internal get svc traefik-internal`.
+  int_ingress = "100.123.172.22"
 }
