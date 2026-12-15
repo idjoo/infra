@@ -1,5 +1,7 @@
 # https://decypharr.int.idjo.cc, tailnet only, through the internal Traefik
-# (clusters/ox/traefik-internal).
+# (clusters/ox/traefik-internal). The qBittorrent API (/api/v2/) goes to the qbit-shim sidecar
+# so remote apps like nzb360 get the routes Decypharr lacks (sync/maindata, transfer/info); the
+# shim passes everything else through. The web UI goes straight to Decypharr.
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
@@ -10,6 +12,13 @@ spec:
     - host: decypharr.int.idjo.cc
       http:
         paths:
+          - path: /api/v2/
+            pathType: Prefix
+            backend:
+              service:
+                name: decypharr
+                port:
+                  name: qbit
           - path: /
             pathType: Prefix
             backend:
