@@ -3,21 +3,12 @@
 # API keys are the ones Sonarr/Radarr read from media.env.
 #   https://recyclarr.dev/reference/configuration/
 #
-# Debrid tweaks (Real-Debrid refuses most fresh torrents by hash since Nov 2026, with no name
-# rule that predicts it). The TRaSH scores still decide the ORDER releases are tried in, but
-# the floors are lowered so worse-scored releases stay eligible as fallbacks: when Decypharr
-# answers 451, Sonarr/Radarr move on to the next release in the same search.
-#   min_format_score -20000: LQ groups, x265 (HD), HDR etc. are tried last instead of rejected.
-#   Language: Not Original scores below each profile floor (-30000; anime -20000), so dubs are
-#   still rejected outright. VOSTFR (French-subtitled) releases get the same treatment.
-#   min size 0: small x265 encodes are fine for streaming; nothing is stored locally anyway.
-#
-# Seerr defaults to Streaming 1080p (WEB first, then 720p fallback) and routes
-# anime series separately. The 1080p > 2160p profile is for manual use.
-# Jellyfin streams over Tailscale. Prefer SDR and H.264 within each quality
-# to reduce software transcoding. Keep HEVC eligible for scarce releases.
-# Size limits are instance-wide. 26 MB/min targets ~3.5 Mbps and 37.5 MB/min
-# caps the average at ~5 Mbps. Jellyfin still handles peaks and incompatible codecs.
+# Standard prefers WEB and H.264 SDR. Anime prefers BluRay and ranks encodes
+# by release group. Both allow smaller 720p releases when 1080p is unavailable.
+# Seerr routes anime series natively and anime films by TMDB keyword 210024.
+# Low score floors keep fallback releases eligible when Decypharr cannot
+# fetch the first choice. -30000 leaves room for positive scores on exclusions.
+# 26 and 37.5 MB/min target ~3.5 and ~5 Mbps average. Jellyfin handles peaks.
 
 radarr:
   movies:
@@ -31,9 +22,17 @@ radarr:
       movie:
         rename: true
         standard: jellyfin-tmdb
+    # The anime template also covers SD. Size limits are instance-wide.
     quality_definition:
-      type: movie
+      type: anime
       qualities:
+        - { name: SDTV, min: 0, preferred: 26, max: 37.5 }
+        - { name: DVD, min: 0, preferred: 26, max: 37.5 }
+        - { name: DVD-R, min: 0, preferred: 26, max: 37.5 }
+        - { name: Bluray-480p, min: 0, preferred: 26, max: 37.5 }
+        - { name: Bluray-576p, min: 0, preferred: 26, max: 37.5 }
+        - { name: WEBDL-480p, min: 0, preferred: 26, max: 37.5 }
+        - { name: WEBRip-480p, min: 0, preferred: 26, max: 37.5 }
         - { name: WEBDL-1080p, min: 0, preferred: 26, max: 37.5 }
         - { name: WEBRip-1080p, min: 0, preferred: 26, max: 37.5 }
         - { name: Bluray-1080p, min: 0, preferred: 26, max: 37.5 }
@@ -50,13 +49,14 @@ radarr:
         - { name: HDTV-2160p, min: 0, preferred: 26, max: 37.5 }
     quality_profiles:
       - trash_id: d1d67249d3890e49bc12e275d989a7e9 # HD Bluray + WEB (1080p)
-        name: "Streaming 1080p"
+        name: "Standard - 1080p"
         min_format_score: -20000
         reset_unmatched_scores:
           enabled: true
         upgrade:
           allowed: true
           until_quality: HDTV-1080p
+          until_score: 0
         qualities:
           - name: WEB 1080p
             qualities: [WEBDL-1080p, WEBRip-1080p]
@@ -66,50 +66,55 @@ radarr:
             qualities: [WEBDL-720p, WEBRip-720p]
           - name: Bluray-720p
           - name: HDTV-720p
-      - trash_id: d1d67249d3890e49bc12e275d989a7e9 # HD Bluray + WEB (1080p)
-        name: "1080p > 2160p"
-        min_format_score: -20000
-        reset_unmatched_scores:
-          enabled: true
-        # Manual profile allows 2160p when 1080p is unavailable.
+      - trash_id: 722b624f9af1e492284c4bc842153a38 # [Anime] Remux-1080p (dual-audio allowed)
+        name: "Anime - 1080p"
+        min_format_score: -10000
         upgrade:
           allowed: true
-          until_quality: HDTV-1080p
+          until_quality: Bluray-1080p
         qualities:
-          - name: WEB 1080p
-            qualities: [WEBDL-1080p, WEBRip-1080p]
           - name: Bluray-1080p
-          - name: Remux-1080p
-          - name: HDTV-1080p
-          - name: WEB 2160p
-            qualities: [WEBDL-2160p, WEBRip-2160p]
-          - name: Bluray-2160p
-          - name: Remux-2160p
-          - name: HDTV-2160p
+          - name: WEB 1080p
+            qualities: [WEBDL-1080p, WEBRip-1080p, HDTV-1080p]
+          - name: Bluray-720p
+          - name: WEB 720p
+            qualities: [WEBDL-720p, WEBRip-720p, HDTV-720p]
+          - name: Bluray-480p
+          - name: WEB 480p
+            qualities: [WEBDL-480p, WEBRip-480p]
+          - name: DVD
+          - name: SDTV
+        reset_unmatched_scores:
+          enabled: true
     custom_formats:
       - trash_ids:
-          - 493b6d1dbec3c3364c59d7607f7e3405 # HDR (HDR10, HDR10+, HLG, PQ, DV with HDR fallback)
+          - dc98083864ea246d05a42df0d05f81cc # x265 (HD)
+        assign_scores_to:
+          - name: "Standard - 1080p"
+            score: -500
+          - name: "Anime - 1080p"
+            score: 0
+      - trash_ids:
+          - 493b6d1dbec3c3364c59d7607f7e3405 # HDR
           - 923b6abef9b17f937fab56cfcf89e1f1 # DV (w/o HDR fallback)
         assign_scores_to:
-          - name: "Streaming 1080p"
+          - name: "Standard - 1080p"
             score: -5000
-          - name: "1080p > 2160p"
-            score: -5000
-      # Below the -20000 floor: a dub (e.g. a German-only release) is never a fallback.
+          - name: "Anime - 1080p"
+            score: -30000
       - trash_ids:
           - d6e9318c875905d6cfb5bee961afcea9 # Language: Not Original
-        assign_scores_to:
-          - name: "Streaming 1080p"
-            score: -30000
-          - name: "1080p > 2160p"
-            score: -30000
-      # French-subtitled (VOSTFR, SUBFRENCH) releases: the guide's -10000 is above the floor.
-      - trash_ids:
           - 9172b2f683f6223e3a1846427b417a3d # VOSTFR
+          - 06b6542a47037d1e33b15aa3677c2365 # Anime Raws
         assign_scores_to:
-          - name: "Streaming 1080p"
+          - name: "Standard - 1080p"
             score: -30000
-          - name: "1080p > 2160p"
+          - name: "Anime - 1080p"
+            score: -30000
+      - trash_ids:
+          - b23eae459cc960816f2d6ba84af45055 # Dubs Only
+        assign_scores_to:
+          - name: "Anime - 1080p"
             score: -30000
 
 sonarr:
@@ -154,13 +159,14 @@ sonarr:
         - { name: HDTV-2160p, min: 0, preferred: 26, max: 37.5 }
     quality_profiles:
       - trash_id: 72dae194fc92bf828f32cde7744e51a1 # WEB-1080p (TV)
-        name: "Streaming 1080p"
+        name: "Standard - 1080p"
         min_format_score: -20000
         reset_unmatched_scores:
           enabled: true
         upgrade:
           allowed: true
           until_quality: HDTV-1080p
+          until_score: 0
         qualities:
           - name: WEB 1080p
             qualities: [WEBDL-1080p, WEBRip-1080p]
@@ -170,28 +176,8 @@ sonarr:
             qualities: [WEBDL-720p, WEBRip-720p]
           - name: Bluray-720p
           - name: HDTV-720p
-      - trash_id: 72dae194fc92bf828f32cde7744e51a1 # WEB-1080p (TV)
-        name: "1080p > 2160p"
-        min_format_score: -20000
-        reset_unmatched_scores:
-          enabled: true
-        # Manual profile allows 2160p when 1080p is unavailable.
-        upgrade:
-          allowed: true
-          until_quality: HDTV-1080p
-        qualities:
-          - name: WEB 1080p
-            qualities: [WEBDL-1080p, WEBRip-1080p]
-          - name: Bluray-1080p
-          - name: Bluray-1080p Remux
-          - name: HDTV-1080p
-          - name: WEB 2160p
-            qualities: [WEBDL-2160p, WEBRip-2160p]
-          - name: Bluray-2160p
-          - name: Bluray-2160p Remux
-          - name: HDTV-2160p
       - trash_id: 20e0fc959f1f1704bed501f23bdae76f # [Anime] Remux-1080p (dual-audio allowed)
-        name: "Anime 1080p > SD"
+        name: "Anime - 1080p"
         min_format_score: -10000
         upgrade:
           allowed: true
@@ -212,52 +198,31 @@ sonarr:
           enabled: true
     custom_formats:
       - trash_ids:
-          - 505d871304820ba7106b693be6fe4a9e # HDR (HDR10, HDR10+, HLG, PQ, DV with HDR fallback)
-          - 9b27ab6498ec0f31a3353992e19434ca # DV (w/o HDR fallback)
-        assign_scores_to:
-          - name: "Streaming 1080p"
-            score: -5000
-          - name: "1080p > 2160p"
-            score: -5000
-          - name: "Anime 1080p > SD"
-            score: -5000
-      # Prefer H.264 without overwhelming the anime release-group tiers.
-      - trash_ids:
           - 47435ece6b99a0b477caf360e79ba0bb # x265 (HD)
         assign_scores_to:
-          - name: "Anime 1080p > SD"
+          - name: "Standard - 1080p"
             score: -500
-      # Below the -20000 floor: a dub (e.g. a German-only release) is never a fallback.
+          - name: "Anime - 1080p"
+            score: 0
+      - trash_ids:
+          - 505d871304820ba7106b693be6fe4a9e # HDR
+          - 9b27ab6498ec0f31a3353992e19434ca # DV (w/o HDR fallback)
+        assign_scores_to:
+          - name: "Standard - 1080p"
+            score: -5000
+          - name: "Anime - 1080p"
+            score: -30000
       - trash_ids:
           - ae575f95ab639ba5d15f663bf019e3e8 # Language: Not Original
-        assign_scores_to:
-          - name: "Streaming 1080p"
-            score: -30000
-          - name: "1080p > 2160p"
-            score: -30000
-          # Anime floor is -10000, so -20000 rejects dub-only releases there too. Dual-audio
-          # keeps the Japanese track, so it doesn't match and stays allowed.
-          - name: "Anime 1080p > SD"
-            score: -20000
-      # French-subtitled (VOSTFR, SUBFRENCH) releases, e.g. Iruma-kun "saison 2 VOSTFR" from
-      # NanDesuKa. The guide's -10000 only equals the anime floor, so score below every floor.
-      - trash_ids:
           - 07a32f77690263bb9fda1842db7e273f # VOSTFR
-        assign_scores_to:
-          - name: "Streaming 1080p"
-            score: -30000
-          - name: "1080p > 2160p"
-            score: -30000
-          - name: "Anime 1080p > SD"
-            score: -20000
-      # Known raw groups (including Moozzi2) usually ship without subtitles. The
-      # guide's -10000 still passes the anime floor. Leave room for positive scores.
-      - trash_ids:
           - b4a1b3d705159cdca36d71e57ca86871 # Anime Raws
         assign_scores_to:
-          - name: "Streaming 1080p"
+          - name: "Standard - 1080p"
             score: -30000
-          - name: "1080p > 2160p"
+          - name: "Anime - 1080p"
             score: -30000
-          - name: "Anime 1080p > SD"
+      - trash_ids:
+          - 9c14d194486c4014d422adc64092d794 # Dubs Only
+        assign_scores_to:
+          - name: "Anime - 1080p"
             score: -30000
