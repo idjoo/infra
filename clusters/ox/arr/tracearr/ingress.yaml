@@ -1,18 +1,22 @@
-# https://tracearr.wyvern-vector.ts.net (Tailscale Service svc:tracearr)
+# https://tracearr.int.idjo.cc, tailnet only, through the internal Traefik
+# (clusters/ox/traefik-internal).
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
   name: tracearr
-  annotations:
-    tailscale.com/proxy-group: ingress
-    tailscale.com/tags: tag:server
 spec:
-  ingressClassName: tailscale
-  defaultBackend:
-    service:
-      name: tracearr
-      port:
-        name: http
+  ingressClassName: traefik-internal
+  rules:
+    - host: tracearr.int.idjo.cc
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: tracearr
+                port:
+                  name: http
   tls:
     - hosts:
-        - tracearr
+        - tracearr.int.idjo.cc

@@ -1,18 +1,22 @@
-# https://cleanuparr.wyvern-vector.ts.net (Tailscale Service svc:cleanuparr)
+# https://cleanuparr.int.idjo.cc, tailnet only, through the internal Traefik
+# (clusters/ox/traefik-internal).
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
   name: cleanuparr
-  annotations:
-    tailscale.com/proxy-group: ingress
-    tailscale.com/tags: tag:server
 spec:
-  ingressClassName: tailscale
-  defaultBackend:
-    service:
-      name: cleanuparr
-      port:
-        name: http
+  ingressClassName: traefik-internal
+  rules:
+    - host: cleanuparr.int.idjo.cc
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: cleanuparr
+                port:
+                  name: http
   tls:
     - hosts:
-        - cleanuparr
+        - cleanuparr.int.idjo.cc

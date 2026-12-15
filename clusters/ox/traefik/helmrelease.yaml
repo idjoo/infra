@@ -1,7 +1,6 @@
 # Public ingress: the OCI Network Load Balancer nlb-public (161.118.214.250) forwards 80/443 and
 # 22 to the ports below on dragon (infra repo: clouds/oci/loadbalancer.tf). Only Ingresses with
-# `ingressClassName: traefik` are served; tailnet-only apps use traefik-internal (or, until
-# they move, the tailscale class).
+# `ingressClassName: traefik` are served; tailnet-only apps use traefik-internal.
 apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
 metadata:

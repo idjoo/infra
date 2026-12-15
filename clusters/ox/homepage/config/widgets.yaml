@@ -1,7 +1,7 @@
 # Top bar. https://gethomepage.dev/widgets/
 - logo:
     icon: k3s.svg
-    href: https://headlamp.wyvern-vector.ts.net
+    href: https://headlamp.int.idjo.cc
 - kubernetes:
     cluster:
       show: true

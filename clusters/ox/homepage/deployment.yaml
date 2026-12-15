@@ -33,7 +33,7 @@ spec:
             - name: PGID
               value: "100"
             - name: HOMEPAGE_ALLOWED_HOSTS
-              value: home.wyvern-vector.ts.net
+              value: home.int.idjo.cc
             - name: LOG_TARGETS
               value: stdout
           envFrom:
@@ -48,7 +48,7 @@ spec:
               port: http
               httpHeaders:   # anything else fails HOMEPAGE_ALLOWED_HOSTS with a 400
                 - name: Host
-                  value: home.wyvern-vector.ts.net
+                  value: home.int.idjo.cc
             periodSeconds: 5
             timeoutSeconds: 5
             failureThreshold: 24
@@ -58,7 +58,7 @@ spec:
               port: http
               httpHeaders:   # anything else fails HOMEPAGE_ALLOWED_HOSTS with a 400
                 - name: Host
-                  value: home.wyvern-vector.ts.net
+                  value: home.int.idjo.cc
             periodSeconds: 15
             timeoutSeconds: 5
           readinessProbe:
@@ -67,7 +67,7 @@ spec:
               port: http
               httpHeaders:   # anything else fails HOMEPAGE_ALLOWED_HOSTS with a 400
                 - name: Host
-                  value: home.wyvern-vector.ts.net
+                  value: home.int.idjo.cc
             periodSeconds: 10
             timeoutSeconds: 5
           volumeMounts:

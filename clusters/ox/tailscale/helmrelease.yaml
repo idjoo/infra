@@ -1,6 +1,7 @@
 # The Tailscale Kubernetes Operator (tailnet device `ox`):
 #   - Service  `type: LoadBalancer` + `loadBalancerClass: tailscale` → tailnet device
-#   - Ingress  `ingressClassName: tailscale` → https://<name>.wyvern-vector.ts.net, always on
+#   - Ingress  `ingressClassName: tailscale` → https://<name>.wyvern-vector.ts.net (legacy names
+#     only; apps use *.int.idjo.cc via clusters/ox/traefik-internal), always on
 #     the `ingress` ProxyGroup. Standalone proxies and Funnel are blocked (ingress-policy.yaml);
 #     public apps go through Traefik.
 #   - kubectl over the tailnet via its API server proxy: `tailscale configure kubeconfig ox`

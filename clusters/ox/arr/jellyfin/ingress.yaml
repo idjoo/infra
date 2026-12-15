@@ -1,4 +1,5 @@
-# https://jellyfin.wyvern-vector.ts.net (Tailscale Service svc:jellyfin)
+# Legacy https://jellyfin.wyvern-vector.ts.net (Tailscale Service svc:jellyfin), kept until
+# the TV and tablets apps are re-pointed at https://jellyfin.int.idjo.cc (ingress-internal.yaml).
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:

@@ -1,4 +1,4 @@
-# ARTEX autonomous pentest platform: https://artex.wyvern-vector.ts.net (tailnet only).
+# ARTEX autonomous pentest platform: https://artex.int.idjo.cc (tailnet only).
 # Moved off the Komodo stack (stacks/artex) on 2026-12-09. Data is the `artex` database on the
 # shared Postgres plus hostPath state in /var/lib/stacks/artex.
 #

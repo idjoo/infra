@@ -28,7 +28,7 @@ spec:
             - name: TZ
               value: Asia/Jakarta
             - name: JELLYFIN_PublishedServerUrl
-              value: https://jellyfin.wyvern-vector.ts.net
+              value: https://jellyfin.int.idjo.cc
           ports:
             - name: http
               containerPort: 8096

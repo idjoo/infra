@@ -22,13 +22,14 @@ the app has an official chart:
 | `cnpg-system/` | CloudNativePG operator (never pruned)                                      |
 | `databases/` | The shared PostgreSQL (`postgres/`, CNPG + TimescaleDB) and Valkey (`valkey/`) |
 | `traefik/`   | Public ingress controller behind the OCI load balancer `nlb-public`         |
-| `cert-manager/` | Let's Encrypt certificates for public Ingresses (`issuers/` holds the ClusterIssuers) |
+| `traefik-internal/` | Tailnet-only ingress controller for *.int.idjo.cc |
+| `cert-manager/` | Let's Encrypt certificates (HTTP-01 public, DNS-01 for *.int.idjo.cc) (`issuers/` holds the ClusterIssuers) |
 | `gitea/`     | Gitea at git.idjo.cc (official Helm chart), the primary home of this repo   |
 | `gitea-actions/` | Gitea Actions runner; each CI job runs as a pod here (no Docker daemon, unprivileged) |
 | `vaultwarden/` | Vaultwarden at vault.idjo.cc                                              |
-| `artex/`     | ARTEX at artex.wyvern-vector.ts.net, the autonomous pentest platform |
-| `cliproxyapi/` | CLIProxyAPI + its hub dashboard at hub.wyvern-vector.ts.net                |
-| `headlamp/`  | Headlamp cluster UI with the Flux plugin at headlamp.wyvern-vector.ts.net (tailnet = auth) |
+| `artex/`     | ARTEX at artex.int.idjo.cc, the autonomous pentest platform |
+| `cliproxyapi/` | CLIProxyAPI + its hub dashboard at hub.int.idjo.cc                |
+| `headlamp/`  | Headlamp cluster UI with the Flux plugin at headlamp.int.idjo.cc (tailnet = auth) |
 
 A namespace folder's `kustomization.yaml` sets `namespace:` for everything under it, so
 app manifests leave it out. A new folder must be added to the root `kustomization.yaml`.
@@ -36,10 +37,15 @@ app manifests leave it out. A new folder must be added to the root `kustomizatio
 ## Conventions
 
 - **Reaching an app from another pod:** `http://<service>.<namespace>.svc.cluster.local:<port>`.
-- **Reaching an app from the tailnet:** a Tailscale `Ingress`, which becomes
-  `https://<host>.wyvern-vector.ts.net`. It uses the annotations
-  `tailscale.com/proxy-group: ingress` and `tailscale.com/tags: tag:server`. Standalone
-  proxies and Funnel are rejected at admission (`tailscale/ingress-policy.yaml`).
+- **Reaching an app from the tailnet:** an `Ingress` with `ingressClassName: traefik-internal`
+  and host `<app>.int.idjo.cc`, with a `tls:` block naming that host and no `secretName`.
+  The internal Traefik (`traefik-internal/`) is reached through the Tailscale Service
+  `svc:int-ingress`, serves the one `*.int.idjo.cc` wildcard certificate, and Cloudflare's
+  `*.int.idjo.cc` record points at its tailnet VIP (`clouds/cloudflare/dns.tf`), so a new
+  app needs no DNS or certificate work. Only legacy names (Jellyfin and Hub, until their
+  clients are re-pointed) still use a Tailscale `Ingress` (`ingressClassName: tailscale`,
+  annotations `tailscale.com/proxy-group: ingress` and `tailscale.com/tags: tag:server`);
+  standalone proxies and Funnel are rejected at admission (`tailscale/ingress-policy.yaml`).
 - **Reaching an app from the internet:** an `Ingress` with `ingressClassName: traefik`,
   the annotation `cert-manager.io/cluster-issuer: letsencrypt` and a `tls:` block. The
   OCI Network Load Balancer `nlb-public` (161.118.214.250, `clouds/oci/loadbalancer.tf`)

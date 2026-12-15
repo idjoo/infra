@@ -1,18 +1,22 @@
-# https://home.wyvern-vector.ts.net (Tailscale Service svc:home)
+# https://home.int.idjo.cc, tailnet only, through the internal Traefik
+# (clusters/ox/traefik-internal).
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
   name: homepage
-  annotations:
-    tailscale.com/proxy-group: ingress
-    tailscale.com/tags: tag:server
 spec:
-  ingressClassName: tailscale
-  defaultBackend:
-    service:
-      name: homepage
-      port:
-        name: http
+  ingressClassName: traefik-internal
+  rules:
+    - host: home.int.idjo.cc
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: homepage
+                port:
+                  name: http
   tls:
     - hosts:
-        - home
+        - home.int.idjo.cc

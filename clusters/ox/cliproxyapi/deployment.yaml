@@ -89,7 +89,7 @@ spec:
             - name: CLIPROXY_URL
               value: http://cliproxyapi:8317
             - name: CLIPROXY_PUBLIC_URL
-              value: https://hub.wyvern-vector.ts.net
+              value: https://hub.int.idjo.cc
             - name: CLIPROXY_SECRETS_FILE
               value: /dev/null
             - name: CLIPROXY_AUTH_DIR

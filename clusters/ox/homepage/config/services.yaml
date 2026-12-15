@@ -9,7 +9,7 @@
 - Watch:
     - Jellyfin:
         icon: jellyfin.svg
-        href: https://jellyfin.wyvern-vector.ts.net
+        href: https://jellyfin.int.idjo.cc
         description: Movies, TV, anime, dramas
         siteMonitor: http://jellyfin.arr.svc.cluster.local:8096/health
         namespace: arr
@@ -27,7 +27,7 @@
           fields: ["movies", "series", "episodes"]
     - Seerr:
         icon: seerr.svg
-        href: https://seerr.wyvern-vector.ts.net
+        href: https://seerr.int.idjo.cc
         description: Ask for a movie or show
         siteMonitor: http://seerr.arr.svc.cluster.local:5055
         namespace: arr
@@ -46,7 +46,7 @@
                 - {level: danger, when: gt, value: 0}
     - Tracearr:
         icon: tracearr.svg
-        href: https://tracearr.wyvern-vector.ts.net
+        href: https://tracearr.int.idjo.cc
         description: Who's watching, history, sharing rules
         siteMonitor: http://tracearr.arr.svc.cluster.local:3000/health
         namespace: arr
@@ -63,7 +63,7 @@
                 - {level: warn, when: gt, value: 0}
     - Wizarr:
         icon: wizarr.svg
-        href: https://wizarr.wyvern-vector.ts.net
+        href: https://wizarr.int.idjo.cc
         description: Invite someone to Jellyfin
         siteMonitor: http://wizarr.arr.svc.cluster.local:5690/health
         namespace: arr
@@ -82,16 +82,16 @@
             - type: sonarr
               service_group: Media apps
               service_name: Sonarr
-              baseUrl: https://sonarr.wyvern-vector.ts.net
+              baseUrl: https://sonarr.int.idjo.cc
             - type: radarr
               service_group: Media apps
               service_name: Radarr
-              baseUrl: https://radarr.wyvern-vector.ts.net
+              baseUrl: https://radarr.int.idjo.cc
 
 - Media apps:
     - Sonarr:
         icon: sonarr.svg
-        href: https://sonarr.wyvern-vector.ts.net
+        href: https://sonarr.int.idjo.cc
         siteMonitor: http://sonarr.arr.svc.cluster.local:8989/ping
         namespace: arr
         app: sonarr
@@ -106,7 +106,7 @@
                 - {level: warn, when: gte, value: 10}
     - Radarr:
         icon: radarr.svg
-        href: https://radarr.wyvern-vector.ts.net
+        href: https://radarr.int.idjo.cc
         siteMonitor: http://radarr.arr.svc.cluster.local:7878/ping
         namespace: arr
         app: radarr
@@ -122,7 +122,7 @@
                 - {level: warn, when: gte, value: 10}
     - Prowlarr:
         icon: prowlarr.svg
-        href: https://prowlarr.wyvern-vector.ts.net
+        href: https://prowlarr.int.idjo.cc
         siteMonitor: http://prowlarr.arr.svc.cluster.local:9696/ping
         namespace: arr
         app: prowlarr
@@ -137,7 +137,7 @@
                 - {level: warn, when: gt, value: 0}
     - Bazarr:
         icon: bazarr.svg
-        href: https://bazarr.wyvern-vector.ts.net
+        href: https://bazarr.int.idjo.cc
         siteMonitor: http://bazarr.arr.svc.cluster.local:6767
         namespace: arr
         app: bazarr
@@ -147,21 +147,21 @@
           key: "{{HOMEPAGE_VAR_BAZARR_KEY}}"
     - Decypharr:
         icon: sh-decypharr
-        href: https://decypharr.wyvern-vector.ts.net
+        href: https://decypharr.int.idjo.cc
         description: Real-Debrid bridge
         siteMonitor: http://decypharr.arr.svc.cluster.local:8282
         namespace: arr
         app: decypharr
     - Cleanuparr:
         icon: cleanuparr.png
-        href: https://cleanuparr.wyvern-vector.ts.net
+        href: https://cleanuparr.int.idjo.cc
         description: Clears stalled and failed downloads
         siteMonitor: http://cleanuparr.arr.svc.cluster.local:11011/health
         namespace: arr
         app: cleanuparr
     - Houndarr:
         icon: houndarr.png
-        href: https://houndarr.wyvern-vector.ts.net
+        href: https://houndarr.int.idjo.cc
         description: Retries missing items every hour
         siteMonitor: http://houndarr.arr.svc.cluster.local:8877/api/health
         namespace: arr
@@ -199,7 +199,7 @@
         app: vaultwarden
     - ARTEX:
         icon: /icons/artex.png  # local copy: ARTEX sends CORP same-origin, which blocks a cross-site <img>
-        href: https://artex.wyvern-vector.ts.net
+        href: https://artex.int.idjo.cc
         description: Autonomous pentesting
         siteMonitor: http://artex.artex.svc.cluster.local:8787
         namespace: artex
@@ -209,7 +209,7 @@
         href: https://maus.wyvern-vector.ts.net
     - CLIProxyAPI hub:
         icon: /icons/hub.svg
-        href: https://hub.wyvern-vector.ts.net
+        href: https://hub.int.idjo.cc
         description: Claude, Codex and Gemini subscriptions as one API
         siteMonitor: http://hub.cliproxyapi.svc.cluster.local:8320
         namespace: cliproxyapi
@@ -218,7 +218,7 @@
 - Infra:
     - Headlamp:
         icon: headlamp.svg
-        href: https://headlamp.wyvern-vector.ts.net
+        href: https://headlamp.int.idjo.cc
         description: Kubernetes UI for ox
         siteMonitor: http://headlamp.headlamp.svc.cluster.local
         namespace: headlamp
@@ -272,7 +272,7 @@
         showStats: true
     - Tailscale ingress:
         icon: tailscale.svg
-        description: ProxyGroup serving *.wyvern-vector.ts.net
+        description: ProxyGroup, tailnet entry to *.int.idjo.cc
         namespace: tailscale
         podSelector: tailscale.com/parent-resource=ingress
         showStats: true

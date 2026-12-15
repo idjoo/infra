@@ -1,4 +1,4 @@
-# CLIProxyAPI + its hub dashboard: https://hub.wyvern-vector.ts.net (tailnet only).
+# CLIProxyAPI + its hub dashboard: https://hub.int.idjo.cc (tailnet only).
 # Moved off the Komodo stack (stacks/cliproxyapi) on 2026-12-09. State stays in hostPaths under
 # /var/lib/stacks/cliproxyapi (proxy/ is 0700 idjo, so both pods run as 1000:100).
 #
@@ -17,3 +17,4 @@ resources:
   - deployment.yaml
   - service.yaml
   - ingress.yaml
+  - ingress-internal.yaml

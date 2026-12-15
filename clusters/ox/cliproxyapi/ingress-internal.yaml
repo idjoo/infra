@@ -1,22 +1,23 @@
-# https://sonarr.int.idjo.cc (tailnet only) through the internal Traefik
-# (clusters/ox/traefik-internal). Replaces ingress.yaml (ts.net) once the move is done.
+# https://hub.int.idjo.cc, tailnet only, through the internal Traefik
+# (clusters/ox/traefik-internal).
+# Clients point their base URL here; the hub forwards API calls to the cliproxyapi Service.
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
-  name: sonarr-internal
+  name: hub-internal
 spec:
   ingressClassName: traefik-internal
   rules:
-    - host: sonarr.int.idjo.cc
+    - host: hub.int.idjo.cc
       http:
         paths:
           - path: /
             pathType: Prefix
             backend:
               service:
-                name: sonarr
+                name: hub
                 port:
                   name: http
   tls:
     - hosts:
-        - sonarr.int.idjo.cc
+        - hub.int.idjo.cc

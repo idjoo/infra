@@ -26,7 +26,7 @@ quicklaunch:
   showSearchSuggestions: true
   provider: google
 
-# Tabs: home.wyvern-vector.ts.net/#home, #arr, #ops. Bookmarks have no tab, so every tab shows them.
+# Tabs: home.int.idjo.cc/#home, #arr, #ops. Bookmarks have no tab, so every tab shows them.
 layout:
   Watch:
     tab: Home

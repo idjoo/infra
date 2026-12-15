@@ -1,5 +1,5 @@
-# https://hub.wyvern-vector.ts.net (Tailscale Service svc:hub, tailnet only). Clients point
-# their base URL here; the hub forwards API calls to the cliproxyapi Service.
+# Legacy https://hub.wyvern-vector.ts.net (Tailscale Service svc:hub), kept until API clients
+# on other machines are re-pointed at https://hub.int.idjo.cc (ingress-internal.yaml).
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:

@@ -1,18 +1,22 @@
-# https://seerr.wyvern-vector.ts.net (Tailscale Service svc:seerr)
+# https://seerr.int.idjo.cc, tailnet only, through the internal Traefik
+# (clusters/ox/traefik-internal).
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
   name: seerr
-  annotations:
-    tailscale.com/proxy-group: ingress
-    tailscale.com/tags: tag:server
 spec:
-  ingressClassName: tailscale
-  defaultBackend:
-    service:
-      name: seerr
-      port:
-        name: http
+  ingressClassName: traefik-internal
+  rules:
+    - host: seerr.int.idjo.cc
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: seerr
+                port:
+                  name: http
   tls:
     - hosts:
-        - seerr
+        - seerr.int.idjo.cc
