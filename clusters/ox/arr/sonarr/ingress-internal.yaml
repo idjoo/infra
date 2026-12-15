@@ -1,0 +1,22 @@
+# https://sonarr.int.idjo.cc (tailnet only) through the internal Traefik
+# (clusters/ox/traefik-internal). Replaces ingress.yaml (ts.net) once the move is done.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: sonarr-internal
+spec:
+  ingressClassName: traefik-internal
+  rules:
+    - host: sonarr.int.idjo.cc
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: sonarr
+                port:
+                  name: http
+  tls:
+    - hosts:
+        - sonarr.int.idjo.cc
