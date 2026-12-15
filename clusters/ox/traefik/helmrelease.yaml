@@ -1,6 +1,7 @@
 # Public ingress: the OCI Network Load Balancer nlb-public (161.118.214.250) forwards 80/443 and
 # 22 to the ports below on dragon (infra repo: clouds/oci/loadbalancer.tf). Only Ingresses with
-# `ingressClassName: traefik` are served; tailnet-only apps keep the tailscale class.
+# `ingressClassName: traefik` are served; tailnet-only apps use traefik-internal (or, until
+# they move, the tailscale class).
 apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
 metadata:
@@ -34,6 +35,9 @@ spec:
       kubernetesCRD:
         # Collision-safe router/service names; nothing relies on the legacy ones yet.
         safeNaming: true
+        # Traefik CRDs labelled for the internal Traefik (clusters/ox/traefik-internal), such
+        # as its default TLSStore, are not for this one.
+        labelSelector: idjo.cc/traefik!=internal
       kubernetesIngress:
         ingressClass: traefik
     # k3s's ServiceLB serves this LoadBalancer Service: its svclb pod binds each port below

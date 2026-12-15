@@ -1,0 +1,11 @@
+# Default certificate for the internal Traefik. Traefik doesn't filter TLSStores by ingress
+# class, so the label keeps this one away from the public Traefik.
+apiVersion: traefik.io/v1alpha1
+kind: TLSStore
+metadata:
+  name: default
+  labels:
+    idjo.cc/traefik: internal
+spec:
+  defaultCertificate:
+    secretName: int-idjo-cc-tls

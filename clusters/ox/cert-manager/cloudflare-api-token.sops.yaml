@@ -1,0 +1,33 @@
+# Cloudflare account token cert-manager-ox (DNS Write + Zone Read on idjo.cc only), used by
+# the letsencrypt-dns ClusterIssuer for DNS-01 challenges.
+apiVersion: v1
+kind: Secret
+metadata:
+    name: cloudflare-api-token
+    namespace: cert-manager
+stringData:
+    api-token: ENC[AES256_GCM,data:T9SKH3tJxXqrY7kuf32BXebSia4qcXJEmwQM9Qp9OgrROuYvtgS+Xsj0x86PsPbsqNHgBhs=,iv:JJ/osir0cSTprqQjQjvXW9uqRHyd6ylHse0iQj7OHdA=,tag:K1/Ynx8wzNBIgjrHHw4AJQ==,type:str]
+sops:
+    age:
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSB5RmZEbDhxb2lhanJCTlFq
+            MmhsYU4wd2JRVkY2Wktvb0xiWkJteXU2ejFFCk9KcHpLWkZmTlczRXplL2R1L3RH
+            R21KN1haMjZ3dHlhdFh6OTBEWjY0TVUKLS0tIFFpdFhOS3B4NjE1WjZCN3UzSUgz
+            dXBjeDBPdmxqaDhSZU1ZUld3dWx2bVEKFxxVDmBGKay9rcTb6yMG3irMiSa1bK1k
+            q6GS+4TyvrMM4Q5qxruop8Ah8HGfhH+3s5wDVJElPSHzOcB0nLvbCg==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age1rp5qaut9v7lwrv5z3j5zwkrwr56j49unla054ntpm9qcrkeln4tsuzzzrs
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSA0VGJ3R2xnRkl6WU1objBp
+            cFRXdkpPSFdHeWgzNEVXbk1NZ3RjcFlCb1ZnCkl2RCt4RVBjNkIwdjZiV2JhV0d5
+            TzFHSjl2ZTlaWmNYMDA4c0p4a2d1REUKLS0tIDdrRWRNZ3plSGt4enl2QUtsOUU5
+            V3VxL3ZhVVBycW00ckFheHNQc014c0UKDV8Fm2JWZ3cRbWS7CWDOg/1HKc6cMJkz
+            OGqcTcDg/kMt1DXvuUe8DmhNkVC14Brc4xS33yrxBlLpHVmmzB99QA==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age1k2e5cle465gaw404avc69j7st02234g2wsueuccc4tk5gdhg4d3sgww8q3
+    encrypted_regex: ^(data|stringData)$
+    lastmodified: "2026-12-15T02:07:09Z"
+    mac: ENC[AES256_GCM,data:4bHn+gF+uqKR+XNFuujxSCK+VrsaaNlACeumcN4fxkcOAq6OUVAiQRYAXSyRlR0LSAlxea7Y9JMKg6NH4D8TjDCobbOlKfbf4TsG0NMbz2+hpvwTj3DEZ+gQhqEf8klYH5ALphK7E9Sv6JxV8j3Smd1cZctOcLZkqiJdOP/jwbA=,iv:BPDJ1GU1s+xEeSH+UQshzPWJ2hMpFAgpC2GVZKRkd34=,tag:khOAUiLwpQYA1W+/273gDQ==,type:str]
+    version: 3.13.3

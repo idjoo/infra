@@ -14,6 +14,7 @@ resources:
   - cnpg-system
   - databases
   - traefik
+  - traefik-internal
   - cert-manager
   - headlamp
   - wkd

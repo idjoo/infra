@@ -1,0 +1,13 @@
+# The one certificate for every internal app. A wildcard keeps app names out of the public
+# Certificate Transparency logs.
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: int-idjo-cc
+spec:
+  secretName: int-idjo-cc-tls
+  dnsNames:
+    - "*.int.idjo.cc"
+  issuerRef:
+    kind: ClusterIssuer
+    name: letsencrypt-dns
