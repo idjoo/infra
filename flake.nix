@@ -38,6 +38,7 @@
             # Add any you need here
             packages = with pkgs; [
               opentofu
+              sops
             ];
 
             # Set any environment variables for your dev shell
