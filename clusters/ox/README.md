@@ -42,8 +42,8 @@ app manifests leave it out. A new folder must be added to the root `kustomizatio
   The internal Traefik (`traefik-internal/`) is reached through the Tailscale Service
   `svc:int-ingress`, serves the one `*.int.idjo.cc` wildcard certificate, and Cloudflare's
   `*.int.idjo.cc` record points at its tailnet VIP (`clouds/cloudflare/dns.tf`), so a new
-  app needs no DNS or certificate work. Only legacy names (Jellyfin and Hub, until their
-  clients are re-pointed) still use a Tailscale `Ingress` (`ingressClassName: tailscale`,
+  app needs no DNS or certificate work. Only the legacy Jellyfin name (until its
+  TV and tablet clients are re-pointed) still uses a Tailscale `Ingress` (`ingressClassName: tailscale`,
   annotations `tailscale.com/proxy-group: ingress` and `tailscale.com/tags: tag:server`);
   standalone proxies and Funnel are rejected at admission (`tailscale/ingress-policy.yaml`).
 - **Reaching an app from the internet:** an `Ingress` with `ingressClassName: traefik`,
