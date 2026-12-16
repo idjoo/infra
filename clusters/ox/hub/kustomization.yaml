@@ -1,0 +1,9 @@
+# Namespace, SOPS secret, and the Flux pointer for the hub stack.
+# The workloads (hub web + CLIProxyAPI) are published by idjo/hub as the
+# hub/flux OCI artifact; see sync.yaml.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - namespace.yaml
+  - hub-env.sops.yaml
+  - sync.yaml

@@ -1,0 +1,29 @@
+# App pointer: idjo/hub publishes manifests/ as the hub/flux OCI artifact.
+# The package is public, so Flux reads it without a registry secret.
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: OCIRepository
+metadata:
+  name: hub
+  namespace: flux-system
+spec:
+  interval: 1m
+  url: oci://git.idjo.cc/idjo/hub/flux
+  ref:
+    tag: latest
+---
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: hub
+  namespace: flux-system
+spec:
+  targetNamespace: hub
+  interval: 10m
+  retryInterval: 1m
+  sourceRef:
+    kind: OCIRepository
+    name: hub
+  path: ./
+  prune: true
+  wait: true
+  timeout: 5m

@@ -10,7 +10,7 @@ resources:
   - gitea-actions
   - vaultwarden
   - artex
-  - cliproxyapi
+  - hub
   - cnpg-system
   - databases
   - traefik

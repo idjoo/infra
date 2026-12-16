@@ -2,6 +2,7 @@ apiVersion: v1
 kind: Secret
 metadata:
     name: hub-env
+    namespace: hub
 type: Opaque
 stringData:
     CLIPROXY_ACCESS_KEY: ENC[AES256_GCM,data:6uiWwRnuQVlTVsv9HZlxrKlUcKqBrVAfSN/LQgV30mIg6xWNWSlNd2cepEmGRrbOJZaToNl5eg==,iv:xUuMB2PmLuDu0x996fhXxVWVXvyVOniH1+EVFnatpO4=,tag:TsG6DIGdmNL4u6zTg+Arjw==,type:str]
