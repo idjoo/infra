@@ -10,3 +10,5 @@ resources:
   - vaultwarden-credentials.sops.yaml
   - artex.yaml
   - artex-credentials.sops.yaml
+  - hub.yaml
+  - hub-credentials.sops.yaml

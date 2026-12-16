@@ -1,0 +1,24 @@
+# Hub (namespace hub): postgresql://hub:<password>@pg-rw.databases.svc.cluster.local:5432/hub
+# Password: hub-credentials.sops.yaml (Hub's DATABASE_URL in hub/hub-db-env.sops.yaml holds the same one).
+apiVersion: postgresql.cnpg.io/v1
+kind: DatabaseRole
+metadata:
+  name: hub
+spec:
+  cluster:
+    name: pg
+  name: hub
+  login: true
+  passwordSecret:
+    name: hub-credentials
+---
+apiVersion: postgresql.cnpg.io/v1
+kind: Database
+metadata:
+  name: hub
+spec:
+  cluster:
+    name: pg
+  name: hub
+  owner: hub
+  databaseReclaimPolicy: retain

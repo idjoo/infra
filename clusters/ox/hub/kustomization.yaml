@@ -6,4 +6,5 @@ kind: Kustomization
 resources:
   - namespace.yaml
   - hub-env.sops.yaml
+  - hub-db-env.sops.yaml
   - sync.yaml
