@@ -5,15 +5,10 @@ metadata:
     namespace: artex
 type: kubernetes.io/dockerconfigjson
 stringData:
-    .dockerconfigjson: ENC[AES256_GCM,data:ZH74aOtz4g98i+hzAFU5wka17yFxDQoS7mtfDwpGU7hY1tO67BZH5+iSA+iPzAgWczHuf3XUdsrKQuVtBagauX5/vVDQARaWkdubgtLsulIbIZGLWAyM22Wt5reFjk9vjMJDMDuzkI9YWNEsf0PKcSFSBfaHS8Qv4dW+MwZmb0o6glQr/byHgEVYZKM0r0syfAvpTF678+/FkMnY/cudXk0RxQ==,iv:7T1+ypqht9GoPPubWr7SioQQa/IR4XuQGOyudlFxX8Y=,tag:xkeWgQ4inB5kGEhQNygRqw==,type:str]
+    .dockerconfigjson: ENC[AES256_GCM,data:ufju/wxOIzZ7i05kmH6joe78D2/fOmMokGwaruHPEehc5GEgj8tHeaOQs5FbzNCVp8OUqTzRHlOS96Vc+jcqUcCmxALJRQVUiFT7MjJsHRFtw23J0NQn132sUB6FiTvbWyEyq8uNQBzX1JmpYhkkcRsGOtTAZIJ/t1CINrRX8y0eeCRtCiknxDH6Y3iIX7D0UBR2hrv+B5WWqU5NULmCDWiJ,iv:qgqHjHSIZxT/MeA14+gi0gHEWm5/nPSZngTZNw7N+Po=,tag:7/+NxukaWePsaTzXw6EZWg==,type:str]
 sops:
-    kms: []
-    gcp_kms: []
-    azure_kv: []
-    hc_vault: []
     age:
-        - recipient: age1rp5qaut9v7lwrv5z3j5zwkrwr56j49unla054ntpm9qcrkeln4tsuzzzrs
-          enc: |
+        - enc: |
             -----BEGIN AGE ENCRYPTED FILE-----
             YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBGamtZWmRwa3cxblRQdjdX
             eFBkK3JHQnZTU1lqSE5kb3FSMVdxMW1HSkFVCmJObFNST2JKUVlxM2F2UTloUmpJ
@@ -21,8 +16,8 @@ sops:
             d0VORU4rd1VmZURTUjJIdXBmNEErYU0KUG/Ms7qfo+aYOD42x3YLOs9ZSqs/2hO5
             Ff9pGNHQ/1IP3YzBdkoQcDNZFP8XF0mgRUDQaN4n2XTJGIurFv8ZWg==
             -----END AGE ENCRYPTED FILE-----
-        - recipient: age1k2e5cle465gaw404avc69j7st02234g2wsueuccc4tk5gdhg4d3sgww8q3
-          enc: |
+          recipient: age1rp5qaut9v7lwrv5z3j5zwkrwr56j49unla054ntpm9qcrkeln4tsuzzzrs
+        - enc: |
             -----BEGIN AGE ENCRYPTED FILE-----
             YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBxZjJlRldvYkpRSlRaM3Z3
             VkFQWjkxYklSWEsvRmZqWFRXdVhHZFI1WUZVCjZQeldEekNMSXZNZUo1RkZOai9F
@@ -30,8 +25,8 @@ sops:
             RlpWRUIwQnI1VUQ3YTI3RmZGTjZ3MFkKmJano9LbMrZylghD/BS4KdY24FUzZ+83
             P5T8pclBIpfmbzvI/fQmZNZdSkRM2av/uTZ3qnwtx7hQzaF8OFlQcg==
             -----END AGE ENCRYPTED FILE-----
-    lastmodified: "2026-12-17T14:31:53Z"
-    mac: ENC[AES256_GCM,data:JkY/TugCMfvYYlAs+lNrB9W/69Fj1Yy8raQpknXIxAOWhTokg91Aevviram5mRH3bOPwsVRsvZocf5UC8RaI3V60tP2TYoM5lEx4VvoE8/NEc2haPwXa9FlWHzA2ECx4IEzJHfGIxBHrTa3VyWkdQFzIZmjw9bw5ISpcy+ij9Nw=,iv:eijHK+jbCj4ijYHgKm9S9ZID8fi1T4U8BWWQi2xf/7w=,tag:wlFvwieJgFIDfI4tcvjVQg==,type:str]
-    pgp: []
+          recipient: age1k2e5cle465gaw404avc69j7st02234g2wsueuccc4tk5gdhg4d3sgww8q3
     encrypted_regex: ^(data|stringData)$
+    lastmodified: "2026-12-17T20:23:05Z"
+    mac: ENC[AES256_GCM,data:mamyPBWpnaofjwhwIGWAXM2xDk6S+OtfD6IHNd+dg1fP4aTMdG8mcAw+cQI764phZ8F0AsVVXa4ZPAuLMt21fydNzVCMAGWjwaH6/VMGRbX3j44dkqU6Z4+XGeqe8nAJCL74uaJiv+X+Oj8YyAZJWqhyY/eGRGfNsc4jMprjXi4=,iv:7pkUZ68Wi3g/hyK2KFvOiaDsWi/ZUJjugQ7YNGbUTTw=,tag:SzFUUi8/c/v1tanEfvLv0w==,type:str]
     version: 3.9.4
