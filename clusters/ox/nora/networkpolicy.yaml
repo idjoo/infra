@@ -3,7 +3,9 @@ kind: NetworkPolicy
 metadata:
   name: registry-ingress
 spec:
-  podSelector: {}
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: nora
   policyTypes: [Ingress]
   ingress:
     - from:
