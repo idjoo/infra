@@ -66,6 +66,7 @@ spec:
       tls:
         - secretName: nora-tls
           hosts: [pkg.idjo.cc]
+  # Disable the unused API token and avoid Kubernetes injecting NORA_PORT as a tcp:// URL.
   postRenderers:
     - kustomize:
         patches:
@@ -75,4 +76,7 @@ spec:
             patch: |-
               - op: add
                 path: /spec/template/spec/automountServiceAccountToken
+                value: false
+              - op: add
+                path: /spec/template/spec/enableServiceLinks
                 value: false
