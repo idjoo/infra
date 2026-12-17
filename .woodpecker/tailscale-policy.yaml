@@ -1,0 +1,70 @@
+# Tailnet policy GitOps (https://tailscale.com/docs/gitops): tests tailscale/policy.hujson
+# on pull requests and applies it on pushes to master.
+when:
+  - event: push
+    branch: master
+    path:
+      include:
+        - tailscale/policy.hujson
+        - .woodpecker/tailscale-policy.yaml
+  - event: pull_request
+    branch: master
+    path:
+      include:
+        - tailscale/policy.hujson
+        - .woodpecker/tailscale-policy.yaml
+  - event: manual
+
+concurrency:
+  limit: 1
+
+clone:
+  - name: git
+    image: woodpeckerci/plugin-git:2.12.1
+
+steps:
+  - name: test-policy
+    image: golang:1.25.6-bookworm
+    when:
+      - event: pull_request
+    environment:
+      TS_OAUTH_ID:
+        from_secret: ts_oauth_id
+      TS_OAUTH_SECRET:
+        from_secret: ts_oauth_secret
+      TS_TAILNET: "-"
+    commands:
+      - go run tailscale.com/cmd/gitops-pusher@b4d39e2fd92538384aa7388fdbeda0ec51973bfc --github-syntax=false --policy-file=tailscale/policy.hujson test
+    backend_options:
+      kubernetes:
+        resources:
+          requests:
+            cpu: 100m
+            memory: 512Mi
+          limits:
+            cpu: "2"
+            memory: 2Gi
+
+  - name: apply-policy
+    image: golang:1.25.6-bookworm
+    when:
+      - event: push
+        branch: master
+      - event: manual
+    environment:
+      TS_OAUTH_ID:
+        from_secret: ts_oauth_id
+      TS_OAUTH_SECRET:
+        from_secret: ts_oauth_secret
+      TS_TAILNET: "-"
+    commands:
+      - go run tailscale.com/cmd/gitops-pusher@b4d39e2fd92538384aa7388fdbeda0ec51973bfc --github-syntax=false --policy-file=tailscale/policy.hujson apply
+    backend_options:
+      kubernetes:
+        resources:
+          requests:
+            cpu: 100m
+            memory: 512Mi
+          limits:
+            cpu: "2"
+            memory: 2Gi
