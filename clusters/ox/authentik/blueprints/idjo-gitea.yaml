@@ -14,8 +14,8 @@ entries:
       name: Gitea OIDC
     attrs:
       client_type: confidential
-      client_id: !Env [IDJO_GITEA_OIDC_CLIENT_ID]
-      client_secret: !Env [IDJO_GITEA_OIDC_CLIENT_SECRET]
+      client_id: !Env IDJO_GITEA_OIDC_CLIENT_ID
+      client_secret: !Env IDJO_GITEA_OIDC_CLIENT_SECRET
       authorization_flow: !Find [authentik_flows.flow, [slug, default-provider-authorization-implicit-consent]]
       invalidation_flow: !Find [authentik_flows.flow, [slug, default-provider-invalidation-flow]]
       signing_key: !Find [authentik_crypto.certificatekeypair, [name, authentik Self-signed Certificate]]
