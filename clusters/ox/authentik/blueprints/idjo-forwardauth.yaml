@@ -1,0 +1,413 @@
+# yaml-language-server: $schema=https://goauthentik.io/blueprints/schema.json
+# ForwardAuth proxy providers and applications for the *.int.idjo.cc admin UIs.
+# The embedded proxy outpost checks requests through Traefik; only admins may pass.
+# API, health, and invitation paths stay open for machine clients.
+version: 1
+metadata:
+  name: idjo - internal ForwardAuth
+  labels:
+    blueprints.goauthentik.io/description: 'ForwardAuth proxy providers for internal admin UIs (admins only)'
+entries:
+  - model: authentik_providers_proxy.proxyprovider
+    id: provider-sonarr
+    identifiers:
+      name: Sonarr ForwardAuth
+    attrs:
+      mode: forward_single
+      external_host: https://sonarr.int.idjo.cc
+      internal_host: ""
+      authorization_flow: !Find [authentik_flows.flow, [slug, default-provider-authorization-implicit-consent]]
+      invalidation_flow: !Find [authentik_flows.flow, [slug, default-provider-invalidation-flow]]
+      skip_path_regex: |-
+        ^/api(/|$)
+        ^/ping$
+        ^/health$
+
+  - model: authentik_core.application
+    id: app-sonarr
+    identifiers:
+      slug: sonarr
+    attrs:
+      name: Sonarr
+      provider: !KeyOf provider-sonarr
+      meta_launch_url: https://sonarr.int.idjo.cc
+      meta_description: TV series management
+      meta_publisher: idjo.cc
+      icon: https://ember.idjo.cc/images/apps/sonarr.svg
+      policy_engine_mode: any
+
+  - model: authentik_policies.policybinding
+    identifiers:
+      target: !KeyOf app-sonarr
+      order: 0
+    attrs:
+      group: !Find [authentik_core.group, [name, admins]]
+
+  - model: authentik_providers_proxy.proxyprovider
+    id: provider-radarr
+    identifiers:
+      name: Radarr ForwardAuth
+    attrs:
+      mode: forward_single
+      external_host: https://radarr.int.idjo.cc
+      internal_host: ""
+      authorization_flow: !Find [authentik_flows.flow, [slug, default-provider-authorization-implicit-consent]]
+      invalidation_flow: !Find [authentik_flows.flow, [slug, default-provider-invalidation-flow]]
+      skip_path_regex: |-
+        ^/api(/|$)
+        ^/ping$
+        ^/health$
+
+  - model: authentik_core.application
+    id: app-radarr
+    identifiers:
+      slug: radarr
+    attrs:
+      name: Radarr
+      provider: !KeyOf provider-radarr
+      meta_launch_url: https://radarr.int.idjo.cc
+      meta_description: Movie management
+      meta_publisher: idjo.cc
+      icon: https://ember.idjo.cc/images/apps/radarr.svg
+      policy_engine_mode: any
+
+  - model: authentik_policies.policybinding
+    identifiers:
+      target: !KeyOf app-radarr
+      order: 0
+    attrs:
+      group: !Find [authentik_core.group, [name, admins]]
+
+  - model: authentik_providers_proxy.proxyprovider
+    id: provider-prowlarr
+    identifiers:
+      name: Prowlarr ForwardAuth
+    attrs:
+      mode: forward_single
+      external_host: https://prowlarr.int.idjo.cc
+      internal_host: ""
+      authorization_flow: !Find [authentik_flows.flow, [slug, default-provider-authorization-implicit-consent]]
+      invalidation_flow: !Find [authentik_flows.flow, [slug, default-provider-invalidation-flow]]
+      skip_path_regex: |-
+        ^/api(/|$)
+        ^/ping$
+        ^/health$
+
+  - model: authentik_core.application
+    id: app-prowlarr
+    identifiers:
+      slug: prowlarr
+    attrs:
+      name: Prowlarr
+      provider: !KeyOf provider-prowlarr
+      meta_launch_url: https://prowlarr.int.idjo.cc
+      meta_description: Indexer management
+      meta_publisher: idjo.cc
+      icon: https://ember.idjo.cc/images/apps/prowlarr.svg
+      policy_engine_mode: any
+
+  - model: authentik_policies.policybinding
+    identifiers:
+      target: !KeyOf app-prowlarr
+      order: 0
+    attrs:
+      group: !Find [authentik_core.group, [name, admins]]
+
+  - model: authentik_providers_proxy.proxyprovider
+    id: provider-bazarr
+    identifiers:
+      name: Bazarr ForwardAuth
+    attrs:
+      mode: forward_single
+      external_host: https://bazarr.int.idjo.cc
+      internal_host: ""
+      authorization_flow: !Find [authentik_flows.flow, [slug, default-provider-authorization-implicit-consent]]
+      invalidation_flow: !Find [authentik_flows.flow, [slug, default-provider-invalidation-flow]]
+      skip_path_regex: |-
+        ^/api(/|$)
+        ^/ping$
+        ^/health$
+
+  - model: authentik_core.application
+    id: app-bazarr
+    identifiers:
+      slug: bazarr
+    attrs:
+      name: Bazarr
+      provider: !KeyOf provider-bazarr
+      meta_launch_url: https://bazarr.int.idjo.cc
+      meta_description: Subtitle management
+      meta_publisher: idjo.cc
+      icon: https://ember.idjo.cc/images/apps/bazarr.svg
+      policy_engine_mode: any
+
+  - model: authentik_policies.policybinding
+    identifiers:
+      target: !KeyOf app-bazarr
+      order: 0
+    attrs:
+      group: !Find [authentik_core.group, [name, admins]]
+
+  - model: authentik_providers_proxy.proxyprovider
+    id: provider-cleanuparr
+    identifiers:
+      name: Cleanuparr ForwardAuth
+    attrs:
+      mode: forward_single
+      external_host: https://cleanuparr.int.idjo.cc
+      internal_host: ""
+      authorization_flow: !Find [authentik_flows.flow, [slug, default-provider-authorization-implicit-consent]]
+      invalidation_flow: !Find [authentik_flows.flow, [slug, default-provider-invalidation-flow]]
+      skip_path_regex: |-
+        ^/api(/|$)
+        ^/ping$
+        ^/health$
+
+  - model: authentik_core.application
+    id: app-cleanuparr
+    identifiers:
+      slug: cleanuparr
+    attrs:
+      name: Cleanuparr
+      provider: !KeyOf provider-cleanuparr
+      meta_launch_url: https://cleanuparr.int.idjo.cc
+      meta_description: Queue cleanup
+      meta_publisher: idjo.cc
+      icon: https://ember.idjo.cc/images/apps/cleanuparr.png
+      policy_engine_mode: any
+
+  - model: authentik_policies.policybinding
+    identifiers:
+      target: !KeyOf app-cleanuparr
+      order: 0
+    attrs:
+      group: !Find [authentik_core.group, [name, admins]]
+
+  - model: authentik_providers_proxy.proxyprovider
+    id: provider-decypharr
+    identifiers:
+      name: Decypharr ForwardAuth
+    attrs:
+      mode: forward_single
+      external_host: https://decypharr.int.idjo.cc
+      internal_host: ""
+      authorization_flow: !Find [authentik_flows.flow, [slug, default-provider-authorization-implicit-consent]]
+      invalidation_flow: !Find [authentik_flows.flow, [slug, default-provider-invalidation-flow]]
+      skip_path_regex: |-
+        ^/api(/|$)
+        ^/health$
+
+  - model: authentik_core.application
+    id: app-decypharr
+    identifiers:
+      slug: decypharr
+    attrs:
+      name: Decypharr
+      provider: !KeyOf provider-decypharr
+      meta_launch_url: https://decypharr.int.idjo.cc
+      meta_description: Debrid WebDAV and qBittorrent bridge
+      meta_publisher: idjo.cc
+      icon: https://ember.idjo.cc/images/apps/decypharr.png
+      policy_engine_mode: any
+
+  - model: authentik_policies.policybinding
+    identifiers:
+      target: !KeyOf app-decypharr
+      order: 0
+    attrs:
+      group: !Find [authentik_core.group, [name, admins]]
+
+  - model: authentik_providers_proxy.proxyprovider
+    id: provider-houndarr
+    identifiers:
+      name: Houndarr ForwardAuth
+    attrs:
+      mode: forward_single
+      external_host: https://houndarr.int.idjo.cc
+      internal_host: ""
+      authorization_flow: !Find [authentik_flows.flow, [slug, default-provider-authorization-implicit-consent]]
+      invalidation_flow: !Find [authentik_flows.flow, [slug, default-provider-invalidation-flow]]
+      skip_path_regex: |-
+        ^/api(/|$)
+        ^/ping$
+        ^/health$
+
+  - model: authentik_core.application
+    id: app-houndarr
+    identifiers:
+      slug: houndarr
+    attrs:
+      name: Houndarr
+      provider: !KeyOf provider-houndarr
+      meta_launch_url: https://houndarr.int.idjo.cc
+      meta_description: Missing episode hunter
+      meta_publisher: idjo.cc
+      icon: https://ember.idjo.cc/images/apps/houndarr.png
+      policy_engine_mode: any
+
+  - model: authentik_policies.policybinding
+    identifiers:
+      target: !KeyOf app-houndarr
+      order: 0
+    attrs:
+      group: !Find [authentik_core.group, [name, admins]]
+
+  - model: authentik_providers_proxy.proxyprovider
+    id: provider-tracearr
+    identifiers:
+      name: Tracearr ForwardAuth
+    attrs:
+      mode: forward_single
+      external_host: https://tracearr.int.idjo.cc
+      internal_host: ""
+      authorization_flow: !Find [authentik_flows.flow, [slug, default-provider-authorization-implicit-consent]]
+      invalidation_flow: !Find [authentik_flows.flow, [slug, default-provider-invalidation-flow]]
+      skip_path_regex: |-
+        ^/api(/|$)
+        ^/ping$
+        ^/health$
+
+  - model: authentik_core.application
+    id: app-tracearr
+    identifiers:
+      slug: tracearr
+    attrs:
+      name: Tracearr
+      provider: !KeyOf provider-tracearr
+      meta_launch_url: https://tracearr.int.idjo.cc
+      meta_description: Streaming analytics
+      meta_publisher: idjo.cc
+      icon: https://ember.idjo.cc/images/apps/tracearr.svg
+      policy_engine_mode: any
+
+  - model: authentik_policies.policybinding
+    identifiers:
+      target: !KeyOf app-tracearr
+      order: 0
+    attrs:
+      group: !Find [authentik_core.group, [name, admins]]
+
+  - model: authentik_providers_proxy.proxyprovider
+    id: provider-wizarr
+    identifiers:
+      name: Wizarr ForwardAuth
+    attrs:
+      mode: forward_single
+      external_host: https://wizarr.int.idjo.cc
+      internal_host: ""
+      authorization_flow: !Find [authentik_flows.flow, [slug, default-provider-authorization-implicit-consent]]
+      invalidation_flow: !Find [authentik_flows.flow, [slug, default-provider-invalidation-flow]]
+      skip_path_regex: |-
+        ^/j(/|$)
+        ^/join$
+        ^/invitation/
+        ^/wizard/
+        ^/plex/callback
+        ^/static(/|$)
+        ^/favicon\.ico$
+
+  - model: authentik_core.application
+    id: app-wizarr
+    identifiers:
+      slug: wizarr
+    attrs:
+      name: Wizarr
+      provider: !KeyOf provider-wizarr
+      meta_launch_url: https://wizarr.int.idjo.cc
+      meta_description: Media invitations
+      meta_publisher: idjo.cc
+      icon: https://ember.idjo.cc/images/apps/wizarr.svg
+      policy_engine_mode: any
+
+  - model: authentik_policies.policybinding
+    identifiers:
+      target: !KeyOf app-wizarr
+      order: 0
+    attrs:
+      group: !Find [authentik_core.group, [name, admins]]
+
+  - model: authentik_providers_proxy.proxyprovider
+    id: provider-home
+    identifiers:
+      name: Homepage ForwardAuth
+    attrs:
+      mode: forward_single
+      external_host: https://home.int.idjo.cc
+      internal_host: ""
+      authorization_flow: !Find [authentik_flows.flow, [slug, default-provider-authorization-implicit-consent]]
+      invalidation_flow: !Find [authentik_flows.flow, [slug, default-provider-invalidation-flow]]
+      skip_path_regex: ""
+
+  - model: authentik_core.application
+    id: app-home
+    identifiers:
+      slug: home
+    attrs:
+      name: Homepage
+      provider: !KeyOf provider-home
+      meta_launch_url: https://home.int.idjo.cc
+      meta_description: Home dashboard
+      meta_publisher: idjo.cc
+      icon: https://ember.idjo.cc/images/apps/home.svg
+      policy_engine_mode: any
+
+  - model: authentik_policies.policybinding
+    identifiers:
+      target: !KeyOf app-home
+      order: 0
+    attrs:
+      group: !Find [authentik_core.group, [name, admins]]
+
+  - model: authentik_providers_proxy.proxyprovider
+    id: provider-artex
+    identifiers:
+      name: ARTEX ForwardAuth
+    attrs:
+      mode: forward_single
+      external_host: https://artex.int.idjo.cc
+      internal_host: ""
+      authorization_flow: !Find [authentik_flows.flow, [slug, default-provider-authorization-implicit-consent]]
+      invalidation_flow: !Find [authentik_flows.flow, [slug, default-provider-invalidation-flow]]
+      skip_path_regex: |-
+        ^/api(/|$)
+        ^/ping$
+        ^/health$
+
+  - model: authentik_core.application
+    id: app-artex
+    identifiers:
+      slug: artex
+    attrs:
+      name: ARTEX
+      provider: !KeyOf provider-artex
+      meta_launch_url: https://artex.int.idjo.cc
+      meta_description: Autonomous pentest platform
+      meta_publisher: idjo.cc
+      icon: https://ember.idjo.cc/images/apps/artex.png
+      policy_engine_mode: any
+
+  - model: authentik_policies.policybinding
+    identifiers:
+      target: !KeyOf app-artex
+      order: 0
+    attrs:
+      group: !Find [authentik_core.group, [name, admins]]
+
+  - model: authentik_outposts.outpost
+    state: present
+    identifiers:
+      name: authentik Embedded Outpost
+    attrs:
+      type: proxy
+      providers:
+        - !KeyOf provider-sonarr
+        - !KeyOf provider-radarr
+        - !KeyOf provider-prowlarr
+        - !KeyOf provider-bazarr
+        - !KeyOf provider-cleanuparr
+        - !KeyOf provider-decypharr
+        - !KeyOf provider-houndarr
+        - !KeyOf provider-tracearr
+        - !KeyOf provider-wizarr
+        - !KeyOf provider-home
+        - !KeyOf provider-artex

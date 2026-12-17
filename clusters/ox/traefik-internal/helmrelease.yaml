@@ -45,6 +45,7 @@ spec:
         labelSelector: idjo.cc/traefik=internal
       kubernetesIngress:
         ingressClass: traefik-internal
+        crossProviderNamespaces: [arr, homepage, artex]
     service:
       annotations:
         tailscale.com/proxy-group: ingress

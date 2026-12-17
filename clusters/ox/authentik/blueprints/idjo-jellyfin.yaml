@@ -44,7 +44,7 @@ entries:
       meta_launch_url: https://jellyfin.int.idjo.cc
       meta_description: Media server
       meta_publisher: idjo.cc
-      icon: https://ember.idjo.cc/images/logo.svg
+      icon: https://ember.idjo.cc/images/apps/jellyfin.svg
       policy_engine_mode: any
 
   - model: authentik_policies.policybinding

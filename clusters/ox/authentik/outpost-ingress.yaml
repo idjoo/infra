@@ -1,0 +1,134 @@
+# Route each protected app's /outpost.goauthentik.io callback path to the embedded
+# outpost on the Authentik server. The app Ingresses carry the ForwardAuth middleware.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: outpost
+  annotations:
+    traefik.ingress.kubernetes.io/router.priority: "1000"
+spec:
+  ingressClassName: traefik-internal
+  rules:
+    - host: sonarr.int.idjo.cc
+      http:
+        paths:
+          - path: /outpost.goauthentik.io
+            pathType: Prefix
+            backend:
+              service:
+                name: authentik-server
+                port:
+                  name: http
+    - host: radarr.int.idjo.cc
+      http:
+        paths:
+          - path: /outpost.goauthentik.io
+            pathType: Prefix
+            backend:
+              service:
+                name: authentik-server
+                port:
+                  name: http
+    - host: prowlarr.int.idjo.cc
+      http:
+        paths:
+          - path: /outpost.goauthentik.io
+            pathType: Prefix
+            backend:
+              service:
+                name: authentik-server
+                port:
+                  name: http
+    - host: bazarr.int.idjo.cc
+      http:
+        paths:
+          - path: /outpost.goauthentik.io
+            pathType: Prefix
+            backend:
+              service:
+                name: authentik-server
+                port:
+                  name: http
+    - host: cleanuparr.int.idjo.cc
+      http:
+        paths:
+          - path: /outpost.goauthentik.io
+            pathType: Prefix
+            backend:
+              service:
+                name: authentik-server
+                port:
+                  name: http
+    - host: decypharr.int.idjo.cc
+      http:
+        paths:
+          - path: /outpost.goauthentik.io
+            pathType: Prefix
+            backend:
+              service:
+                name: authentik-server
+                port:
+                  name: http
+    - host: houndarr.int.idjo.cc
+      http:
+        paths:
+          - path: /outpost.goauthentik.io
+            pathType: Prefix
+            backend:
+              service:
+                name: authentik-server
+                port:
+                  name: http
+    - host: tracearr.int.idjo.cc
+      http:
+        paths:
+          - path: /outpost.goauthentik.io
+            pathType: Prefix
+            backend:
+              service:
+                name: authentik-server
+                port:
+                  name: http
+    - host: wizarr.int.idjo.cc
+      http:
+        paths:
+          - path: /outpost.goauthentik.io
+            pathType: Prefix
+            backend:
+              service:
+                name: authentik-server
+                port:
+                  name: http
+    - host: home.int.idjo.cc
+      http:
+        paths:
+          - path: /outpost.goauthentik.io
+            pathType: Prefix
+            backend:
+              service:
+                name: authentik-server
+                port:
+                  name: http
+    - host: artex.int.idjo.cc
+      http:
+        paths:
+          - path: /outpost.goauthentik.io
+            pathType: Prefix
+            backend:
+              service:
+                name: authentik-server
+                port:
+                  name: http
+  tls:
+    - hosts:
+        - sonarr.int.idjo.cc
+        - radarr.int.idjo.cc
+        - prowlarr.int.idjo.cc
+        - bazarr.int.idjo.cc
+        - cleanuparr.int.idjo.cc
+        - decypharr.int.idjo.cc
+        - houndarr.int.idjo.cc
+        - tracearr.int.idjo.cc
+        - wizarr.int.idjo.cc
+        - home.int.idjo.cc
+        - artex.int.idjo.cc

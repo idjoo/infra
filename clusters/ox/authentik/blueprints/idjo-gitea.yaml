@@ -44,7 +44,7 @@ entries:
       meta_launch_url: https://git.idjo.cc
       meta_description: Git repositories
       meta_publisher: idjo.cc
-      icon: https://ember.idjo.cc/images/logo.svg
+      icon: https://ember.idjo.cc/images/apps/gitea.svg
       policy_engine_mode: any
 
   - model: authentik_policies.policybinding
