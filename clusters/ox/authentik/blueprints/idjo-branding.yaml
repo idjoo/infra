@@ -1,0 +1,220 @@
+# yaml-language-server: $schema=https://goauthentik.io/blueprints/schema.json
+# Source CSS is inlined below; edit here and Flux re-mounts it, the worker re-applies on change.
+# The flow title overrides the stock blueprint, which only re-applies when an upgrade changes its file.
+version: 1
+metadata:
+  name: idjo - branding
+  labels:
+    blueprints.goauthentik.io/description: 'idjo.cc brand: pixel-tree logo from ember.idjo.cc, Fira Code, forest palette, forced dark'
+entries:
+  - model: authentik_brands.brand
+    state: present
+    identifiers:
+      domain: authentik-default
+    attrs:
+      branding_title: idjo
+      branding_logo: https://ember.idjo.cc/images/logo.svg
+      branding_favicon: https://ember.idjo.cc/images/logo.svg
+      branding_custom_css: |-
+        @import url("https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&display=swap");
+
+        :root,
+        :host,
+        :host([theme="dark"]),
+        [theme="dark"] {
+          --idjo-bg: #293329;
+          --idjo-surface: #2d382d;
+          --idjo-field: #232c23;
+          --idjo-text: #c5cac5;
+          --idjo-muted: #9aa19a;
+          --idjo-border: #3d4f3d;
+          --idjo-accent: #7dba7d;
+          --idjo-accent-hover: #93c893;
+          --idjo-danger: #e08a7a;
+
+          --ak-font-family-sans-serif: "Fira Code", ui-monospace, monospace;
+          --ak-global--font-family--sans-serif: "Fira Code", ui-monospace, monospace;
+          --ak-generic-display: "Fira Code", ui-monospace, monospace;
+          --ak-global--font-family--display: "Fira Code", ui-monospace, monospace;
+          --ak-font-family-monospace: "Fira Code", ui-monospace, monospace;
+          --ak-global--font-family--monospace: "Fira Code", ui-monospace, monospace;
+          --pf-global--FontFamily--sans-serif: "Fira Code", ui-monospace, monospace;
+          --pf-global--FontFamily--heading--sans-serif: "Fira Code", ui-monospace, monospace;
+          --pf-global--FontFamily--redhat-updated--sans-serif: "Fira Code", ui-monospace, monospace;
+          --pf-global--FontFamily--redhat-updated--heading--sans-serif: "Fira Code", ui-monospace, monospace;
+
+          --pf-global--BackgroundColor--100: var(--idjo-surface);
+          --pf-global--BackgroundColor--200: var(--idjo-bg);
+          --pf-global--BackgroundColor--dark-100: var(--idjo-bg);
+          --pf-global--BackgroundColor--dark-200: var(--idjo-field);
+          --pf-global--BackgroundColor--dark-300: var(--idjo-surface);
+          --pf-global--BackgroundColor--light-100: var(--idjo-surface);
+          --pf-global--Color--100: var(--idjo-text);
+          --pf-global--Color--200: var(--idjo-muted);
+          --pf-global--Color--light-100: var(--idjo-text);
+          --pf-global--Color--light-200: var(--idjo-muted);
+          --pf-global--Color--dark-100: var(--idjo-text);
+          --pf-global--Color--dark-200: var(--idjo-muted);
+          --pf-global--BorderColor--100: var(--idjo-border);
+          --pf-global--BorderColor--200: var(--idjo-border);
+          --pf-global--BorderColor--300: var(--idjo-border);
+          --pf-global--primary-color--100: var(--idjo-accent);
+          --pf-global--primary-color--200: var(--idjo-accent-hover);
+          --pf-global--primary-color--dark-100: var(--idjo-accent);
+          --pf-global--primary-color--light-100: var(--idjo-accent);
+          --pf-global--active-color--100: var(--idjo-accent);
+          --pf-global--link--Color: var(--idjo-accent);
+          --pf-global--link--Color--hover: var(--idjo-accent-hover);
+          --pf-global--link--Color--light: var(--idjo-accent);
+          --pf-global--link--Color--light--hover: var(--idjo-accent-hover);
+          --pf-global--danger-color--100: var(--idjo-danger);
+          --pf-global--BorderRadius--sm: 6px;
+
+          --ak-c-login--BackgroundColorOverlay: transparent;
+          --ak-c-login__main--BackgroundColor: var(--idjo-bg);
+          --ak-c-login__main--Color: var(--idjo-text);
+          --ak-c-login__main--BoxShadow: none;
+          --ak-c-login__footer--Color: var(--idjo-muted);
+          --ak-dark-foreground: var(--idjo-text);
+          --ak-scrollbar-thumb-color: var(--idjo-border);
+          --ak-scrollbar-track-color: var(--idjo-bg);
+
+          color-scheme: dark;
+          accent-color: var(--idjo-accent);
+          caret-color: var(--idjo-accent);
+        }
+
+        ::selection {
+          background: var(--idjo-accent);
+          color: var(--idjo-bg);
+        }
+
+        /* page */
+        body,
+        .pf-c-login,
+        .ak-c-login {
+          background: var(--idjo-bg) !important;
+          background-image: none !important;
+        }
+
+        /* card: dashed border like idjo.cc */
+        .pf-c-login__main,
+        .ak-c-login__main {
+          background: var(--idjo-bg) !important;
+          border: 1px dashed var(--idjo-border) !important;
+          border-radius: 8px !important;
+          box-shadow: none !important;
+        }
+
+        /* pixel-art logo stays crisp */
+        .pf-c-brand,
+        .pf-c-login__main-header img,
+        img[src*="logo"] {
+          image-rendering: pixelated;
+        }
+
+        /* fields */
+        .pf-c-form-control,
+        input.pf-c-form-control {
+          --pf-c-form-control--BackgroundColor: var(--idjo-field);
+          --pf-c-form-control--BorderTopColor: var(--idjo-border);
+          --pf-c-form-control--BorderRightColor: var(--idjo-border);
+          --pf-c-form-control--BorderBottomColor: var(--idjo-border);
+          --pf-c-form-control--BorderLeftColor: var(--idjo-border);
+          --pf-c-form-control--hover--BorderBottomColor: var(--idjo-accent);
+          --pf-c-form-control--focus--BorderBottomColor: var(--idjo-accent);
+          --pf-c-form-control--Color: var(--idjo-text);
+          background-color: var(--idjo-field) !important;
+          color: var(--idjo-text) !important;
+          border: 1px solid var(--idjo-border) !important;
+          border-radius: 6px !important;
+        }
+        .pf-c-form-control:hover {
+          border-color: var(--idjo-accent) !important;
+        }
+        .pf-c-form-control::placeholder {
+          color: var(--idjo-muted);
+        }
+
+        /* primary button: green with dark ink */
+        .pf-c-button.pf-m-primary {
+          --pf-c-button--m-primary--BackgroundColor: var(--idjo-accent);
+          --pf-c-button--m-primary--hover--BackgroundColor: var(--idjo-accent-hover);
+          --pf-c-button--m-primary--focus--BackgroundColor: var(--idjo-accent-hover);
+          --pf-c-button--m-primary--active--BackgroundColor: var(--idjo-accent-hover);
+          --pf-c-button--m-primary--Color: var(--idjo-bg);
+          --pf-c-button--m-primary--hover--Color: var(--idjo-bg);
+          background-color: var(--idjo-accent) !important;
+          color: var(--idjo-bg) !important;
+          border-radius: 6px !important;
+          font-weight: 600;
+        }
+        .pf-c-button.pf-m-primary:hover {
+          background-color: var(--idjo-accent-hover) !important;
+        }
+        .pf-c-button.pf-m-secondary,
+        .pf-c-button.pf-m-tertiary {
+          color: var(--idjo-text) !important;
+          border: 1px dashed var(--idjo-border) !important;
+          border-radius: 6px !important;
+          background: transparent !important;
+        }
+        .pf-c-button.pf-m-link {
+          color: var(--idjo-accent) !important;
+        }
+
+        a {
+          color: var(--idjo-accent);
+        }
+        a:hover {
+          color: var(--idjo-accent-hover);
+        }
+
+        :focus-visible {
+          outline: 2px solid var(--idjo-accent) !important;
+          outline-offset: 2px;
+        }
+
+        * {
+          scrollbar-color: var(--idjo-border) var(--idjo-bg);
+        }
+
+        /* logo: crisp pixel tree, 26-cell grid at exactly 4x so pixels stay square */
+        img.branding-logo {
+          width: auto !important;
+          height: 104px !important;
+          max-height: 104px !important;
+          image-rendering: pixelated;
+        }
+
+        .pf-c-form-control::placeholder {
+          font-style: normal;
+        }
+
+        .pf-c-title {
+          color: var(--idjo-text);
+          letter-spacing: -0.01em;
+        }
+
+        .pf-c-login__footer,
+        .pf-c-login__footer a,
+        ak-brand-links {
+          color: var(--idjo-muted) !important;
+        }
+
+        @media (max-width: 600px) {
+          .pf-c-login__main,
+          .ak-c-login__main {
+            margin-inline: 16px;
+          }
+        }
+      attributes:
+        settings:
+          theme:
+            base: dark
+  - model: authentik_flows.flow
+    state: present
+    identifiers:
+      slug: default-authentication-flow
+    attrs:
+      title: Welcome to idjo!

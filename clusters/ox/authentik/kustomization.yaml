@@ -7,3 +7,10 @@ resources:
   - authentik-env.sops.yaml
   - helmrelease.yaml
   - networkpolicy.yaml
+configMapGenerator:
+  # Mounted into the worker via blueprints.configMaps; fixed name because the chart references it.
+  - name: authentik-blueprints
+    files:
+      - blueprints/idjo-branding.yaml
+    options:
+      disableNameSuffixHash: true
