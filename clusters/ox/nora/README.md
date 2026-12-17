@@ -16,7 +16,7 @@ kubectl -n nora get secret nora-auth -o jsonpath='{.data.password}' |
 
 Use expiring read tokens for Flux and Kubernetes pulls. NORA 1.4.15 static
 write tokens apply registry-wide. Keep them out of untrusted builds and
-pull requests. Review isolation before enabling CI publishing.
+pull requests. CI tokens and their scoping: `../woodpecker/README.md`.
 
 Manage the bucket and IAM in `clouds/oci/nora.tf`. Generate Customer Secret
 Keys outside OpenTofu so they stay out of state. Rotate both fields in
