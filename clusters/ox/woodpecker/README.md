@@ -24,7 +24,10 @@ there. Under that rule:
   token. Steps can therefore use private images (`pkg.idjo.cc/<owner>/...`) without
   having credentials of their own.
 - Only `idjo-release` writes to this repo. Deploys are commits in which a pipeline pins a
-  digest here.
+  digest here. This repo's master only accepts signed commits, and Gitea signs API edits
+  only for users with a key and 2FA, which a Bot account can't have. Pin steps therefore
+  clone this repo, commit with the bot's own GPG key (`release_gpg_key`, key
+  `1773F7AF82F812B2`, verified on the account) and push.
 
 Secret image filters (`images:`) restrict a secret to **plugin** steps, meaning steps
 with no `commands:`. Woodpecker rejects filtered secrets in command steps, so the
@@ -35,6 +38,7 @@ kaniko, buildctl and `flux push` steps here rely on event filters instead.
 | Scope              | Name                                  | Events  | What                                                  |
 |--------------------|---------------------------------------|---------|-------------------------------------------------------|
 | org idjo           | `release_token`                       | trusted | `idjo-release` token `woodpecker-ci` (write:repository) |
+| org idjo           | `release_gpg_key`                     | trusted | `idjo-release` GPG signing key for commits to this repo |
 | org idjo           | `nora_token`                          | trusted | NORA `idjo-ci-write`                                  |
 | org idjo           | registry `pkg.idjo.cc`                | —       | NORA `idjo-ci-read`                                   |
 | org lile-beaute    | `release_token`                       | trusted | `lile-release` token `ci-release`                     |
@@ -85,7 +89,8 @@ Everything on ox is pinned by digest. Tags are only labels for humans.
   builds CLIProxyAPI from upstream source with upstream's Dockerfile and pins
   `api:<ref>@<digest>` in `manifests/api.yaml`, which triggers `ci.yml`.
 - **artex**: on a push to main, `image.yaml` builds `idjo/artex` and pins
-  `artex:<sha>@<digest>` in `clusters/ox/artex/deployment.yaml`.
+  `artex:<sha>@<digest>` in `clusters/ox/artex/deployment.yaml`. The repo is inactive in
+  Woodpecker as of 2026-12-18, so until it's reactivated, bump the pin by hand.
 - **Third-party apps** use upstream images pinned by digest in this repo. Code from
   upstream that idjo deploys is built from source, as CLIProxyAPI is, and never pulled
   as an upstream-built image.
@@ -94,7 +99,8 @@ Everything on ox is pinned by digest. Tags are only labels for humans.
 
 **A repo to an existing org.** Activate it in Woodpecker. The org secrets and registry
 login apply automatically. If it deploys to ox, give `idjo-release` nothing new: the
-pipeline pins this repo with `release_token`. Copy hub's or artex's pin step.
+pipeline pins this repo with `release_token` and `release_gpg_key`. Copy hub's or
+artex's `pin-infra` step.
 
 **A new org.**
 1. Create a Bot account `<org>-release` with a `noreply@` email. Give it write access
