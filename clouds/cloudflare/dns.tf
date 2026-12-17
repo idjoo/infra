@@ -89,6 +89,26 @@ resource "cloudflare_dns_record" "spf" {
   proxied = false
 }
 
+resource "cloudflare_dns_record" "dkim_google" {
+  zone_id = local.zone_id
+  name    = "google._domainkey.idjo.cc"
+  type    = "TXT"
+  # 2048-bit key from Admin console > Gmail > Authenticate email; split because one TXT string caps at 255.
+  content = "\"v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA0F9eyl7Mb3fVWMEhF6aNWdsOlHLmE8qh0wioR15kqITwnhwrLj8bJ/8t95mt4mf0Reqt948sJ2KFU98/As4siBQGEuqHJzWImnE4kFIMRoY5vh5PMiaJUtV4sgAqK1hGySwyqI2kShfsHUgWFZyBMt1ctLrZjy7hRtMaFyZhC5i37KOsVXPTWYCE4Mi/8nKAL\" \"xcQ/zNihan6Ux+RF4jMS2dgT7LnSYEwmO+y6uXWH3i0JwRH9ipl2gp09XXfqLwPbkqYDaHNnxGl+V0Vm0zGziU/To9pKk5A4GCgsWOoAddhmG8CPKTDUt155LF8RXFYKV+K0Ht6hj8geiypr8EkEwIDAQAB\""
+  ttl     = 3600
+  proxied = false
+}
+
+resource "cloudflare_dns_record" "dmarc" {
+  zone_id = local.zone_id
+  name    = "_dmarc.idjo.cc"
+  type    = "TXT"
+  # Monitor first; tighten to quarantine/reject once reports show only Google sends for idjo.cc.
+  content = "\"v=DMARC1; p=none; rua=mailto:vian@idjo.cc; adkim=r; aspf=r\""
+  ttl     = 3600
+  proxied = false
+}
+
 resource "cloudflare_dns_record" "google_site_verification" {
   zone_id = local.zone_id
   name    = "idjo.cc"
