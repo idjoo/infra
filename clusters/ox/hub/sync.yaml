@@ -1,6 +1,5 @@
 # App pointer: idjo/hub publishes manifests/ as the hub/flux OCI artifact.
-# CI pins a commit tag here after publishing; the package is public, so Flux reads it
-# without a registry secret.
+# CI pins a commit tag here after publishing; Flux reads it with the pkg-registry pull secret.
 apiVersion: source.toolkit.fluxcd.io/v1
 kind: OCIRepository
 metadata:
@@ -8,7 +7,9 @@ metadata:
   namespace: flux-system
 spec:
   interval: 1m
-  url: oci://git.idjo.cc/idjo/hub/flux
+  url: oci://pkg.idjo.cc/idjo/hub/flux
+  secretRef:
+    name: pkg-registry
   ref:
     tag: c263229
 ---

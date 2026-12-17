@@ -7,4 +7,5 @@ resources:
   - namespace.yaml
   - hub-env.sops.yaml
   - hub-db-env.sops.yaml
+  - hub-pkg-pull.sops.yaml
   - sync.yaml

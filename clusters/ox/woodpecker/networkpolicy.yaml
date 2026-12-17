@@ -42,6 +42,16 @@ spec:
         - {port: 53, protocol: UDP}
         - {port: 53, protocol: TCP}
     - to:
+        - namespaceSelector:
+            matchLabels: {kubernetes.io/metadata.name: gitea}
+      ports:
+        - {port: 3000, protocol: TCP}
+    - to:
+        - namespaceSelector:
+            matchLabels: {kubernetes.io/metadata.name: hub}
+      ports:
+        - {port: 8320, protocol: TCP}
+    - to:
         - ipBlock:
             cidr: 0.0.0.0/0
             except: [10.0.0.0/8, 100.64.0.0/10, 169.254.0.0/16, 172.16.0.0/12, 192.168.0.0/16]

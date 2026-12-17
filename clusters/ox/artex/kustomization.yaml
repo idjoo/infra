@@ -2,15 +2,16 @@
 # Moved off the Komodo stack (stacks/artex) on 2026-12-09. Data is the `artex` database on the
 # shared Postgres plus hostPath state in /var/lib/stacks/artex.
 #
-# The image is built in Gitea Actions (idjo/artex, .gitea/workflows/image.yml) and pushed to
-# git.idjo.cc/idjo/artex:<short sha>. To upgrade: push or merge to idjo/artex's main branch,
-# wait for the Image workflow to publish the new tag, and bump the tag + digest in deployment.yaml.
+# The image is built by Woodpecker (idjo/artex, .woodpecker/image.yaml) and pushed to
+# pkg.idjo.cc/idjo/artex:<short sha>. To upgrade: push or merge to idjo/artex's main branch,
+# wait for the image workflow to publish the new tag, and bump the tag + digest in deployment.yaml.
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 namespace: artex
 resources:
   - namespace.yaml
   - artex-env.sops.yaml
+  - artex-pkg-pull.sops.yaml
   - deployment.yaml
   - service.yaml
   - ingress.yaml

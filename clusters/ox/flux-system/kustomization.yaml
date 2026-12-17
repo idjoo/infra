@@ -7,3 +7,4 @@ resources:
   - fluxinstance.yaml
   - receiver.yaml
   - receiver-token.sops.yaml
+  - pkg-registry.sops.yaml

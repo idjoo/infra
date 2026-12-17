@@ -1,0 +1,37 @@
+apiVersion: v1
+kind: Secret
+metadata:
+    name: pkg-registry
+    namespace: flux-system
+type: kubernetes.io/dockerconfigjson
+stringData:
+    .dockerconfigjson: ENC[AES256_GCM,data:bBqXhnnr/h+fsl1CYx9nbvuKVfmvgRyFhbiTR8SNlvRLXxb2ROPI94NM9wWgK39eG5Fn48Wu0O1z15/GL1ookNCVLDWiUpP91nOrGNa+G7pcxLRt3w+Z4iRZrkb46dAVGTZB+Eqcrx1ZkY4+BqE/YlbI4AHxYjuuhTuoLlJvqs8DrPBEutaRyIEfb9L1ekxOW3zoMcrrbx7qDxKQwGhp/KgwzQ==,iv:muAXJmLu33f14OjLOqnaTb8vfh8xu5cNt9u3vNYlpgE=,tag:67U+dlRyQiz5EtpHbjQevg==,type:str]
+sops:
+    kms: []
+    gcp_kms: []
+    azure_kv: []
+    hc_vault: []
+    age:
+        - recipient: age1rp5qaut9v7lwrv5z3j5zwkrwr56j49unla054ntpm9qcrkeln4tsuzzzrs
+          enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSB0aFhMd29lNCtoYW1pbk1s
+            ZjBjMTl2eWJVcm1kMG5MNlgxK3BFZGtSZVdJClAyQ3JhdkhaaXlpMitMUXhZbCs5
+            TlNyUzF0N2wycnV2azhRSjBNamhoTWMKLS0tIG9tNGFhcnNBZUhuZVhsWmFWSDNx
+            LzY3aWJBeDZ4eHFmMUdzSzM2VmI1RkUKsBXedY7CYUOLWLC5yVJD6MFdI+ISgzaj
+            q2HyymS4N/ExcHIVLDvtVmX5shBkf9BIoWQ3cThX8rs4ErllEmpCVg==
+            -----END AGE ENCRYPTED FILE-----
+        - recipient: age1k2e5cle465gaw404avc69j7st02234g2wsueuccc4tk5gdhg4d3sgww8q3
+          enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBhZTNGU0F1US9sazVGc1pZ
+            ckZIQS9RazZZN2hSVUpGT0VLR3A1ajg2YjIwCjRsL2NPbXIxc0ROUkVCVFQ1M1Iv
+            a2QyY3gxRUtoWjJHR3F1Vmxsamx1eGsKLS0tIG9OeW9OUmMvQnd0czgyWUl6OWJu
+            aldpV0N6NURhd0pxeFplanlIVzc5aGsK5M99BxCN/QQVGFamI+qMkqXO5ACfnEo0
+            L7w0802oXbtr6uz3+BmnQnFZ4+XZB9hnlmE9NplB/Yq8SzXrwv7qYg==
+            -----END AGE ENCRYPTED FILE-----
+    lastmodified: "2026-12-17T14:31:53Z"
+    mac: ENC[AES256_GCM,data:FQFFcQihZgxl8Z6uHZOMM5H3uTiLs3p/2KV5xVVF5Vwbi+/0Zj/1j00N0qHKa1VXxVN9jf0BNgrx0I5dgXpCwxz8o4wfqGy9Trcw3+C/3yedLHI6O5vZytMNqg6kjaPrAPlpeY+QxUuL0qGSzQtFowt4DdxOzGepOSX0UTyzht4=,iv:eRGp11XMCgz4ed3xQ9lfp3NoLhiKFAU/6+cAzoL8cAY=,tag:XZN/7GtCiFXjtaXyIb2RVw==,type:str]
+    pgp: []
+    encrypted_regex: ^(data|stringData)$
+    version: 3.9.4
