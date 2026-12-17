@@ -25,6 +25,7 @@ spec:
         tag: "2026.11.0"
         digest: sha256:2621c13c611ef730d1c8bbc807bd4d7e2e786738347352f1c9cc05dcbd005398
       env:
+        - {name: AUTHENTIK_WEB__BASE_URL, value: https://auth.idjo.cc}
         - {name: AUTHENTIK_POSTGRESQL__HOST, value: pg-rw.databases.svc.cluster.local}
         - {name: AUTHENTIK_POSTGRESQL__NAME, value: authentik}
         - {name: AUTHENTIK_POSTGRESQL__USER, value: authentik}
