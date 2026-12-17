@@ -26,7 +26,7 @@ the app has an official chart:
 | `cert-manager/` | Let's Encrypt certificates (HTTP-01 public, DNS-01 for *.int.idjo.cc) (`issuers/` holds the ClusterIssuers) |
 | `gitea/`     | Gitea at git.idjo.cc (official Helm chart), the primary home of this repo   |
 | `nora/` | NORA at pkg.idjo.cc, private registry backed by the idjo-pkg OCI bucket |
-| `gitea-actions/` | Gitea Actions runner; each CI job runs as a pod here (no Docker daemon, unprivileged) |
+| `woodpecker/` | Woodpecker CI at ci.idjo.cc; each step runs as a pod in `woodpecker-jobs` |
 | `vaultwarden/` | Vaultwarden at vault.idjo.cc                                              |
 | `artex/`     | ARTEX at artex.int.idjo.cc, the autonomous pentest platform |
 | `cliproxyapi/` | CLIProxyAPI + its hub dashboard at hub.int.idjo.cc                |

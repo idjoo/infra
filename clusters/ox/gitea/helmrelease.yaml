@@ -103,10 +103,11 @@ spec:
           TYPE: redis
         indexer:
           ISSUE_INDEXER_TYPE: bleve
+        actions:
+          ENABLED: false
         packages:
-          # Store package blobs (container layers, etc.) in OCI Object Storage instead of
-          # dragon's local PVC (clouds/oci/storage.tf). Credentials come from gitea-env.
-          ENABLED: true
+          # Packages moved to NORA (pkg.idjo.cc); blobs remain in OCI Object Storage while disabled.
+          ENABLED: false
           STORAGE_TYPE: minio
           MINIO_ENDPOINT: aximzhlt56zn.compat.objectstorage.ap-singapore-1.oraclecloud.com
           MINIO_BUCKET: idjo-gitea

@@ -276,10 +276,9 @@
         namespace: tailscale
         podSelector: tailscale.com/parent-resource=ingress
         showStats: true
-    - Gitea runner:
-        icon: gitea.svg
-        href: https://git.idjo.cc/idjo/infra/actions
-        description: Actions jobs (arm64, on dragon)
-        namespace: gitea-actions
-        app: actions-runner
+    - Woodpecker:
+        href: https://ci.idjo.cc
+        description: CI pipelines (arm64, on dragon)
+        namespace: woodpecker
+        podSelector: app.kubernetes.io/name=server
         showStats: true

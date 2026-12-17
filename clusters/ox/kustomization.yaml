@@ -9,7 +9,6 @@ resources:
   - gitea
   - authentik
   - nora
-  - gitea-actions
   - woodpecker
   - vaultwarden
   - artex
