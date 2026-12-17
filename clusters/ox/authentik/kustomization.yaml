@@ -14,5 +14,6 @@ configMapGenerator:
       - blueprints/idjo-branding.yaml
       - blueprints/idjo-onboarding.yaml
       - blueprints/idjo-gitea.yaml
+      - blueprints/idjo-jellyfin.yaml
     options:
       disableNameSuffixHash: true

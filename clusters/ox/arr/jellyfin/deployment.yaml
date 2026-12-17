@@ -17,6 +17,33 @@ spec:
         app.kubernetes.io/name: jellyfin
     spec:
       enableServiceLinks: false
+      initContainers:
+        - name: sso-plugin
+          image: alpine:3.23
+          command: ["/bin/sh", "-c"]
+          args:
+            - |
+              set -eu
+              dest="/config/data/plugins/SSO Authentication_1.12.26.0"
+              if [ -f "$dest/meta.json" ] && grep -q '"version":"1.12.26.0"' "$dest/meta.json" && [ -f "$dest/Jellyfin.Plugin.Sso.dll" ]; then
+                exit 0
+              fi
+              apk add --no-cache curl unzip >/dev/null
+              tmp="$(mktemp -d)"
+              curl -fsSL "https://github.com/be-nj/jellyfin-sso/releases/download/v1.12.26/jellyfin-sso_1.12.26.0.zip" -o "$tmp/plugin.zip"
+              echo "0a3dd63434ba0da6da934dc8932aad0bbb3327fec66339400e4d081ed83edc43  $tmp/plugin.zip" | sha256sum -c -
+              rm -rf "$dest"
+              mkdir -p "$dest"
+              unzip -q "$tmp/plugin.zip" -d "$dest"
+              printf '%s\n' '{"category":"Authentication","changelog":"Pinned v1.12.26.0 for Jellyfin 12","description":"OIDC single sign-on with group-based library access.","guid":"f5538c3a1bce4b8cb8a5bc1a0fffdf27","name":"SSO Authentication","overview":"OIDC/OAuth2 single sign-on with group-based library access.","owner":"be-nj","targetAbi":"12.0.0.0","timestamp":"2026-11-26T10:32:56.0000000Z","version":"1.12.26.0","status":"Active","autoUpdate":false,"imagePath":"","assemblies":[]}' > "$dest/meta.json"
+              chown -R "$(stat -c %u /config):$(stat -c %g /config)" "$dest"
+              rm -rf "$tmp"
+          resources:
+            requests: {cpu: 20m, memory: 32Mi}
+            limits: {memory: 128Mi}
+          volumeMounts:
+            - name: config
+              mountPath: /config
       containers:
         - name: jellyfin
           image: lscr.io/linuxserver/jellyfin:12.4ubu2604-ls62@sha256:9f26191bf81291cc4b5daf8459813b28bbeec8f3ded052d0c17cba892b261f6d
