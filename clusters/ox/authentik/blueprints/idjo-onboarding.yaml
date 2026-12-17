@@ -214,13 +214,6 @@ entries:
       re_evaluate_policies: true
 
   # ---- email password recovery flow ----
-  - model: authentik_brands.brand
-    state: present
-    identifiers:
-      domain: authentik-default
-    attrs:
-      flow_recovery: !KeyOf flow-recovery
-
   - model: authentik_flows.flow
     identifiers:
       slug: default-recovery-flow
@@ -351,3 +344,10 @@ entries:
       evaluate_on_plan: true
       re_evaluate_policies: true
       invalid_response_action: retry
+
+  - model: authentik_brands.brand
+    state: present
+    identifiers:
+      domain: authentik-default
+    attrs:
+      flow_recovery: !KeyOf flow-recovery
