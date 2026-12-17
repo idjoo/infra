@@ -1,0 +1,67 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: nora
+spec:
+  interval: 1h
+  chart:
+    spec:
+      chart: nora
+      version: 0.4.34
+      sourceRef:
+        kind: HelmRepository
+        name: nora
+  values:
+    fullnameOverride: nora
+    image:
+      tag: 1.4.15@sha256:5462aa8f0fbfc97a644337fb001e06e8286ea86b8b6978bad4ffe751611b8e61
+    securityContext:
+      allowPrivilegeEscalation: false
+      capabilities:
+        drop: [ALL]
+      seccompProfile:
+        type: RuntimeDefault
+    persistence:
+      enabled: true
+      storageClass: local-path
+      size: 1Gi
+    config:
+      server:
+        public_url: https://pkg.idjo.cc
+      storage:
+        mode: s3
+        s3_url: https://aximzhlt56zn.compat.objectstorage.ap-singapore-1.oraclecloud.com
+        bucket: idjo-pkg
+        s3_region: ap-singapore-1
+      auth:
+        enabled: true
+        anonymous_read: false
+        token_storage: /data/tokens
+        htpasswd:
+          existingSecret: nora-auth
+    extraEnvFrom:
+      - secretRef:
+          name: nora-storage
+    ingress:
+      enabled: true
+      className: traefik
+      annotations:
+        cert-manager.io/cluster-issuer: letsencrypt
+      hosts:
+        - host: pkg.idjo.cc
+          paths:
+            - path: /
+              pathType: Prefix
+      tls:
+        - secretName: nora-tls
+          hosts: [pkg.idjo.cc]
+  postRenderers:
+    - kustomize:
+        patches:
+          - target:
+              kind: Deployment
+              name: nora
+            patch: |-
+              - op: add
+                path: /spec/template/spec/automountServiceAccountToken
+                value: false

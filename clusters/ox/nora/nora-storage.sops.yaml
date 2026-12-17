@@ -1,0 +1,36 @@
+apiVersion: v1
+data:
+    NORA_STORAGE_S3_ACCESS_KEY: ENC[AES256_GCM,data:3KQVgniAIdJ5TxBCm6Xkh7qXFOdbWMJ61fWw8umzvo0JezztpcNgfh4zz+Wtd6tCIPPUfjDKcoU=,iv:DcfgcV7Sf+TeMbWcZZ3/AkyiRu57mUHh0xi/jB9GSmw=,tag:7HP/mpuPlnewTuxCK+2auQ==,type:str]
+    NORA_STORAGE_S3_SECRET_KEY: ENC[AES256_GCM,data:aPgpmQKGCvk/lA+wgNEtR5W0nFLacQFJkl6kFnyodUTJ5rn7ArRWc5k3mQ5FjkR9EfDypk6ObxpudtBO,iv:1f8WBkmfgCeRNAFh6amMBUv7pBqDnzJlB17pPD7ZBHU=,tag:bNBKNgm/nXv1nhmJiVI8FA==,type:str]
+kind: Secret
+metadata:
+    name: nora-storage
+sops:
+    kms: []
+    gcp_kms: []
+    azure_kv: []
+    hc_vault: []
+    age:
+        - recipient: age1rp5qaut9v7lwrv5z3j5zwkrwr56j49unla054ntpm9qcrkeln4tsuzzzrs
+          enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBjakIvN2N5SDgvdE5yeU9C
+            S3pHV3g1V1QzdFErL3QzakxUeURaTjdlTHk0CkVmeEpiWTBUdmN4VW5UbDJTV2dh
+            WElrazVDYkg1UlRsWWtJeCtldDM3VFEKLS0tIFlsblhPdGRGdlR2OGRkbXlLejBE
+            OFB1QkZNUzdMQm5kRGRBclR5U2hsMXMKj9bROZPTFZnBoR6o1MguUayqgW0e34Af
+            7VgKHBDsjDCKBdiAH4LU6HpNTYcy27+xhVw/y4Wi8E6I2/l6uiHNkw==
+            -----END AGE ENCRYPTED FILE-----
+        - recipient: age1k2e5cle465gaw404avc69j7st02234g2wsueuccc4tk5gdhg4d3sgww8q3
+          enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSB4dTJMdmg4YSs4WEFFbGh1
+            TjlVVnY2cnlielNLUnhEZ3A4bEY3c0J6RTI4Ck9jVWJKTTJFRktzYTVsTGIzTEFG
+            MVU3aG5DRkhZNHVXeW45anlVREJHbFkKLS0tIFhObVVJQnlWV1lmWmd3V1RMY0Zz
+            OXpwTkwzZGhCaDVEVVZkQ3RBVS9MeU0KQrM3Sr5VLfjJCMSVWlQThnA+vjfiGXJ0
+            PvS4UwDkFA/gZA0DLezkQWVQRS4XCK70TVF4RrReaBlAgmCTPT1dgw==
+            -----END AGE ENCRYPTED FILE-----
+    lastmodified: "2026-12-17T09:35:06Z"
+    mac: ENC[AES256_GCM,data:h/jLH6pKD2mccCxa2RP997asRYcjx1StYUXQMiSqLiqiYeuGchlz9TZw/s84LuYVl9pvgNCr0rd/jB9cdrIwQe7+3f54K7zYGB2OPuNrqV3kImLpVHT9nIZ6cdr2BrLeVHNYljyI89G5pbckUEV3f5LZWRi7b7behavZ0XSu0tw=,iv:QGrP+tLyImuZSJLzcstWqoEIHU00JJwQVirYlS4A64g=,tag:w87LQHnJ55YJDm28WDFpVw==,type:str]
+    pgp: []
+    encrypted_regex: ^(data|stringData)$
+    version: 3.9.4
