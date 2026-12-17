@@ -1,0 +1,346 @@
+# yaml-language-server: $schema=https://goauthentik.io/blueprints/schema.json
+# Onboarding for idjo.cc: role groups, invite-only enrollment (email verified) and
+# password recovery. Invitations are created from Directory -> Invitations; accepting
+# one creates an active account in the `members` group after email confirmation.
+version: 1
+metadata:
+  name: idjo - onboarding
+  labels:
+    blueprints.goauthentik.io/description: 'idjo.cc groups (admins, members), invitation enrollment, and email password recovery'
+entries:
+  # ---- groups ----
+  - model: authentik_core.group
+    state: present
+    identifiers:
+      name: admins
+    attrs:
+      is_superuser: false
+      users:
+        - !Find [authentik_core.user, [username, idjo]]
+
+  - model: authentik_core.group
+    state: present
+    identifiers:
+      name: members
+    id: group-members
+    attrs:
+      is_superuser: false
+      users:
+        - !Find [authentik_core.user, [username, idjo]]
+
+  # ---- invitation enrollment flow ----
+  - model: authentik_flows.flow
+    identifiers:
+      slug: idjo-invitation-enrollment
+    id: flow-invite
+    attrs:
+      name: Invitation enrollment
+      title: Set up your idjo account
+      designation: enrollment
+      authentication: require_unauthenticated
+
+  - model: authentik_stages_invitation.invitationstage
+    identifiers:
+      name: idjo-invitation-stage
+    id: invitation-stage
+    attrs:
+      continue_flow_without_invitation: false
+
+  - model: authentik_stages_prompt.prompt
+    identifiers:
+      name: idjo-invite-field-username
+    id: invite-field-username
+    attrs:
+      field_key: username
+      label: Username
+      type: username
+      required: true
+      placeholder: Username
+      placeholder_expression: false
+      order: 0
+
+  - model: authentik_stages_prompt.prompt
+    identifiers:
+      name: idjo-invite-field-password
+    id: invite-field-password
+    attrs:
+      field_key: password
+      label: Password
+      type: password
+      required: true
+      placeholder: Password
+      placeholder_expression: false
+      order: 1
+
+  - model: authentik_stages_prompt.prompt
+    identifiers:
+      name: idjo-invite-field-password-repeat
+    id: invite-field-password-repeat
+    attrs:
+      field_key: password_repeat
+      label: Password (repeat)
+      type: password
+      required: true
+      placeholder: Password (repeat)
+      placeholder_expression: false
+      order: 2
+
+  - model: authentik_stages_prompt.prompt
+    identifiers:
+      name: idjo-invite-field-name
+    id: invite-field-name
+    attrs:
+      field_key: name
+      label: Name
+      type: text
+      required: true
+      placeholder: Name
+      placeholder_expression: false
+      order: 0
+
+  - model: authentik_stages_prompt.prompt
+    identifiers:
+      name: idjo-invite-field-email
+    id: invite-field-email
+    attrs:
+      field_key: email
+      label: Email
+      type: email
+      required: true
+      placeholder: Email
+      placeholder_expression: false
+      order: 1
+
+  - model: authentik_stages_prompt.promptstage
+    identifiers:
+      name: idjo-invite-prompt-credentials
+    id: invite-prompt-credentials
+    attrs:
+      fields:
+        - !KeyOf invite-field-username
+        - !KeyOf invite-field-password
+        - !KeyOf invite-field-password-repeat
+      validation_policies:
+        - !Find [authentik_policies_password.passwordpolicy, [name, default-password-change-password-policy]]
+
+  - model: authentik_stages_prompt.promptstage
+    identifiers:
+      name: idjo-invite-prompt-details
+    id: invite-prompt-details
+    attrs:
+      fields:
+        - !KeyOf invite-field-name
+        - !KeyOf invite-field-email
+
+  - model: authentik_stages_user_write.userwritestage
+    identifiers:
+      name: idjo-invite-user-write
+    id: invite-user-write
+    attrs:
+      user_creation_mode: always_create
+      create_users_as_inactive: true
+      create_users_group: !KeyOf group-members
+      user_type: internal
+      user_path_template: users
+
+  - model: authentik_stages_email.emailstage
+    identifiers:
+      name: idjo-invite-email-verify
+    id: invite-email-verify
+    attrs:
+      use_global_settings: true
+      template: email/account_confirmation.html
+      subject: Confirm your idjo account
+      token_expiry: hours=1
+      activate_user_on_success: true
+
+  - model: authentik_stages_user_login.userloginstage
+    identifiers:
+      name: idjo-onboarding-user-login
+    id: onboarding-user-login
+
+  - model: authentik_flows.flowstagebinding
+    identifiers:
+      target: !KeyOf flow-invite
+      stage: !KeyOf invitation-stage
+      order: 5
+    attrs:
+      evaluate_on_plan: true
+      re_evaluate_policies: true
+
+  - model: authentik_flows.flowstagebinding
+    identifiers:
+      target: !KeyOf flow-invite
+      stage: !KeyOf invite-prompt-credentials
+      order: 10
+    attrs:
+      evaluate_on_plan: true
+      re_evaluate_policies: true
+
+  - model: authentik_flows.flowstagebinding
+    identifiers:
+      target: !KeyOf flow-invite
+      stage: !KeyOf invite-prompt-details
+      order: 15
+    attrs:
+      evaluate_on_plan: true
+      re_evaluate_policies: true
+
+  - model: authentik_flows.flowstagebinding
+    identifiers:
+      target: !KeyOf flow-invite
+      stage: !KeyOf invite-user-write
+      order: 20
+    attrs:
+      evaluate_on_plan: true
+      re_evaluate_policies: true
+
+  - model: authentik_flows.flowstagebinding
+    identifiers:
+      target: !KeyOf flow-invite
+      stage: !KeyOf invite-email-verify
+      order: 30
+    attrs:
+      evaluate_on_plan: true
+      re_evaluate_policies: true
+
+  - model: authentik_flows.flowstagebinding
+    identifiers:
+      target: !KeyOf flow-invite
+      stage: !KeyOf onboarding-user-login
+      order: 100
+    attrs:
+      evaluate_on_plan: true
+      re_evaluate_policies: true
+
+  # ---- email password recovery flow ----
+  - model: authentik_flows.flow
+    identifiers:
+      slug: default-recovery-flow
+    id: flow-recovery
+    attrs:
+      name: Password recovery
+      title: Reset your idjo password
+      designation: recovery
+      authentication: require_unauthenticated
+
+  - model: authentik_stages_prompt.prompt
+    identifiers:
+      name: idjo-recovery-field-password
+    id: recovery-field-password
+    attrs:
+      field_key: password
+      label: New password
+      type: password
+      required: true
+      placeholder: New password
+      placeholder_expression: false
+      order: 0
+
+  - model: authentik_stages_prompt.prompt
+    identifiers:
+      name: idjo-recovery-field-password-repeat
+    id: recovery-field-password-repeat
+    attrs:
+      field_key: password_repeat
+      label: New password (repeat)
+      type: password
+      required: true
+      placeholder: New password (repeat)
+      placeholder_expression: false
+      order: 1
+
+  - model: authentik_stages_prompt.promptstage
+    identifiers:
+      name: idjo-recovery-prompt-password
+    id: recovery-prompt-password
+    attrs:
+      fields:
+        - !KeyOf recovery-field-password
+        - !KeyOf recovery-field-password-repeat
+      validation_policies:
+        - !Find [authentik_policies_password.passwordpolicy, [name, default-password-change-password-policy]]
+
+  - model: authentik_stages_identification.identificationstage
+    identifiers:
+      name: idjo-recovery-identification
+    id: recovery-identification
+    attrs:
+      user_fields:
+        - email
+        - username
+
+  - model: authentik_stages_email.emailstage
+    identifiers:
+      name: idjo-recovery-email
+    id: recovery-email
+    attrs:
+      use_global_settings: true
+      template: email/password_reset.html
+      subject: Reset your idjo password
+      token_expiry: minutes=30
+      activate_user_on_success: true
+      recovery_max_attempts: 5
+      recovery_cache_timeout: minutes=5
+
+  - model: authentik_stages_user_write.userwritestage
+    identifiers:
+      name: idjo-recovery-user-write
+    id: recovery-user-write
+    attrs:
+      user_creation_mode: never_create
+
+  - model: authentik_stages_user_login.userloginstage
+    identifiers:
+      name: idjo-recovery-user-login
+    id: recovery-user-login
+
+  - model: authentik_flows.flowstagebinding
+    identifiers:
+      target: !KeyOf flow-recovery
+      stage: !KeyOf recovery-identification
+      order: 10
+    attrs:
+      evaluate_on_plan: true
+      re_evaluate_policies: true
+      invalid_response_action: retry
+
+  - model: authentik_flows.flowstagebinding
+    identifiers:
+      target: !KeyOf flow-recovery
+      stage: !KeyOf recovery-email
+      order: 20
+    attrs:
+      evaluate_on_plan: true
+      re_evaluate_policies: true
+      invalid_response_action: retry
+
+  - model: authentik_flows.flowstagebinding
+    identifiers:
+      target: !KeyOf flow-recovery
+      stage: !KeyOf recovery-prompt-password
+      order: 30
+    attrs:
+      evaluate_on_plan: true
+      re_evaluate_policies: true
+      invalid_response_action: retry
+
+  - model: authentik_flows.flowstagebinding
+    identifiers:
+      target: !KeyOf flow-recovery
+      stage: !KeyOf recovery-user-write
+      order: 40
+    attrs:
+      evaluate_on_plan: true
+      re_evaluate_policies: true
+      invalid_response_action: retry
+
+  - model: authentik_flows.flowstagebinding
+    identifiers:
+      target: !KeyOf flow-recovery
+      stage: !KeyOf recovery-user-login
+      order: 100
+    attrs:
+      evaluate_on_plan: true
+      re_evaluate_policies: true
+      invalid_response_action: retry

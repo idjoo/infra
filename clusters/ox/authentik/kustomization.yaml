@@ -12,5 +12,6 @@ configMapGenerator:
   - name: authentik-blueprints
     files:
       - blueprints/idjo-branding.yaml
+      - blueprints/idjo-onboarding.yaml
     options:
       disableNameSuffixHash: true
