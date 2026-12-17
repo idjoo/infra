@@ -4,6 +4,7 @@ data:
     WOODPECKER_ENCRYPTION_KEY: ENC[AES256_GCM,data:FIxfUZhvjZYqmQNHyHNwvoznSbmhchUddNwsq2e5yBbyPutUqTKtsh2gMYOHyA5njVIWM2Do/KmbYP04zcbN0nGHDeujLlzjZ2ITtO7cSxQihFxgw4t7qQ==,iv:TgvZG6co5geO/JnKpbYHyOnuNXN8UfbjCECgElYe2J0=,tag:9YrtS5IWyGFy92ML7Aa9Vw==,type:str]
     WOODPECKER_GITEA_CLIENT: ENC[AES256_GCM,data:nEIGgRQpPtxSg2QwdbDIEKllZ4rtWaIIcv14GZpB9TFSQNqf++F28wbW5HnxN+Oe,iv:pHu1vTofIZVLnnOuJMYcPyJFW2rU4KXxmJ4m3u43fRw=,tag:xI7Nl0HtlUAmZR0oZAMoBw==,type:str]
     WOODPECKER_GITEA_SECRET: ENC[AES256_GCM,data:khK10JvAMhGvDTBtfTlF5kC/PiYV0crxANZPx2zccGaCYx92whE2wkdm5MHKSNztlXadt3huLLE8xrt+nkomxJ/aAvTG/Ce2a59qiA==,iv:shq3bMLS/PgIsvsX+usk8AG1ssd6w4hoWe2LOOHnuQ8=,tag:L9vXOv8wokhNVvLFHNej4w==,type:str]
+    WOODPECKER_GRPC_SECRET: ENC[AES256_GCM,data:hAETveRiQl7N6jntkm/R4T/+ET73sxcQQJC/2qsq6X16YtnmE0/Y0OYwPzIMgwHxhuq4YqiBfa7gyoBWcl+GzQYTJ5BsOXFg6F45taZLYL4zPAeRw94zow==,iv:i9TXEEmDqkt/XdanJYzw1thxGJfZVN2hi69AoaqDnsg=,tag:+Hco6X6zUR1Tsk9fQVZg2w==,type:str]
 kind: Secret
 metadata:
     name: woodpecker-server
@@ -32,8 +33,8 @@ sops:
             TDhBMUNHQndKd0JQdGRoK25seERlUjgKjIMKh/oQRF1mJqHPkPhSqFPJqwPnC06q
             dy9j0aaCI5wotZPJ0eOnoC5F1aUMwO9YrVUYK63eET+o0+yKGT71VQ==
             -----END AGE ENCRYPTED FILE-----
-    lastmodified: "2026-12-17T09:56:47Z"
-    mac: ENC[AES256_GCM,data:ZYD9xfV3nXc2W10YVPMOafNnPEr4cUPgyVOzgWvoc41cRfI16E3lAh/9yHmB98zyncPjofCpQ3BYdvWIjqiFtD4qKWwAFSjLcFKqMpE0Olyw3V5r7Ii9nLwsBCdDKqfYvZuCpXZ5Cal2V5z4lXmsRgdcgqbxjmpck9V6xveaiPQ=,iv:6d1B4bX6RARxMq/y8sr1xQJYaNwrSN8sfhMgMSPgJJ8=,tag:YiBZaFIElKS9Ynm8EMgbxw==,type:str]
+    lastmodified: "2026-12-17T13:46:59Z"
+    mac: ENC[AES256_GCM,data:x3R0+usmJ5SX7X9e0TMLL+UzFPdU0FmFlikfBR+3Hxa+YuKMYX5HxqaPwLYX2YkymyJyvlSFvOJJSctNMsvRT3Vz0pdki2QgPkcoULclGkcjT9ws0y3l9GCRlvmwF/RSeX3nOt2mMhiPGpF34vedSu9kAd6WtRzrogAFmIoU0ms=,iv:bMgYJ/2eHegi0p3XgFfkVPdeZ2jlXK8wWObWgTqTz4M=,tag:hRk0jkTpRb/J1DCnpcL/GA==,type:str]
     pgp: []
     encrypted_regex: ^(data|stringData)$
     version: 3.9.4
