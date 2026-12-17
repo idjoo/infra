@@ -1,0 +1,39 @@
+# Secret env for Authentik server and worker (chart authentik.existingSecret). The
+# AUTHENTIK_BOOTSTRAP_* values only apply on first start: they set the password and email of
+# the built-in akadmin break-glass account.
+apiVersion: v1
+kind: Secret
+metadata:
+    name: authentik-env
+    namespace: authentik
+stringData:
+    AUTHENTIK_SECRET_KEY: ENC[AES256_GCM,data:ut+fX1a5Xls6iQqQ41HBJUc0HIbcdgfzXMt57kDLPkVS/IEBMaDc4DZWn46x15XZfwRI+EV2uufrYmx4YgCj7fMabYTvB+B528SOF3YZ/o0=,iv:/fXuBrHiRheqnGaaKfI2zqY9L+DzLCT0AlgqOqA+jFQ=,tag:5liNV30WS/lPVAuFLFXKcA==,type:str]
+    AUTHENTIK_POSTGRESQL__PASSWORD: ENC[AES256_GCM,data:X4tNwFiFR24pnQYNOMW8sZEfufBOavXf/0yS/dVNGM0GfoUBMaeNbtPaXq2uyxsa,iv:DoVXQig88TDp6AvMFypnNqIG6QZRB5cU1UVky6gak2M=,tag:n5NcjSK10N5KatjAFfVEqQ==,type:str]
+    AUTHENTIK_EMAIL__USERNAME: ENC[AES256_GCM,data:w3UeqPmQWYS7p9ZF,iv:8AK3lfnBYSJjebqw8EezcPtipCD9n037Yfwga9s2a2U=,tag:hxb1J4+7YECUg03jCgZOwQ==,type:str]
+    AUTHENTIK_EMAIL__PASSWORD: ENC[AES256_GCM,data:B4hQd7lftmP6Eqc45i49PQ==,iv:22bm4r3JzCrL7aNNcJTRj0Du/8lGd0h6AhfKFqqcA6Y=,tag:e9kXO6o75MnO0YSbZMyrEg==,type:str]
+    AUTHENTIK_BOOTSTRAP_PASSWORD: ENC[AES256_GCM,data:zVH9k2aLeCkL4uGcT33OcvfV/BgJW3PfonwYIjhAMxQ=,iv:bTLSya+byis1iQUy9x4My9tXz6hrgZbn+NbcJlwSYPQ=,tag:ypA0hq6c0JGzukgfeyohUw==,type:str]
+    AUTHENTIK_BOOTSTRAP_EMAIL: ENC[AES256_GCM,data:lVLk7IhYKkk/i91D,iv:Y4jDOP3r2yYoOr9pp4pCiNwMAOSPLhdwjRQW5A7OKKs=,tag:px914Y+feZLwE3+R4PNATg==,type:str]
+sops:
+    age:
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBiU055MUQvS09qcXpWWVFZ
+            M0pXODBVU0IwVUhGdW5xUkJ1VzJxUUtEQTE4CmJMYmk3a2ZibEMwRXV3VFBTWWZx
+            a1NxUXFCNTQzZXRwTyt0THcwa3UwcHcKLS0tIEE4eGZJdEZjMlFFSzFTanZXWkhI
+            enVnUEVYc215Z0ZaY1JwVmxnQ0g3QmsKM4+lhVNwKPHo+ggaqK5huum7gtILVYUN
+            hKJzkUIf3iQC9pHiytRecLVgO/naKyKrAyOfEEEiatks/o/WdQCF3Q==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age1rp5qaut9v7lwrv5z3j5zwkrwr56j49unla054ntpm9qcrkeln4tsuzzzrs
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSB2Wm5yVjRvUGRUUVpWM0di
+            REdjSjJWT1hGdXFsV2Nna2hnTkxnVDZ3dlRnCmw3NVRSaGxvM1Q5aHB3K1YvSXZw
+            S2tZM0tRTHlLRnZRWm9rWkM1R0RJTkUKLS0tIDk1Sm5XaFNzaTVpdzRuUlpRbGtH
+            WHE0L3RkSVM3b2tMTWtUc3h5RnR2NmsK1ffY/x6iTMKP4z0ba/LMeSx91JaZa0xQ
+            MliEoxPGMETFHbq/MfN8X1UFQPWxxu8YGoFQXKYyHPC6wsLsmxzqRg==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age1k2e5cle465gaw404avc69j7st02234g2wsueuccc4tk5gdhg4d3sgww8q3
+    encrypted_regex: ^(data|stringData)$
+    lastmodified: "2026-12-17T10:28:07Z"
+    mac: ENC[AES256_GCM,data:EekLGrGYU++teiDjsGvdQsvP71KWZWcaI/C7GSge4sneNlSZOa3Y3lqiIDE6LX9qKPsZy0Lb79j17pDxc72+6qwIlyHK20U4klcohkQkNeVgISLsZinuQKFI/yvagoczbXKoqHGdyDQXyO8/5kwcKKMa+nql+tEJrfegWp63sbQ=,iv:8rRCUMw+xCYs+BKmgsyzTODNb5dO6cghDKM0oHCalD4=,tag:GKZpRfv4eFJXnSpoFqKKUA==,type:str]
+    version: 3.13.3

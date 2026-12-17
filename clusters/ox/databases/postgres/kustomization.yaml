@@ -14,3 +14,5 @@ resources:
   - hub-credentials.sops.yaml
   - woodpecker.yaml
   - woodpecker-credentials.sops.yaml
+  - authentik.yaml
+  - authentik-credentials.sops.yaml
