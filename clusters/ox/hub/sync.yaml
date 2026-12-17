@@ -9,7 +9,7 @@ spec:
   interval: 1m
   url: oci://git.idjo.cc/idjo/hub/flux
   ref:
-    tag: latest
+    tag: c263229
 ---
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
