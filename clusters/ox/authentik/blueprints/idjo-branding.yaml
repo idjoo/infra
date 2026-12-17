@@ -196,10 +196,10 @@ entries:
           letter-spacing: -0.01em;
         }
 
-        .pf-c-login__footer,
-        .pf-c-login__footer a,
-        ak-brand-links {
-          color: var(--idjo-muted) !important;
+        /* no "Powered by authentik" */
+        footer.pf-c-login__footer,
+        .pf-c-login__footer {
+          display: none !important;
         }
 
         @media (max-width: 600px) {
