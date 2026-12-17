@@ -34,7 +34,7 @@ resource "oci_identity_user" "nora" {
   compartment_id = local.tenancy_id
   name           = "nora-packages"
   email          = "nora-packages@idjo.cc"
-  description    = "S3-compatible Object Storage user for Gitea packages (idjo-pkg only)"
+  description    = "S3-compatible Object Storage user for NORA packages (idjo-pkg only)"
 }
 
 resource "oci_identity_group" "nora" {

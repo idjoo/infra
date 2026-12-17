@@ -40,6 +40,11 @@ spec:
         htpasswd:
           existingSecret: nora-auth
     extraEnv:
+      # Never resolve missing private images or npm names from public registries.
+      - name: NORA_DOCKER_PROXIES
+        value: ""
+      - name: NORA_NPM_PROXY
+        value: ""
       # Only the public Traefik pods can reach the registry through the ingress policy.
       - name: NORA_AUTH_TRUSTED_PROXIES
         value: "10.42.0.0/24"
