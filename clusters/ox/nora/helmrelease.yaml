@@ -39,6 +39,12 @@ spec:
         token_storage: /data/tokens
         htpasswd:
           existingSecret: nora-auth
+    extraEnv:
+      # Only the public Traefik pods can reach the registry through the ingress policy.
+      - name: NORA_AUTH_TRUSTED_PROXIES
+        value: "10.42.0.0/24"
+      - name: NORA_AUTH_ADMIN_USERS
+        value: admin
     extraEnvFrom:
       - secretRef:
           name: nora-storage
