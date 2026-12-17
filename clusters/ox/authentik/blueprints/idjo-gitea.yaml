@@ -2,6 +2,7 @@
 # Gitea login via Authentik OIDC. Only the `admins` group may sign in; Gitea keeps
 # its local admin login as break-glass. Redirect URI matches the Gitea auth source
 # named `authentik`: https://git.idjo.cc/user/oauth2/authentik/callback.
+# Client credentials are read from the SOPS env secret on blueprint apply.
 version: 1
 metadata:
   name: idjo - Gitea OIDC

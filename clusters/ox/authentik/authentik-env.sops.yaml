@@ -14,7 +14,7 @@ stringData:
     AUTHENTIK_BOOTSTRAP_PASSWORD: ENC[AES256_GCM,data:zVH9k2aLeCkL4uGcT33OcvfV/BgJW3PfonwYIjhAMxQ=,iv:bTLSya+byis1iQUy9x4My9tXz6hrgZbn+NbcJlwSYPQ=,tag:ypA0hq6c0JGzukgfeyohUw==,type:str]
     AUTHENTIK_BOOTSTRAP_EMAIL: ENC[AES256_GCM,data:lVLk7IhYKkk/i91D,iv:Y4jDOP3r2yYoOr9pp4pCiNwMAOSPLhdwjRQW5A7OKKs=,tag:px914Y+feZLwE3+R4PNATg==,type:str]
     IDJO_GITEA_OIDC_CLIENT_ID: ENC[AES256_GCM,data:s08j0hB46PFC9p5XsMxR4Kcy6lZeqsqcTxfCgEq8i0Q=,iv:sl3J8jhvoPq7sVEOd063/45GlKPHrZjLCRNzErmq0PA=,tag:d3/yiZtQuZMfqxaiA6yEpw==,type:str]
-    IDJO_GITEA_OIDC_CLIENT_SECRET: ENC[AES256_GCM,data:zksHxVW6F51mGHZ+TWNulAlV4l0eIwkFBpvrY22d0iwvzRNsRAt+PJkvI8yKY67gJ8M2LVnd8YKGPZDgAn+TsA==,iv:6TZvZl9b5rjuqBQBJWa23PlJzZdELQtO2RiC6JJGjrg=,tag:EQjbd8mvdZeKSScmTn9awQ==,type:str]
+    IDJO_GITEA_OIDC_CLIENT_SECRET: ENC[AES256_GCM,data:2tFQeAH3NoT3DmNSjyWtFQ8yHSGx35/JOMjt6HDgLVM1JnA4LbFaNyPQh2yw553bQTIyQLTxanDoLzCVuBw78Q==,iv:r7meAcbLbrZKjd4Vnd6Rj3+p6NGx17hoS5uXnJLTbJ4=,tag:Hf/BE3RCO2kkrXPHSrexAw==,type:str]
 sops:
     kms: []
     gcp_kms: []
@@ -39,8 +39,8 @@ sops:
             WHE0L3RkSVM3b2tMTWtUc3h5RnR2NmsK1ffY/x6iTMKP4z0ba/LMeSx91JaZa0xQ
             MliEoxPGMETFHbq/MfN8X1UFQPWxxu8YGoFQXKYyHPC6wsLsmxzqRg==
             -----END AGE ENCRYPTED FILE-----
-    lastmodified: "2026-12-17T13:02:14Z"
-    mac: ENC[AES256_GCM,data:EW1Gv4dN3HZHvWJxkKlONaUs8wWJ0NV9YBa+BW/Qk2UKViwd3ZD7LO05hGSsFr9ufUQ7xhPP82cUwhNywGL2BcY/ZYUoVdDCK5nO3ISJmvGFsk/Da7AX73XfvD4CqSMLaUrnRA0kROKnNKKtxxDsFNPF18Shhp4+z34jDL2k52w=,iv:LsJHR5CB8liozDZhxePFB4Ie1uoiZ1FF9cEyQdZW44k=,tag:1Eg4EV9PGr+tNaIIWKBByw==,type:str]
+    lastmodified: "2026-12-17T13:17:17Z"
+    mac: ENC[AES256_GCM,data:x3EO6aN6Puef9CgPQuEfsb9UGT+PVF+z9xInM3eyE2LwI9N+nrG75a6ARUqhc74fFnyOAQXbJ8c7b0x1CXXNk6vIvTatX1mEmxKQub18+QlLTst2CO0lVWE40qCsdC/XACIGu16d0bvomfyioQbMrqfezI8ota99zSWHozW8eA0=,iv:WumL64RMwBiABi+p7OOU4whgY/1y12wf2mDgGerDh1Y=,tag:Zourr6BD7UfuBEFCdl0fwg==,type:str]
     pgp: []
     encrypted_regex: ^(data|stringData)$
     version: 3.13.3
