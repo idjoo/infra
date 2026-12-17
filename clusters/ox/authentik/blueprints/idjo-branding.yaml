@@ -208,6 +208,74 @@ entries:
             margin-inline: 16px;
           }
         }
+
+        /* application dashboard: quiet controls matching the login card */
+        .library-view-toggle {
+          width: 36px !important;
+          height: 36px !important;
+          padding: 0 !important;
+          margin-inline-end: 0.25rem;
+          background: var(--idjo-field) !important;
+          border: 1px solid var(--idjo-border) !important;
+          border-radius: 6px !important;
+          color: var(--idjo-muted) !important;
+        }
+        .library-view-toggle:hover {
+          border-color: var(--idjo-accent) !important;
+          color: var(--idjo-accent) !important;
+        }
+
+        search input[name="application-search"] {
+          height: 36px;
+          padding: 0 0.75rem !important;
+          font-size: 1rem !important;
+          line-height: 1.5 !important;
+          border: 1px solid var(--idjo-border) !important;
+          border-radius: 6px !important;
+          background-color: var(--idjo-field) !important;
+          color: var(--idjo-text) !important;
+          box-shadow: none;
+          transition: border-color 0.15s ease, box-shadow 0.15s ease;
+          appearance: none !important;
+          -webkit-appearance: none !important;
+        }
+        search input[name="application-search"]::placeholder {
+          color: var(--idjo-muted) !important;
+          opacity: 1;
+        }
+        search input[name="application-search"]:hover {
+          border-color: var(--idjo-accent) !important;
+        }
+        search input[name="application-search"]:focus {
+          outline: none !important;
+          border-color: var(--idjo-accent) !important;
+        }
+        search input[name="application-search"]:focus-visible {
+          outline: none !important;
+          border-color: var(--idjo-accent) !important;
+          box-shadow: 0 0 0 3px color-mix(in srgb, var(--idjo-accent) 22%, transparent) !important;
+        }
+        search input[name="application-search"]::-webkit-search-cancel-button,
+        search input[name="application-search"]::-webkit-search-decoration,
+        search input[name="application-search"]::-webkit-search-results-button,
+        search input[name="application-search"]::-webkit-search-results-decoration,
+        search input[name="application-search"]::-webkit-calendar-picker-indicator,
+        search input[name="application-search"]::-webkit-list-button {
+          display: none !important;
+          -webkit-appearance: none !important;
+        }
+
+        [part="app-list"] [part="card"] {
+          background-color: var(--idjo-surface) !important;
+          border: 1px solid var(--idjo-border) !important;
+          border-radius: 8px !important;
+          transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+        [part="app-list"] [part="card"]:hover,
+        [part="app-list"] [part="card"]:has(:focus-visible) {
+          border-color: var(--idjo-accent) !important;
+          box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22) !important;
+        }
       attributes:
         settings:
           theme:
