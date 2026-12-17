@@ -1,0 +1,22 @@
+apiVersion: postgresql.cnpg.io/v1
+kind: DatabaseRole
+metadata:
+  name: woodpecker
+spec:
+  cluster:
+    name: pg
+  name: woodpecker
+  login: true
+  passwordSecret:
+    name: woodpecker-credentials
+---
+apiVersion: postgresql.cnpg.io/v1
+kind: Database
+metadata:
+  name: woodpecker
+spec:
+  cluster:
+    name: pg
+  name: woodpecker
+  owner: woodpecker
+  databaseReclaimPolicy: retain

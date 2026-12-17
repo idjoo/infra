@@ -12,3 +12,5 @@ resources:
   - artex-credentials.sops.yaml
   - hub.yaml
   - hub-credentials.sops.yaml
+  - woodpecker.yaml
+  - woodpecker-credentials.sops.yaml

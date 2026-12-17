@@ -129,3 +129,13 @@ resource "cloudflare_dns_record" "pkg" {
   proxied = false
   comment = "NORA registry on ox via nlb-public (HTTPS)"
 }
+
+resource "cloudflare_dns_record" "ci" {
+  zone_id = local.zone_id
+  name    = "ci.idjo.cc"
+  type    = "A"
+  content = local.nlb_public
+  ttl     = 1
+  proxied = false
+  comment = "Woodpecker CI on ox via nlb-public (HTTPS)"
+}
