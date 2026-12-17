@@ -1,5 +1,6 @@
 # Tailnet policy GitOps (https://tailscale.com/docs/gitops): tests tailscale/policy.hujson
-# on pull requests and applies it on pushes to master.
+# on pull requests and applies it on pushes to master. PRs get a policy_file:read
+# OAuth client (validate only); the policy_file write client is push/manual only.
 when:
   - event: push
     branch: master
@@ -29,9 +30,9 @@ steps:
       - event: pull_request
     environment:
       TS_OAUTH_ID:
-        from_secret: ts_oauth_id
+        from_secret: ts_oauth_ro_id
       TS_OAUTH_SECRET:
-        from_secret: ts_oauth_secret
+        from_secret: ts_oauth_ro_secret
       TS_TAILNET: "-"
     commands:
       - go run tailscale.com/cmd/gitops-pusher@b4d39e2fd92538384aa7388fdbeda0ec51973bfc --github-syntax=false --policy-file=tailscale/policy.hujson test
