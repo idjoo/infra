@@ -9,6 +9,7 @@ resources:
   - gitea
   - nora
   - gitea-actions
+  - woodpecker
   - vaultwarden
   - artex
   - hub

@@ -1,0 +1,39 @@
+apiVersion: v1
+data:
+    WOODPECKER_DATABASE_DATASOURCE: ENC[AES256_GCM,data:JsWVyxuYKRAqO/WzYRnNaNq3O4N5sasQ7stBXO5R38iKFIxbI8bCMtPAgVazaOEofScEgpoh0uYmLyn4cqk8/sYfLwESMw0IvDx5eT4/45MZBnjee5SWh9tznBzfUHWN/VstvMZthvT5H5QyyyUdsiolObRa/AAGZEO+H1BcpZ2u/pnTuB7k7JYq3q5yvO8QBiZ00ZwFmp7hPda45Qkqo9/2ZxNZz3gNVGFc3TZbwQyrFfty2UqryoQFimGQAFkI5rZXboNis75BHcBA,iv:wBZ1hWA+YTJY8k6dKVk0VqbuBQgL/DwQBtGI2pE2iyI=,tag:mR5q8g7lKnlnj3a3W3Z0yQ==,type:str]
+    WOODPECKER_ENCRYPTION_KEY: ENC[AES256_GCM,data:FIxfUZhvjZYqmQNHyHNwvoznSbmhchUddNwsq2e5yBbyPutUqTKtsh2gMYOHyA5njVIWM2Do/KmbYP04zcbN0nGHDeujLlzjZ2ITtO7cSxQihFxgw4t7qQ==,iv:TgvZG6co5geO/JnKpbYHyOnuNXN8UfbjCECgElYe2J0=,tag:9YrtS5IWyGFy92ML7Aa9Vw==,type:str]
+    WOODPECKER_GITEA_CLIENT: ENC[AES256_GCM,data:nEIGgRQpPtxSg2QwdbDIEKllZ4rtWaIIcv14GZpB9TFSQNqf++F28wbW5HnxN+Oe,iv:pHu1vTofIZVLnnOuJMYcPyJFW2rU4KXxmJ4m3u43fRw=,tag:xI7Nl0HtlUAmZR0oZAMoBw==,type:str]
+    WOODPECKER_GITEA_SECRET: ENC[AES256_GCM,data:khK10JvAMhGvDTBtfTlF5kC/PiYV0crxANZPx2zccGaCYx92whE2wkdm5MHKSNztlXadt3huLLE8xrt+nkomxJ/aAvTG/Ce2a59qiA==,iv:shq3bMLS/PgIsvsX+usk8AG1ssd6w4hoWe2LOOHnuQ8=,tag:L9vXOv8wokhNVvLFHNej4w==,type:str]
+kind: Secret
+metadata:
+    name: woodpecker-server
+    namespace: woodpecker
+sops:
+    kms: []
+    gcp_kms: []
+    azure_kv: []
+    hc_vault: []
+    age:
+        - recipient: age1rp5qaut9v7lwrv5z3j5zwkrwr56j49unla054ntpm9qcrkeln4tsuzzzrs
+          enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSA3dzF3N3ZaRjI2SG1wa3Vl
+            YWtKQ05DL1ZsM3RJZGg1S2tZNzZkSmtuZWprCnBrblRGUTVtOEJxZVVFQ0k3N1NN
+            QUJCZlprQ0VrYlVMZVh5RThNaWRGWTAKLS0tIHhVN0JFdE14a29hQ1V2MCtDTVYv
+            TkNXK0JEZUdzQXVJcWJzWHIyOGR5L3MKmXjkKrYfQk7oW0Gc4cxDo+C/VEJejLcH
+            QGhCRR/S1ZhUyb5M97qFcYSgFJdjbeKfiWWc68cmsavEZhMHMEaivw==
+            -----END AGE ENCRYPTED FILE-----
+        - recipient: age1k2e5cle465gaw404avc69j7st02234g2wsueuccc4tk5gdhg4d3sgww8q3
+          enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBsYk1hR0NOYUl4STQwejBX
+            UDFRYmZaUWdtMTI2WUYxU1lMSHVBZWVzR1FZCk9OellpYXF4WUJBMTRMUUJCN242
+            RGxCN25jQm9JZ0w3eXBhMFB1S1B3ZkEKLS0tIGFCUG9QZ0tZQjNDTkc0a3VzRCt5
+            TDhBMUNHQndKd0JQdGRoK25seERlUjgKjIMKh/oQRF1mJqHPkPhSqFPJqwPnC06q
+            dy9j0aaCI5wotZPJ0eOnoC5F1aUMwO9YrVUYK63eET+o0+yKGT71VQ==
+            -----END AGE ENCRYPTED FILE-----
+    lastmodified: "2026-12-17T09:56:47Z"
+    mac: ENC[AES256_GCM,data:ZYD9xfV3nXc2W10YVPMOafNnPEr4cUPgyVOzgWvoc41cRfI16E3lAh/9yHmB98zyncPjofCpQ3BYdvWIjqiFtD4qKWwAFSjLcFKqMpE0Olyw3V5r7Ii9nLwsBCdDKqfYvZuCpXZ5Cal2V5z4lXmsRgdcgqbxjmpck9V6xveaiPQ=,iv:6d1B4bX6RARxMq/y8sr1xQJYaNwrSN8sfhMgMSPgJJ8=,tag:YiBZaFIElKS9Ynm8EMgbxw==,type:str]
+    pgp: []
+    encrypted_regex: ^(data|stringData)$
+    version: 3.9.4

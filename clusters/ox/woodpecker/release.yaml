@@ -1,0 +1,98 @@
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: OCIRepository
+metadata:
+  name: woodpecker
+  namespace: woodpecker
+spec:
+  url: oci://ghcr.io/woodpecker-ci/helm/woodpecker
+  ref:
+    # Official chart 3.7.8
+    digest: sha256:fa02db9724c612621492c50fb9e82b553fbc87ad9e1ad82d51e50d5b463bc383
+  interval: 24h
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: woodpecker
+  namespace: woodpecker
+spec:
+  interval: 1h
+  chartRef:
+    kind: OCIRepository
+    name: woodpecker
+  values:
+    server:
+      image:
+        tag: v3.21.0@sha256:54000bd06b022dcac0b8fd987072c43766ed10b7643cf25ad9ff70af51196f08
+      createAgentSecret: false
+      extraSecretNamesForEnvFrom: [woodpecker-server, woodpecker-agent]
+      env:
+        WOODPECKER_HOST: https://ci.idjo.cc
+        WOODPECKER_GITEA: true
+        WOODPECKER_GITEA_URL: https://git.idjo.cc
+        WOODPECKER_ADMIN: idjo
+        WOODPECKER_OPEN: false
+        WOODPECKER_DATABASE_DRIVER: postgres
+        WOODPECKER_DATABASE_MAX_CONNECTIONS: 8
+        WOODPECKER_PLUGINS_PRIVILEGED: ""
+      persistentVolume:
+        enabled: false
+      resources:
+        requests: {cpu: 50m, memory: 128Mi}
+        limits: {memory: 768Mi}
+      securityContext:
+        allowPrivilegeEscalation: false
+        capabilities: {drop: [ALL]}
+        seccompProfile: {type: RuntimeDefault}
+      ingress:
+        enabled: true
+        ingressClassName: traefik
+        annotations:
+          cert-manager.io/cluster-issuer: letsencrypt
+        hosts:
+          - host: ci.idjo.cc
+            paths:
+              - path: /
+        tls:
+          - secretName: woodpecker-tls
+            hosts: [ci.idjo.cc]
+    agent:
+      replicaCount: 1
+      image:
+        tag: v3.21.0@sha256:9cf65859a977c20b44f27d4a1d69a5d1fcb2dfae21d2f6a08711f2b3cfac4e72
+      mapAgentSecret: false
+      extraSecretNamesForEnvFrom: [woodpecker-agent]
+      env:
+        WOODPECKER_SERVER: woodpecker-server:9000
+        WOODPECKER_MAX_WORKFLOWS: 2
+        WOODPECKER_BACKEND: kubernetes
+        WOODPECKER_BACKEND_K8S_NAMESPACE: woodpecker-jobs
+        WOODPECKER_BACKEND_K8S_STORAGE_CLASS: local-path
+        WOODPECKER_BACKEND_K8S_STORAGE_RWX: false
+        WOODPECKER_BACKEND_K8S_VOLUME_SIZE: 10Gi
+        WOODPECKER_CONNECT_RETRY_COUNT: 30
+      persistence:
+        storageClass: local-path
+      resources:
+        requests: {cpu: 25m, memory: 64Mi}
+        limits: {memory: 512Mi}
+      securityContext:
+        allowPrivilegeEscalation: false
+        capabilities: {drop: [ALL]}
+        seccompProfile: {type: RuntimeDefault}
+  postRenderers:
+    - kustomize:
+        patches:
+          - target:
+              kind: StatefulSet
+            patch: |-
+              - op: add
+                path: /spec/template/spec/enableServiceLinks
+                value: false
+          - target:
+              kind: StatefulSet
+              name: woodpecker-server
+            patch: |-
+              - op: add
+                path: /spec/template/spec/automountServiceAccountToken
+                value: false

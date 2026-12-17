@@ -1,0 +1,36 @@
+apiVersion: v1
+data:
+    WOODPECKER_AGENT_SECRET: ENC[AES256_GCM,data:Rc5k8K72SQM/nmss/vzYtSRHBLZEEsaG8Ic8ZSqpcDAh0xf1xXzMG6ARvHqPKpedZUwrBlm9FrWAsN156h6DTWeWMbJcSkGwUsGt9RY4MhmsVCzxh/LQoQ==,iv:qum74fwHJrKvksA493K8kt87oNbTyMvVs8c43AB6VjY=,tag:FtJZlnwT5+F82mKoBYfVpw==,type:str]
+kind: Secret
+metadata:
+    name: woodpecker-agent
+    namespace: woodpecker
+sops:
+    kms: []
+    gcp_kms: []
+    azure_kv: []
+    hc_vault: []
+    age:
+        - recipient: age1rp5qaut9v7lwrv5z3j5zwkrwr56j49unla054ntpm9qcrkeln4tsuzzzrs
+          enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBnU3RFRnlNZEhuSlI4YTVJ
+            S2ZnRllLZjZPa3Aza0lrY3kxa0JvYm5uTFN3CmtOK0I0Y2JMNXQxZjd2M25RQ3N3
+            RlRnWGFkZWI3SVh1bEFLTzEvaGhhcVUKLS0tIGdNb0hFRWtxcDJqWWowN0ZpNTJU
+            Y2ZiNDZ4SlhhRWU1clJ1TUc4QS90azgKV8+QyknIesufrSwZOY7zpGbvX8WI2hlP
+            qMrCZTtpy4WRKBfhv96N/E17EPvv86l/KTbvZELwqJS+2wmVWpQrpA==
+            -----END AGE ENCRYPTED FILE-----
+        - recipient: age1k2e5cle465gaw404avc69j7st02234g2wsueuccc4tk5gdhg4d3sgww8q3
+          enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSA1dFNZTEVWeUtzSUhLWUFj
+            MW1tTElBVlAzZ3VOcVZ6SjBPZHM3bnFjRkRBCktEdzQ2TXNuUFo3amR0RlZwL1V2
+            V1FlTHJKbnhYNk1hamE3U3FKUDVBV0UKLS0tIGRpWjViZy9WbGJuSk5tYkowdWlO
+            TmR6cmsyT2FMb0NORGltWEdqeXptV0UKUUIIJhkA95Q9fZgTakOCAZY4dzBTEyQI
+            P73pp48bghyF8Y+nwO6rE7Id/FTTJVWJx8e5XATMF2+vPeBQZSSemA==
+            -----END AGE ENCRYPTED FILE-----
+    lastmodified: "2026-12-17T09:56:47Z"
+    mac: ENC[AES256_GCM,data:AEaDUqpLD6oqfrNLS0GwX7joKqkGIx0h5XyB7mmv5WUrjK6onn4++mvlY7sE81+IdEG+bUQPfjYBdbEwNv7hI8ReDnt6VWbz001Y5D/VZL1N5LPCJDzMTBGtvM/k0I+VmW3obK14FpZ/sWVAwgh7I4NCu0clw6Jqudo7bd1djcI=,iv:TkAGKRNjDJTlN9qJ//zRt6EEhUDmYnXK8QqPr3fRENg=,tag:YINMQqM40+o86RD/QShV1A==,type:str]
+    pgp: []
+    encrypted_regex: ^(data|stringData)$
+    version: 3.9.4

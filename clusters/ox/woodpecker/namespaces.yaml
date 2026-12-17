@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: woodpecker
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: woodpecker-jobs
+  labels:
+    pod-security.kubernetes.io/enforce: baseline
