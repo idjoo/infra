@@ -119,3 +119,13 @@ resource "cloudflare_dns_record" "int_wildcard" {
   proxied = false
   comment = "Internal Traefik on ox (tailnet VIP, svc:int-ingress)"
 }
+
+resource "cloudflare_dns_record" "pkg" {
+  zone_id = local.zone_id
+  name    = "pkg.idjo.cc"
+  type    = "A"
+  content = local.nlb_public
+  ttl     = 1
+  proxied = false
+  comment = "NORA registry on ox via nlb-public (HTTPS)"
+}
