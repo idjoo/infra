@@ -8,7 +8,4 @@ kind: Namespace
 metadata:
   name: woodpecker-jobs
   labels:
-    # Rootless BuildKit needs seccomp Unconfined (same as the old Gitea Actions runner);
-    # steps are still non-root, unprivileged by Woodpecker's plugin policy, quota-limited
-    # and restricted by the namespace NetworkPolicy.
-    pod-security.kubernetes.io/enforce: privileged
+    pod-security.kubernetes.io/enforce: baseline
