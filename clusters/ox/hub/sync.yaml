@@ -11,8 +11,8 @@ spec:
   secretRef:
     name: pkg-registry
   ref:
-    tag: 3fbc868
-    digest: sha256:0ec7f76b45602885d42a4ff888b9c53bb5d2860924128a44b7f4208e77987d5a
+    tag: 2441492
+    digest: sha256:2008b55769ee0408718b28e9da4ecc58a9899e3bc0b20648c475ec992b3ad26a
 ---
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
