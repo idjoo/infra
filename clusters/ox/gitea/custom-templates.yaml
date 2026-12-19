@@ -1,0 +1,25 @@
+# Gitea template overrides, mounted under $GITEA_CUSTOM/templates (helmrelease.yaml).
+# Gitea reads templates at startup: delete the pod after changing this.
+#
+# header.tmpl is included in <head> on every page. It styles the "Sign in with idjo" button
+# (the OAuth2 source named `idjo`, icon https://ember.idjo.cc/images/logo.svg) like the
+# Jellyfin SSO button: a green idjo accent on the left edge.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: gitea-custom-templates
+data:
+  header.tmpl: |
+    <style>
+      .external-login-link[href$="/user/oauth2/idjo"] {
+        border-left: 3px solid #7dba7d !important;
+        font-weight: 600;
+        transition: background .15s ease;
+      }
+      .external-login-link[href$="/user/oauth2/idjo"] img {
+        width: 22px;
+        height: 22px;
+        margin: 0 !important;
+        image-rendering: pixelated;
+      }
+    </style>

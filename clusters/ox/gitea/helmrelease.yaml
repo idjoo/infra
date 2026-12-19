@@ -37,6 +37,16 @@ spec:
       env:
         - name: TZ
           value: Asia/Jakarta
+    # Template overrides (custom-templates.yaml): the idjo SSO button style.
+    extraVolumes:
+      - name: custom-templates
+        configMap:
+          name: gitea-custom-templates
+    extraContainerVolumeMounts:
+      - name: custom-templates
+        mountPath: /data/gitea/templates/custom/header.tmpl
+        subPath: header.tmpl
+        readOnly: true
     persistence:
       create: false
       claimName: gitea   # pvc.yaml

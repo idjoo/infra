@@ -13,5 +13,6 @@ resources:
   - gitea-signing.sops.yaml
   - pvc.yaml
   - ocirepository.yaml
+  - custom-templates.yaml
   - helmrelease.yaml
   - ingressroutetcp.yaml

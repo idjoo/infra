@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://goauthentik.io/blueprints/schema.json
 # Gitea login via Authentik OIDC. Only the `admins` group may sign in; Gitea keeps
 # its local admin login as break-glass. Redirect URI matches the Gitea auth source
-# named `authentik`: https://git.idjo.cc/user/oauth2/authentik/callback.
+# named `idjo` (button "Sign in with idjo"): https://git.idjo.cc/user/oauth2/idjo/callback.
 # Client credentials are read from the SOPS env secret on blueprint apply.
 version: 1
 metadata:
@@ -22,7 +22,7 @@ entries:
       signing_key: !Find [authentik_crypto.certificatekeypair, [name, authentik Self-signed Certificate]]
       redirect_uris:
         - matching_mode: strict
-          url: https://git.idjo.cc/user/oauth2/authentik/callback
+          url: https://git.idjo.cc/user/oauth2/idjo/callback
           redirect_uri_type: authorization
       grant_types:
         - authorization_code
