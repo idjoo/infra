@@ -3,7 +3,7 @@
 #
 # Access is via OCI's S3 Compatibility API using a dedicated least-privilege IAM user
 # (`gitea-packages`) restricted to this bucket. Its Customer Secret Key is created outside
-# OpenTofu (never written into this git-tracked state) and stored encrypted in
+# OpenTofu (never written into state) and stored encrypted in
 # clusters/ox/gitea/gitea-env.sops.yaml.
 
 data "oci_objectstorage_namespace" "ns" {

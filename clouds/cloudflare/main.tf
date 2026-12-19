@@ -6,6 +6,21 @@
 # directory's .envrc exports it (run `direnv allow` once).
 
 terraform {
+  # State in OCI Object Storage (clouds/oci/tfstate.tf); credentials from clouds/.envrc.
+  backend "s3" {
+    bucket                      = "idjo-tfstate"
+    key                         = "infra/cloudflare.tfstate"
+    region                      = "ap-singapore-1"
+    endpoints                   = { s3 = "https://aximzhlt56zn.compat.objectstorage.ap-singapore-1.oraclecloud.com" }
+    use_path_style              = true
+    use_lockfile                = true
+    skip_region_validation      = true
+    skip_credentials_validation = true
+    skip_requesting_account_id  = true
+    skip_metadata_api_check     = true
+    skip_s3_checksum            = true
+  }
+
   required_providers {
     cloudflare = {
       source  = "cloudflare/cloudflare"

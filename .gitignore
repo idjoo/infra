@@ -1,4 +1,5 @@
 .direnv
 .terraform
 *.tfvars
+*.tfstate
 *.tfstate.backup

@@ -4,7 +4,7 @@
 #
 # The admin password below only bootstraps the DB system: it was rotated with
 # `ALTER USER admin ...` right after creation, and the real one is in
-# clusters/ox/databases/mysql/mysql-admin.sops.yaml. This state (committed to git) therefore
+# clusters/ox/databases/mysql/mysql-admin.sops.yaml (rotated again 2026-12-19). The state therefore
 # only holds a dead password; `ignore_changes` keeps tofu from resetting it.
 resource "random_password" "mysql_bootstrap" {
   length           = 32
