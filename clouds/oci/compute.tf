@@ -13,7 +13,7 @@ resource "oci_core_instance" "dragon" {
   source_details {
     source_type             = "image"
     source_id               = "ocid1.image.oc1.ap-singapore-1.aaaaaaaagqbo3txvqssrzxf3uvgdrjzuyqqiq2xifiziy7rxua6w7wmz2jpq"
-    boot_volume_size_in_gbs = "200"
+    boot_volume_size_in_gbs = "250"
     boot_volume_vpus_per_gb = "10"
   }
 
