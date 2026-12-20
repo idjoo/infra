@@ -1,0 +1,22 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["local>idjo/infra:renovate-base"],
+  "ignorePaths": ["**/*.sops.*", "**/.terraform/**", "clusters/ox/hub/**", "clusters/ox/artex/**"],
+  "kubernetes": { "managerFilePatterns": ["/^clusters/ox/.*\\.ya?ml$/"] },
+  "flux": { "managerFilePatterns": ["/^clusters/ox/.*\\.ya?ml$/"] },
+  "nix": { "enabled": true },
+  "packageRules": [
+    {
+      "matchDatasources": ["terraform-provider"],
+      "registryUrls": ["https://registry.opentofu.org"]
+    },
+    {
+      "matchPackageNames": ["lscr.io/linuxserver/**"],
+      "versioning": "regex:^v?(?<major>\\d+)\\.(?<minor>\\d+)(?:\\.(?<patch>\\d+))?(?:\\.(?<build>\\d+))?(?<compatibility>ubu\\d+)?-ls(?<revision>\\d+)$"
+    },
+    {
+      "matchPackageNames": ["timescale/timescaledb-ha"],
+      "versioning": "regex:^pg(?<compatibility>\\d+)\\.(?<major>\\d+)-ts(?<minor>\\d+)\\.(?<patch>\\d+)\\.(?<build>\\d+)$"
+    }
+  ]
+}
