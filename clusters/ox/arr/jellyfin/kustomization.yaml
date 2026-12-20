@@ -5,6 +5,7 @@ resources:
   - service.yaml
   - ingress.yaml
   - ingress-internal.yaml
+  - ingress-public.yaml
   - ani-sync-tagger.yaml
   - ani-sync-tagger.sops.yaml
 configMapGenerator:

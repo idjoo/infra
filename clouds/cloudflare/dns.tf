@@ -169,3 +169,13 @@ resource "cloudflare_dns_record" "auth" {
   proxied = false
   comment = "Authentik SSO on ox via nlb-public (HTTPS)"
 }
+
+resource "cloudflare_dns_record" "watch" {
+  zone_id = local.zone_id
+  name    = "watch.idjo.cc"
+  type    = "A"
+  content = local.nlb_public
+  ttl     = 1
+  proxied = false
+  comment = "Jellyfin on ox via nlb-public (HTTPS)"
+}

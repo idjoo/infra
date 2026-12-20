@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://goauthentik.io/blueprints/schema.json
 # Jellyfin login via Authentik OIDC (public client with PKCE, handled by the
 # be-nj jellyfin-sso plugin). The plugin provider id is `authentik`, so its
-# callback URI is https://jellyfin.int.idjo.cc/sso/oidc/callback/authentik.
+# both hostnames need an exact callback URI.
 # Only the admins and members groups may sign in; local Jellyfin logins stay
 # available as break-glass (and for existing accounts until linked).
 version: 1
@@ -23,6 +23,9 @@ entries:
       redirect_uris:
         - matching_mode: strict
           url: https://jellyfin.int.idjo.cc/sso/oidc/callback/authentik
+          redirect_uri_type: authorization
+        - matching_mode: strict
+          url: https://watch.idjo.cc/sso/oidc/callback/authentik
           redirect_uri_type: authorization
       grant_types:
         - authorization_code
