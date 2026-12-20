@@ -17,17 +17,13 @@ steps:
       RENOVATE_BINARY_SOURCE: install
       RENOVATE_ONBOARDING: "false"
       RENOVATE_REQUIRE_CONFIG: required
-      RENOVATE_DRY_RUN: full
       RENOVATE_PLATFORM: gitea
       RENOVATE_ENDPOINT: https://git.idjo.cc
       RENOVATE_REPOSITORIES: idjo/infra,idjo/dotfiles,idjo/hub,idjo/artex,lile-beaute/platform
       RENOVATE_GIT_AUTHOR: Renovate Bot <renovate-bot@idjo.cc>
       RENOVATE_TOKEN:
         from_secret: renovate_token
-      # The slim image downloads node and pnpm from GitHub releases. Anonymous API calls hit
-      # the rate limit, and every lockfile update then failed with an empty error (#263).
-      # github_com_token: a github.com token with no scopes (public read only), cron only.
-      # It also lets Renovate fetch release notes.
+      # Public GitHub reads for tool downloads and release notes.
       RENOVATE_GITHUB_COM_TOKEN:
         from_secret: github_com_token
       LOG_LEVEL: info
