@@ -122,3 +122,25 @@ or a NORA release adds per-namespace tokens. The next step would be:
 - Per-org namespaces on ox.
 - cosign signatures verified by Flux.
 - Per-namespace NORA write tokens.
+
+## Shared Renovate job
+
+The `renovate` cron on `idjo/infra` runs on master at 02:00, 08:00, 14:00
+and 20:00 UTC. Use Run on that cron for an extra scan. A manual pipeline
+does not run Renovate.
+
+The allowlist is in `.woodpecker/renovate.yaml`. Each repo extends
+`local>idjo/infra:renovate-base` in its own `renovate.json`. Check an
+update in the repository's Dependency Dashboard to request a PR on the
+next scan. Review and merge it manually. For OpenTofu, review the provider
+lockfile and plan before applying. Flux reconciles merged ox changes.
+
+Two cron-only repo secrets belong to this job. `renovate_token` is the
+Gitea token for `renovate-bot` (read:user, read:organization, write:issue,
+write:repository). `github_com_token` is the public-read GitHub token for
+tool downloads and release notes. Keep release credentials out of this job.
+
+To add a trusted repo, grant the bot write access, commit its config and
+add it to the allowlist. Leave onboarding disabled. Only add repos whose
+maintainers are trusted across the entire list. For diagnostics, temporarily
+set `RENOVATE_DRY_RUN: full` in the step and run the cron.

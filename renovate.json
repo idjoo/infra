@@ -1,0 +1,177 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "local>idjo/infra:renovate-base"
+  ],
+  "ignorePaths": [
+    "**/*.sops.*",
+    "**/.terraform/**",
+    "clusters/ox/hub/**",
+    "clusters/ox/artex/**"
+  ],
+  "kubernetes": {
+    "managerFilePatterns": [
+      "/^clusters/ox/.*\\.ya?ml$/"
+    ]
+  },
+  "flux": {
+    "managerFilePatterns": [
+      "/^clusters/ox/.*\\.ya?ml$/"
+    ]
+  },
+  "nix": {
+    "enabled": true,
+    "lockFileMaintenance": {
+      "enabled": true,
+      "schedule": [
+        "before 6am on monday"
+      ],
+      "dependencyDashboardApproval": true
+    }
+  },
+  "packageRules": [
+    {
+      "matchDatasources": [
+        "terraform-provider"
+      ],
+      "registryUrls": [
+        "https://registry.opentofu.org"
+      ]
+    },
+    {
+      "matchPackageNames": [
+        "lscr.io/linuxserver/**"
+      ],
+      "versioning": "regex:^v?(?<major>\\d+)\\.(?<minor>\\d+)(?:\\.(?<patch>\\d+))?(?:\\.(?<build>\\d+))?(?<compatibility>ubu\\d+)?-ls(?<revision>\\d+)$"
+    },
+    {
+      "matchPackageNames": [
+        "timescale/timescaledb-ha"
+      ],
+      "versioning": "regex:^pg(?<compatibility>\\d+)\\.(?<major>\\d+)-ts(?<minor>\\d+)\\.(?<patch>\\d+)\\.(?<build>\\d+)$"
+    },
+    {
+      "matchDatasources": [
+        "helm"
+      ],
+      "matchPackageNames": [
+        "traefik"
+      ],
+      "registryUrls": [
+        "https://traefik.github.io/charts"
+      ]
+    },
+    {
+      "matchPackageNames": [
+        "woodpeckerci/woodpecker-agent",
+        "woodpeckerci/woodpecker-server"
+      ],
+      "groupName": "Woodpecker server and agent"
+    },
+    {
+      "description": "Refresh the FlakeHub tarball through Nix lock file maintenance",
+      "matchManagers": [
+        "nix"
+      ],
+      "matchPackageNames": [
+        "https://flakehub.com/**"
+      ],
+      "enabled": false
+    },
+    {
+      "matchManagers": [
+        "flux"
+      ],
+      "matchFileNames": [
+        "clusters/ox/woodpecker/release.yaml"
+      ],
+      "enabled": false
+    }
+  ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/^clusters/ox/headlamp/helmrelease\\.yaml$/"
+      ],
+      "matchStrings": [
+        "tag: (?<currentValue>[^@\\s]+)@(?<currentDigest>sha256:[a-f0-9]{64})"
+      ],
+      "depNameTemplate": "ghcr.io/headlamp-k8s/headlamp",
+      "datasourceTemplate": "docker",
+      "versioningTemplate": "docker"
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/^clusters/ox/nora/helmrelease\\.yaml$/"
+      ],
+      "matchStrings": [
+        "tag: (?<currentValue>[^@\\s]+)@(?<currentDigest>sha256:[a-f0-9]{64})"
+      ],
+      "depNameTemplate": "ghcr.io/getnora-io/nora",
+      "datasourceTemplate": "docker",
+      "versioningTemplate": "docker"
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/^clusters/ox/traefik(-internal)?/helmrelease\\.yaml$/"
+      ],
+      "matchStrings": [
+        "tag: (?<currentValue>v[0-9.]+)"
+      ],
+      "depNameTemplate": "traefik",
+      "datasourceTemplate": "docker",
+      "versioningTemplate": "docker"
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/^clusters/ox/authentik/helmrelease\\.yaml$/"
+      ],
+      "matchStrings": [
+        "tag: \"(?<currentValue>[0-9.]+)\"\\s+digest: (?<currentDigest>sha256:[a-f0-9]{64})"
+      ],
+      "depNameTemplate": "ghcr.io/goauthentik/server",
+      "datasourceTemplate": "docker",
+      "versioningTemplate": "docker"
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/^clusters/ox/woodpecker/release\\.yaml$/"
+      ],
+      "matchStrings": [
+        "server:\\s+(?:replicaCount: \\d+\\s+)?image:\\s+tag: (?<currentValue>[^@\\s]+)@(?<currentDigest>sha256:[a-f0-9]{64})"
+      ],
+      "depNameTemplate": "woodpeckerci/woodpecker-server",
+      "datasourceTemplate": "docker",
+      "versioningTemplate": "docker"
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/^clusters/ox/woodpecker/release\\.yaml$/"
+      ],
+      "matchStrings": [
+        "agent:\\s+(?:replicaCount: \\d+\\s+)?image:\\s+tag: (?<currentValue>[^@\\s]+)@(?<currentDigest>sha256:[a-f0-9]{64})"
+      ],
+      "depNameTemplate": "woodpeckerci/woodpecker-agent",
+      "datasourceTemplate": "docker",
+      "versioningTemplate": "docker"
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/^clusters/ox/woodpecker/release\\.yaml$/"
+      ],
+      "matchStrings": [
+        "# Official chart (?<currentValue>[0-9.]+)\\s+digest: (?<currentDigest>sha256:[a-f0-9]{64})"
+      ],
+      "depNameTemplate": "ghcr.io/woodpecker-ci/helm/woodpecker",
+      "datasourceTemplate": "docker",
+      "versioningTemplate": "semver"
+    }
+  ]
+}
