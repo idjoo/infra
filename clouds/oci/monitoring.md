@@ -2,6 +2,20 @@
 
 Use OpenTofu to manage Dragon's OCI alarms and dashboard in this repository. Keep generic OpenTofu examples in the public collector repository. Check the free allowances before deployment. Obtain approval before any change that adds recurring costs.
 
+## Collector permissions
+
+`collector-iam.tf` creates a dynamic group that contains only Dragon. Its policy grants `METRIC_WRITE` in the `homelab` compartment for the `linux_host` namespace. It grants no access to read or list metrics or to list other resources. IAM cannot restrict the dimensions that Dragon sends.
+
+Run the offline tests with `tofu test` in `clouds/oci`. The tests use mock providers and read no state.
+
+### Free allowances
+
+IAM dynamic groups and policies add no metered usage. OCI includes [500 million ingested data points, 1 billion retrieved data points and 1,000 emails per month](https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm).
+
+Six samples per minute for 50 metric streams equal about 13.4 million data points in a 31-day month. This is below 3% of the ingestion allowance.
+
+One critical alarm that repeats every hour for a 31-day month sends about 744 emails. Two such alarms exceed the email allowance. Include this limit when you check the costs of the alarms.
+
 ## Initial alarm conditions
 
 | Signal | Warning | Critical |
