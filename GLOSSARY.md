@@ -11,3 +11,9 @@
 **arr**: The media apps: the *arrs, Jellyfin, Decypharr, Tracearr and the apps that support them. It runs in the arr namespace on ox.
 
 **Media root**: `/var/lib/stacks/media` on dragon. It holds the app config, downloads, library and the Real-Debrid mount, and every arr app sees it at the same path.
+
+## Monitoring
+
+**Dragon heartbeat**
+
+A periodic signal from **dragon** that confirms that the host can send a report to the monitoring service. A heartbeat does not confirm that **ox** or any **App** is available.
