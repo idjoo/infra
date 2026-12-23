@@ -35,7 +35,7 @@ steps:
         from_secret: ts_oauth_ro_secret
       TS_TAILNET: "-"
     commands:
-      - go run tailscale.com/cmd/gitops-pusher@b4d39e2fd92538384aa7388fdbeda0ec51973bfc --github-syntax=false --policy-file=tailscale/policy.hujson test
+      - go run tailscale.com/cmd/gitops-pusher@bd219a1824803eebe7d61aa7454d94c684f2d22d --github-syntax=false --policy-file=tailscale/policy.hujson test
     backend_options:
       kubernetes:
         resources:
@@ -59,7 +59,7 @@ steps:
         from_secret: ts_oauth_secret
       TS_TAILNET: "-"
     commands:
-      - go run tailscale.com/cmd/gitops-pusher@b4d39e2fd92538384aa7388fdbeda0ec51973bfc --github-syntax=false --policy-file=tailscale/policy.hujson apply
+      - go run tailscale.com/cmd/gitops-pusher@bd219a1824803eebe7d61aa7454d94c684f2d22d --github-syntax=false --policy-file=tailscale/policy.hujson apply
     backend_options:
       kubernetes:
         resources:
