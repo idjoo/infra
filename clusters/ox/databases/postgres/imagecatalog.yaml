@@ -9,4 +9,4 @@ metadata:
 spec:
   images:
     - major: 18
-      image: timescale/timescaledb-ha:pg18.7-ts2.32.2@sha256:547b93bd10d7439e9842e36516228810ad5d2fb9746465ff3ea9bceaf0510480
+      image: timescale/timescaledb-ha:pg18.7-ts2.32.3@sha256:cc6bd9c12357c7434219f0be607d7731fe19a68e529d1d97ac58077505ab1067
