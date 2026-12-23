@@ -6,8 +6,6 @@
   "dependencyDashboardApproval": true,
   "automerge": false,
   "prConcurrentLimit": 5,
-  "minimumReleaseAge": "3 days",
-  "minimumReleaseAgeBehaviour": "timestamp-optional",
   "packageRules": [
     {
       "matchPackageNames": ["pkg.idjo.cc/**"],
