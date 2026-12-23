@@ -12,7 +12,7 @@ spec:
     name: pkg-registry
   ref:
     tag: b84a2e5
-    digest: sha256:7c41b9c9f5536441423b46c9191ee6324b0eb448050c6d7a220e42ad65f06227
+    digest: sha256:ef3eca7a7ab1b8c1f9e4b790abf5950c3474804f50dfa0713f6b0db99854d419
 ---
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
