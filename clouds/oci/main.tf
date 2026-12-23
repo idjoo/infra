@@ -17,11 +17,11 @@ terraform {
   required_providers {
     oci = {
       source  = "oracle/oci"
-      version = "9.15.0"
+      version = "10.0.0"
     }
     random = {
       source  = "hashicorp/random"
-      version = "3.8.1"
+      version = "3.9.1"
     }
   }
 }
