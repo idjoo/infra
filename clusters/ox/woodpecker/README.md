@@ -8,8 +8,8 @@ Woodpecker runs at ci.idjo.cc for repos on git.idjo.cc. Each step runs as a pod 
 Only idjo-owned code deploys to ox, and only idjo can push to a repo that deploys
 there. Under that rule:
 
-- Gitea access is limited to one **bot account per owner**, named `<owner>-release`
-  (`idjo-release`, `lile-release`). Each is a Bot type account with a `noreply@` email
+- Gitea access is limited to one **bot account per owner**, named `<owner>-bot`
+  (`idjo-bot`, `lile-bot`). Each is a Bot type account with a `noreply@` email
   on the owner's domain. It is a write collaborator only on the repos it pushes to.
 - Woodpecker holds secrets at **org level**, at two levels:
 
@@ -23,7 +23,7 @@ there. Under that rule:
 - Every org has a **registry login** for `pkg.idjo.cc` that uses that owner's NORA read
   token. Steps can therefore use private images (`pkg.idjo.cc/<owner>/...`) without
   having credentials of their own.
-- Only `idjo-release` writes to this repo. Deploys are commits in which a pipeline pins a
+- Only `idjo-bot` writes to this repo. Deploys are commits in which a pipeline pins a
   digest here. This repo's master only accepts signed commits, and Gitea signs API edits
   only for users with a key and 2FA, which a Bot account can't have. Pin steps therefore
   clone this repo, commit with the bot's own GPG key (`release_gpg_key`, key
@@ -37,12 +37,12 @@ kaniko, buildctl and `flux push` steps here rely on event filters instead.
 
 | Scope              | Name                                  | Events  | What                                                  |
 |--------------------|---------------------------------------|---------|-------------------------------------------------------|
-| org idjo           | `release_token`                       | trusted | `idjo-release` token `woodpecker-ci` (write:repository) |
-| org idjo           | `release_gpg_key`                     | trusted | `idjo-release` GPG signing key for commits to this repo |
+| org idjo           | `release_token`                       | trusted | `idjo-bot` token `woodpecker-ci` (write:repository) |
+| org idjo           | `release_gpg_key`                     | trusted | `idjo-bot` GPG signing key for commits to this repo |
 | org idjo           | `nora_token`                          | trusted | NORA `idjo-ci-write`                                  |
 | org idjo           | registry `pkg.idjo.cc`                | —       | NORA `idjo-ci-read`                                   |
-| org lile-beaute    | `release_token`                       | trusted | `lile-release` token `ci-release`                     |
-| org lile-beaute    | `pr_token`                            | PR      | `lile-release` token `pr`                             |
+| org lile-beaute    | `release_token`                       | trusted | `lile-bot` token `ci-release`                     |
+| org lile-beaute    | `pr_token`                            | PR      | `lile-bot` token `pr`                             |
 | org lile-beaute    | `nora_token`                          | trusted | NORA `lile-beaute-ci-write`                           |
 | org lile-beaute    | `cloudflare_api_token`, `_account_id` | PR + trusted | Workers deploys and PR previews (one account)   |
 | org lile-beaute    | registry `pkg.idjo.cc`                | —       | NORA `lile-beaute-ci-read`                            |
@@ -98,12 +98,12 @@ Everything on ox is pinned by digest. Tags are only labels for humans.
 ## Adding things
 
 **A repo to an existing org.** Activate it in Woodpecker. The org secrets and registry
-login apply automatically. If it deploys to ox, give `idjo-release` nothing new: the
+login apply automatically. If it deploys to ox, give `idjo-bot` nothing new: the
 pipeline pins this repo with `release_token` and `release_gpg_key`. Copy hub's or
 artex's `pin-infra` step.
 
 **A new org.**
-1. Create a Bot account `<org>-release` with a `noreply@` email. Give it write access
+1. Create a Bot account `<org>-bot` with a `noreply@` email. Give it write access
    only on the org repos that release.
 2. Generate Gitea tokens `ci-release` (write:repository, plus write:issue if releases
    comment) and `pr` (read:repository,write:issue).
