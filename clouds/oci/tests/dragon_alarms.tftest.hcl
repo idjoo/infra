@@ -118,7 +118,7 @@ run "warnings_send_one_email_and_critical_alarms_repeat_every_hour" {
   }
 }
 
-run "new_alarms_start_disabled_and_the_old_alarms_stay" {
+run "new_alarms_are_enabled_by_default_and_the_old_alarms_stay" {
   command = plan
 
   plan_options {
@@ -132,8 +132,8 @@ run "new_alarms_start_disabled_and_the_old_alarms_stay" {
   }
 
   assert {
-    condition     = length(oci_monitoring_alarm.dragon) == 15 && alltrue([for alarm in oci_monitoring_alarm.dragon : !alarm.is_enabled])
-    error_message = "The first apply must create the new alarms without email."
+    condition     = length(oci_monitoring_alarm.dragon) == 15 && alltrue([for alarm in oci_monitoring_alarm.dragon : alarm.is_enabled])
+    error_message = "The default values must enable the 15 new alarms and create no test alarm."
   }
 
   assert {
@@ -147,11 +147,11 @@ run "new_alarms_start_disabled_and_the_old_alarms_stay" {
   }
 }
 
-run "one_switch_enables_the_new_alarms" {
+run "one_switch_disables_the_new_alarms" {
   command = plan
 
   variables {
-    dragon_alarms_enabled = true
+    dragon_alarms_enabled = false
   }
 
   plan_options {
@@ -159,15 +159,16 @@ run "one_switch_enables_the_new_alarms" {
   }
 
   assert {
-    condition     = alltrue([for alarm in oci_monitoring_alarm.dragon : alarm.is_enabled])
-    error_message = "The switch must enable each new alarm."
+    condition     = length(oci_monitoring_alarm.dragon) == 15 && !anytrue([for alarm in oci_monitoring_alarm.dragon : alarm.is_enabled])
+    error_message = "The rollback switch must keep the 15 new alarms and disable each one."
   }
 }
 
-run "test_alarms_use_a_separate_metric_and_keep_the_real_alarms_disabled" {
+run "test_alarms_use_a_separate_metric_and_do_not_enable_the_real_alarms" {
   command = plan
 
   variables {
+    dragon_alarms_enabled      = false
     dragon_test_alarms_enabled = true
   }
 

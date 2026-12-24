@@ -60,7 +60,7 @@ resource "oci_monitoring_alarm" "dragon" {
 variable "dragon_alarms_enabled" {
   description = "Enable the new alarms. Keep this off until OCI receives the collector metrics (monitoring.md)."
   type        = bool
-  default     = false
+  default     = true
 }
 
 variable "dragon_test_alarms_enabled" {

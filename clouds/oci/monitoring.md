@@ -149,7 +149,31 @@ This test uses the metric `CollectorTest`. It puts no load on Dragon and changes
 
 Record the time, alarm name, type and delivery delay of each email here. Remove OCIDs, email addresses and links to alarms.
 
-No test has run yet.
+All times are on December 24, 2026, in UTC.
+
+| Rollout step | Result |
+| --- | --- |
+| 1. Create the alarms | Passed. The apply added 15 disabled alarms. |
+| 2. Verify the data | Passed. For each of the two platform metrics, the five-minute query returned a value for 1,441 of 1,441 minutes. |
+| 3. Test the emails | Passed. OCI accepted all 105 test values. All nine expected emails arrived. The apply after the test removed only the two test alarms. |
+| 4. Enable the alarms | The default value is `true`. The apply and the heartbeat test are pending. |
+| 5. Cut over | Pending. The four old alarms are still active. |
+
+The alarm time is the time in the email subject, which has no seconds. The delay is the time from the alarm time to the arrival in the mailbox.
+
+| Alarm | Type | Alarm time | Arrival | Delay |
+| --- | --- | --- | --- | --- |
+| `dragon-test-warning` | `OK_TO_FIRING` | 00:58 | 01:01:20 | 3 min 20 s |
+| `dragon-test-critical` | `OK_TO_FIRING` | 01:07 | 01:10:05 | 3 min 5 s |
+| `dragon-test-critical` | `REPEAT` | 02:07 | 02:10:03 | 3 min 3 s |
+| `dragon-test-critical` | `FIRING_TO_OK` | 02:22 | 02:25:03 | 3 min 3 s |
+| `dragon-test-warning` | `FIRING_TO_OK` | 02:22 | 02:25:33 | 3 min 33 s |
+| `dragon-test-critical` | `OK_TO_FIRING` | 02:32 | 02:35:05 | 3 min 5 s |
+| `dragon-test-warning` | `OK_TO_FIRING` | 02:32 | 02:35:30 | 3 min 30 s |
+| `dragon-test-critical` | `RESET` | 02:51 | 02:54:04 | 3 min 4 s |
+| `dragon-test-warning` | `RESET` | 02:51 | 02:54:39 | 3 min 39 s |
+
+The warning did not repeat. The test values stopped at 02:42, and the `RESET` emails arrived about 12 minutes later.
 
 ### Rollback
 
