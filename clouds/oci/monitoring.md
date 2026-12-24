@@ -6,7 +6,7 @@ Use OpenTofu to manage Dragon's OCI alarms and dashboard in this repository. Kee
 
 `collector-iam.tf` creates a dynamic group that contains only Dragon. Its policy grants `METRIC_WRITE` in the `homelab` compartment for the `linux_host` namespace. It grants no access to read or list metrics or to list other resources. IAM cannot restrict the dimensions that Dragon sends.
 
-Run the offline tests with `tofu test` in `clouds/oci`. The tests use mock providers and read no state.
+Run the offline tests with `tofu test` in `clouds/oci`. In a new checkout, run `tofu init -backend=false` first. The tests use mock providers and read no state.
 
 ### Free allowances
 
@@ -37,8 +37,109 @@ Use the [minimum OCI evaluation delay](https://docs.oracle.com/en-us/iaas/tools/
 
 Use the existing OCI topic and email subscription. Send one email when a warning starts. Send an email when a critical alarm starts and every hour while it remains active. Send one recovery email when the condition clears. An alarm reset due to missing data does not confirm recovery.
 
+OCI sends these emails separately for each alarm. If a critical condition starts, the warning for the same signal is usually active too. Each filesystem has its own emails.
+
+## How the alarms work
+
+`dragon-alarms.tf` contains one alarm for each cell with a condition in the table. OCI evaluates each alarm every minute. The first email arrives after the condition duration, the three-minute evaluation delay and the delivery time.
+
+| Behavior | Reason |
+| --- | --- |
+| Each minute in the duration must meet the condition. OCI uses the average of the samples in that minute. | One short peak does not start an alarm. |
+| The alarms for out-of-memory kills and dropped samples examine the last 15 minutes. They clear 15 minutes after the last event. | The collector can send samples up to 15 minutes late. Repeated events become one incident. |
+| Other alarms ignore samples that arrive after the evaluation delay. | The heartbeat alarm covers this time, because the collector never sends an old heartbeat again. |
+| The heartbeat alarm stays active for three days at most. OCI then resets it and the hourly emails stop. | Three days is the [maximum absence detection period](https://docs.oracle.com/en-us/iaas/Content/Monitoring/Reference/mql.htm). |
+| If the data for a different active alarm stops, OCI resets that alarm after about 13 minutes. | This is the fixed [internal reset period](https://docs.oracle.com/en-us/iaas/Content/Monitoring/Concepts/monitoringoverview.htm) of 10 minutes and the evaluation delay. |
+
+Read the type in the email. `FIRING_TO_OK` means that the condition cleared. `RESET` means that OCI has no data. After a `RESET`, check Dragon.
+
+### Platform signals
+
+These two alarms do not use the collector, and each has its own OCI metric. In both metrics, the value 1 is a failure and a stopped instance has no value.
+
+- [`instance_accessibility_status`](https://docs.oracle.com/en-us/iaas/Content/Compute/References/compute-health-metrics.htm) shows that the network interface does not answer an ARP request. The cause can be the infrastructure or Dragon.
+- [`instance_status`](https://docs.oracle.com/en-us/iaas/Content/Compute/References/infrastructurehealthmetrics.htm) shows an OCI infrastructure failure only.
+
+If Dragon is stopped, only the heartbeat alarm starts. The old `alarm-instance-down` finds missing `instance_status` data, but it does not find the value 1.
+
+## Costs
+
+These projections are for a 31-day month with two filesystems. The [prices](https://www.oracle.com/cloud/price-list/) are from December 24, 2026.
+
+| Item | Projection | Free each month | Price after that |
+| --- | --- | --- | --- |
+| Ingested data points | 6.8 million for about 28 streams | 500 million | USD 0.0025 per million |
+| Data points that the new alarms retrieve | 24 million at most | 1 billion | USD 0.0015 per million |
+| Emails, one critical alarm active all month | 744 | 1,000 | USD 0.02 per 1,000 |
+| Emails, all critical alarms active all month | 7,440 | 1,000 | USD 0.02 per 1,000, about USD 0.13 in total |
+
+The retrieval value uses the [OCI formula](https://docs.oracle.com/en-us/iaas/Content/Monitoring/Concepts/monitoringoverview.htm), interval multiplied by duration. The alarms analyze 88 stream minutes in each evaluation, with six data points in each minute.
+
+Normal operation costs nothing. More than one critical alarm that stays active for weeks can exceed the email allowance. The heartbeat alarm sends about 72 emails for each outage at most, because of the three-day limit. The 15 new alarms, two test alarms and four old alarms are below the [limit of 50 alarms](https://docs.oracle.com/en-us/iaas/Content/General/service-limits/default.htm) in a region.
+
 ## Rollout
 
-1. Verify metric ingestion and the replacement alarms before removing the old alarms through OpenTofu.
-2. Include CPU, memory, pressure, disk, network and collector health in the dashboard.
-3. Review the thresholds after seven days of normal operation.
+Each step that changes OCI needs approval. Change a switch through its default value in `dragon-alarms.tf`, commit it, and examine the plan before you apply it. Stop if a plan destroys or replaces a resource that the step does not name.
+
+1. **Create the alarms.** Keep both switches `false`. The plan adds 15 disabled alarms and does not change the four old alarms.
+2. **Verify the data.** Start the collector. In Metrics Explorer, run each query from `dragon-alarms.tf` without its threshold or `absent(3d)`. Use `mean()` for the heartbeat. Each query must return one stream, or one for each filesystem. The two platform metrics must have a value for each minute. If they do not, change the interval before you continue.
+3. **Test the emails.** Follow the [email test](#email-test).
+4. **Enable the alarms.** Set `dragon_alarms_enabled = true`. The plan changes only `is_enabled` on 15 alarms. Then follow the [heartbeat test](#heartbeat-test).
+5. **Cut over.** When all tests pass, remove the four old alarms from `monitoring.tf` and their check from the tests in a separate commit. Keep the topic, the subscription and `dragon_metrics`. The plan must destroy exactly four alarms.
+6. **Review.** Examine the thresholds after seven days of normal operation.
+
+The dashboard is a separate change. It must include CPU, memory, pressure, disk, network and collector health.
+
+### Email test
+
+This test uses the metric `CollectorTest`. It puts no load on Dragon and changes no real alarm. It sends about nine emails.
+
+1. Set `dragon_test_alarms_enabled = true` and apply. The plan adds two alarms. Wait five minutes, because OCI can need this time to update an alarm.
+2. On Dragon, define this function in Bash. It needs `curl`, `jq` and the OCI CLI. It sends one value each minute.
+
+   ```bash
+   send_test() { # value, minutes
+     local instance
+     instance=$(curl -sf -H 'Authorization: Bearer Oracle' http://169.254.169.254/opc/v2/instance/) || return 1
+     for _ in $(seq "$2"); do
+       oci monitoring metric-data post --auth instance_principal \
+         --endpoint https://telemetry-ingestion.ap-singapore-1.oraclecloud.com \
+         --metric-data "$(jq -c --argjson value "$1" '[{
+           namespace: "linux_host", compartmentId, name: "CollectorTest",
+           dimensions: {resourceId: .id},
+           datapoints: [{timestamp: (now | todate), value: $value}]
+         }]' <<<"$instance")" || return 1
+       sleep 60
+     done
+   }
+   ```
+
+3. Run these commands in sequence and compare the emails.
+
+   | Command | Expected result |
+   | --- | --- |
+   | `send_test 1 10` | One warning email |
+   | `send_test 2 75` | One critical email, then one repeat after an hour. The warning does not repeat. |
+   | `send_test 0 10` | One `FIRING_TO_OK` email for each alarm |
+   | `send_test 2 10` | One email for each alarm |
+   | Send nothing for 20 minutes | One `RESET` email for each alarm, and no `FIRING_TO_OK` email |
+
+4. Set `dragon_test_alarms_enabled = false` and apply. The plan destroys only the two test alarms.
+
+### Heartbeat test
+
+1. Stop only the collector with `sudo systemctl stop oci-metrics`.
+2. Wait about eight minutes. `dragon-heartbeat-critical` must send one email. The two platform alarms must stay `OK`.
+3. Start the collector with `sudo systemctl start oci-metrics`. One `FIRING_TO_OK` email must arrive.
+
+### Results
+
+Record the time, alarm name, type and delivery delay of each email here. Remove OCIDs, email addresses and links to alarms.
+
+No test has run yet.
+
+### Rollback
+
+- **Before the cutover:** Set both switches to `false` and apply. The old alarms are still active.
+- **After the cutover:** Revert the cutover commit and apply. OpenTofu creates the four old alarms again with new OCIDs and no history. When they are active, set `dragon_alarms_enabled = false` and apply.
+- **To stop emails immediately:** Suppress the alarm in the OCI Console. Do not delete the topic or the subscription, because a new subscription needs a new confirmation.
