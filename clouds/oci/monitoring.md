@@ -27,8 +27,8 @@ One critical alarm that repeats every hour for a 31-day month sends about 744 em
 | Filesystem utilization | Above 85% for 10 min | Above 95% for 5 min |
 | Out-of-memory kills | Off | Any new kill |
 | Missing heartbeat | Off | 3 min without a heartbeat |
-| Instance inaccessible | Off | 2 min |
-| OCI infrastructure failure | Off | 1 min |
+| Instance inaccessible | Off | Any failed check in a 5-minute window, for 2 min |
+| OCI infrastructure failure | Off | Any failed check in a 5-minute window, for 1 min |
 | Dropped samples | Any new drop | Off |
 
 Use the [minimum OCI evaluation delay](https://docs.oracle.com/en-us/iaas/tools/terraform-provider-oci/latest/docs/r/monitoring_alarm.html) of three minutes. This delay is separate from the condition duration and email delivery time.
@@ -45,11 +45,12 @@ OCI sends these emails separately for each alarm. If a critical condition starts
 
 | Behavior | Reason |
 | --- | --- |
-| Each minute in the duration must meet the condition. OCI uses the average of the samples in that minute. | One short peak does not start an alarm. |
+| For CPU, memory, pressure and filesystems, each minute in the duration must meet the condition. OCI uses the average of the samples in that minute. | One short peak does not start an alarm. |
+| For the two platform alarms, one failed check can start an alarm. See [Platform signals](#platform-signals). | OCI does not send these values each minute. |
 | The alarms for out-of-memory kills and dropped samples examine the last 15 minutes. They clear 15 minutes after the last event. | The collector can send samples up to 15 minutes late. Repeated events become one incident. |
 | Other alarms ignore samples that arrive after the evaluation delay. | The heartbeat alarm covers this time, because the collector never sends an old heartbeat again. |
 | The heartbeat alarm stays active for three days at most. OCI then resets it and the hourly emails stop. | Three days is the [maximum absence detection period](https://docs.oracle.com/en-us/iaas/Content/Monitoring/Reference/mql.htm). |
-| If the data for a different active alarm stops, OCI resets that alarm after about 13 minutes. | This is the fixed [internal reset period](https://docs.oracle.com/en-us/iaas/Content/Monitoring/Concepts/monitoringoverview.htm) of 10 minutes and the evaluation delay. |
+| If the data for a different active alarm stops, OCI resets that alarm after about 13 minutes. For the platform alarms, add up to five minutes. | This is the fixed [internal reset period](https://docs.oracle.com/en-us/iaas/Content/Monitoring/Concepts/monitoringoverview.htm) of 10 minutes and the evaluation delay. The five-minute window must be empty first. |
 
 Read the type in the email. `FIRING_TO_OK` means that the condition cleared. `RESET` means that OCI has no data. After a `RESET`, check Dragon.
 
@@ -57,8 +58,16 @@ Read the type in the email. `FIRING_TO_OK` means that the condition cleared. `RE
 
 These two alarms do not use the collector, and each has its own OCI metric. In both metrics, the value 1 is a failure and a stopped instance has no value.
 
-- [`instance_accessibility_status`](https://docs.oracle.com/en-us/iaas/Content/Compute/References/compute-health-metrics.htm) shows that the network interface does not answer an ARP request. The cause can be the infrastructure or Dragon.
+- [`InstanceAccessibilityStatus`](https://docs.oracle.com/en-us/iaas/Content/Compute/References/compute-health-metrics.htm) shows that the network interface does not answer an ARP request. The cause can be the infrastructure or Dragon.
 - [`instance_status`](https://docs.oracle.com/en-us/iaas/Content/Compute/References/infrastructurehealthmetrics.htm) shows an OCI infrastructure failure only.
+
+The Oracle page uses the name `instance_accessibility_status`, but that name has no data for Dragon. Use `InstanceAccessibilityStatus`.
+
+On December 24, 2026, each metric had 692 values in 1,441 minutes, with gaps of up to four minutes. Thus, the queries use the maximum value in a five-minute window. OCI evaluates a new window each minute, and the windows overlap:
+
+- One failed check stays in the window for up to five evaluations. It can meet the two-minute or the one-minute duration alone.
+- The duration counts evaluations of overlapping windows. It does not prove a continuous failure.
+- The alarm clears only when no failed check is in the window. This can occur up to five minutes after the last failed check, plus the evaluation delay.
 
 If Dragon is stopped, only the heartbeat alarm starts. The old `alarm-instance-down` finds missing `instance_status` data, but it does not find the value 1.
 
@@ -69,20 +78,22 @@ These projections are for a 31-day month with two filesystems. The [prices](http
 | Item | Projection | Free each month | Price after that |
 | --- | --- | --- | --- |
 | Ingested data points | 6.8 million for about 28 streams | 500 million | USD 0.0025 per million |
-| Data points that the new alarms retrieve | 24 million at most | 1 billion | USD 0.0015 per million |
+| Data points that the new alarms retrieve | 27 million at most | 1 billion | USD 0.0015 per million |
 | Emails, one critical alarm active all month | 744 | 1,000 | USD 0.02 per 1,000 |
 | Emails, all critical alarms active all month | 7,440 | 1,000 | USD 0.02 per 1,000, about USD 0.13 in total |
 
-The retrieval value uses the [OCI formula](https://docs.oracle.com/en-us/iaas/Content/Monitoring/Concepts/monitoringoverview.htm), interval multiplied by duration. The alarms analyze 88 stream minutes in each evaluation, with six data points in each minute.
+The retrieval value uses the [OCI formula](https://docs.oracle.com/en-us/iaas/Content/Monitoring/Concepts/monitoringoverview.htm), interval multiplied by duration. The alarms analyze 100 stream minutes in each evaluation, with six data points in each minute at most. The two platform alarms use 15 of these stream minutes.
 
 Normal operation costs nothing. More than one critical alarm that stays active for weeks can exceed the email allowance. The heartbeat alarm sends about 72 emails for each outage at most, because of the three-day limit. The 15 new alarms, two test alarms and four old alarms are below the [limit of 50 alarms](https://docs.oracle.com/en-us/iaas/Content/General/service-limits/default.htm) in a region.
 
 ## Rollout
 
-Each step that changes OCI needs approval. Change a switch through its default value in `dragon-alarms.tf`, commit it, and examine the plan before you apply it. Stop if a plan destroys or replaces a resource that the step does not name.
+Hourly emails for critical alarms and the live email tests are approved. Get approval again only for a change outside this plan or a change that adds costs.
+
+Change a switch through its default value in `dragon-alarms.tf`, commit it, and examine the plan before you apply it. Stop if a plan destroys or replaces a resource that the step does not name.
 
 1. **Create the alarms.** Keep both switches `false`. The plan adds 15 disabled alarms and does not change the four old alarms.
-2. **Verify the data.** Start the collector. In Metrics Explorer, run each query from `dragon-alarms.tf` without its threshold or `absent(3d)`. Use `mean()` for the heartbeat. Each query must return one stream, or one for each filesystem. The two platform metrics must have a value for each minute. If they do not, change the interval before you continue.
+2. **Verify the data.** Start the collector. In Metrics Explorer, run each query from `dragon-alarms.tf` without its threshold or `absent(3d)`. Use `mean()` for the heartbeat. Each query must return one stream, or one for each filesystem. For the two platform metrics, set the resolution to one minute and examine 24 hours. The raw data has gaps, but the five-minute query must return a value for each minute while Dragon runs. If it does not, change the interval before you continue.
 3. **Test the emails.** Follow the [email test](#email-test).
 4. **Enable the alarms.** Set `dragon_alarms_enabled = true`. The plan changes only `is_enabled` on 15 alarms. Then follow the [heartbeat test](#heartbeat-test).
 5. **Cut over.** When all tests pass, remove the four old alarms from `monitoring.tf` and their check from the tests in a separate commit. Keep the topic, the subscription and `dragon_metrics`. The plan must destroy exactly four alarms.
@@ -95,26 +106,28 @@ The dashboard is a separate change. It must include CPU, memory, pressure, disk,
 This test uses the metric `CollectorTest`. It puts no load on Dragon and changes no real alarm. It sends about nine emails.
 
 1. Set `dragon_test_alarms_enabled = true` and apply. The plan adds two alarms. Wait five minutes, because OCI can need this time to update an alarm.
-2. On Dragon, define this function in Bash. It needs `curl`, `jq` and the OCI CLI. It sends one value each minute.
+2. On Dragon, define this function in Bash. It needs `curl`, `jq` and the OCI CLI. It sends one value each minute. `ATOMIC` makes the command fail if OCI rejects the value.
 
    ```bash
    send_test() { # value, minutes
      local instance
      instance=$(curl -sf -H 'Authorization: Bearer Oracle' http://169.254.169.254/opc/v2/instance/) || return 1
      for _ in $(seq "$2"); do
-       oci monitoring metric-data post --auth instance_principal \
+       oci monitoring metric-data post --auth instance_principal --batch-atomicity ATOMIC \
          --endpoint https://telemetry-ingestion.ap-singapore-1.oraclecloud.com \
          --metric-data "$(jq -c --argjson value "$1" '[{
            namespace: "linux_host", compartmentId, name: "CollectorTest",
            dimensions: {resourceId: .id},
            datapoints: [{timestamp: (now | todate), value: $value}]
          }]' <<<"$instance")" || return 1
-       sleep 60
+       sleep $((60 - $(date +%s) % 60)) # Start of the next minute, so that no minute is empty.
      done
    }
    ```
 
-3. Run these commands in sequence and compare the emails.
+3. Run these commands in one shell, one after the other and without a pause. Compare the emails.
+
+   Do not run two commands at the same time, and do not change the dimensions. All values must go to one stream that has only `resourceId`. A second stream can hide the value 0, because the alarms use the maximum value.
 
    | Command | Expected result |
    | --- | --- |

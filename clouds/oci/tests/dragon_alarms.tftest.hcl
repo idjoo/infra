@@ -57,10 +57,19 @@ run "platform_signals_are_independent_of_the_collector" {
 
   assert {
     condition = { for name, alarm in oci_monitoring_alarm.dragon : name => "${alarm.namespace} ${alarm.severity} ${alarm.pending_duration} ${alarm.query}" if alarm.namespace != "linux_host" } == {
-      inaccessible-critical   = "oci_compute_instance_health CRITICAL PT2M instance_accessibility_status[1m]{resourceId = \"ocid1.instance.oc1..dragon\"}.groupBy(resourceId).max() > 0"
-      infrastructure-critical = "oci_compute_infrastructure_health CRITICAL PT1M instance_status[1m]{resourceId = \"ocid1.instance.oc1..dragon\"}.groupBy(resourceId).max() > 0"
+      inaccessible-critical   = "oci_compute_instance_health CRITICAL PT2M InstanceAccessibilityStatus[5m]{resourceId = \"ocid1.instance.oc1..dragon\"}.groupBy(resourceId).max() > 0"
+      infrastructure-critical = "oci_compute_infrastructure_health CRITICAL PT1M instance_status[5m]{resourceId = \"ocid1.instance.oc1..dragon\"}.groupBy(resourceId).max() > 0"
     }
     error_message = "Accessibility and infrastructure failure must be separate alarms on OCI platform metrics."
+  }
+
+  # One failed check stays in the five-minute window, so it can start an alarm.
+  assert {
+    condition = alltrue([
+      for name in ["inaccessible-critical", "infrastructure-critical"] :
+      strcontains(oci_monitoring_alarm.dragon[name].body, "In a 5-minute window, at least one OCI check found") && strcontains(oci_monitoring_alarm.dragon[name].body, "This does not prove a continuous failure")
+    ])
+    error_message = "The platform emails must not claim a continuous failure."
   }
 }
 

@@ -21,8 +21,9 @@ locals {
     heartbeat-critical = { severity = "CRITICAL", minutes = 3, query = "Heartbeat[1m]{${local.dragon_metrics}}.groupBy(resourceId).absent(3d)", condition = "OCI received no heartbeat for 3 minutes. The host, the network or the collector can be the cause" }
 
     # OCI measures these signals outside Dragon. The value 1 is a failure. A stopped instance has no value.
-    inaccessible-critical   = { severity = "CRITICAL", minutes = 2, namespace = "oci_compute_instance_health", query = "instance_accessibility_status[1m]{${local.dragon_metrics}}.groupBy(resourceId).max() > 0", condition = "The instance does not respond to OCI for 2 minutes" }
-    infrastructure-critical = { severity = "CRITICAL", minutes = 1, namespace = "oci_compute_infrastructure_health", query = "instance_status[1m]{${local.dragon_metrics}}.groupBy(resourceId).max() > 0", condition = "OCI reports an infrastructure failure for 1 minute" }
+    # OCI does not send a value each minute. The 5-minute window covers the gaps, so one failed check can start an alarm.
+    inaccessible-critical   = { severity = "CRITICAL", minutes = 2, namespace = "oci_compute_instance_health", query = "InstanceAccessibilityStatus[5m]{${local.dragon_metrics}}.groupBy(resourceId).max() > 0", condition = "In a 5-minute window, at least one OCI check found that the instance did not respond. This does not prove a continuous failure" }
+    infrastructure-critical = { severity = "CRITICAL", minutes = 1, namespace = "oci_compute_infrastructure_health", query = "instance_status[5m]{${local.dragon_metrics}}.groupBy(resourceId).max() > 0", condition = "In a 5-minute window, at least one OCI check found an infrastructure failure. This does not prove a continuous failure" }
 
     # The value 1 starts the warning. The value 2 starts both. The value 0 clears both.
     # These alarms use the same resource as the real alarms, so a test verifies the same email rules.
