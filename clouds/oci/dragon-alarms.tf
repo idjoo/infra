@@ -1,4 +1,4 @@
-# Dragon's alarm plan (monitoring.md). These alarms run together with the old alarms in monitoring.tf until the cutover.
+# Dragon's alarm plan (monitoring.md).
 locals {
   dragon_alarms = {
     cpu-warning              = { severity = "WARNING", minutes = 5, query = "CpuUtilization[1m]{${local.dragon_metrics}}.groupBy(resourceId).mean() > 80", condition = "CPU utilization is above 80% for 5 minutes" }

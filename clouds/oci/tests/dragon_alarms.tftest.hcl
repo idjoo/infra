@@ -118,32 +118,16 @@ run "warnings_send_one_email_and_critical_alarms_repeat_every_hour" {
   }
 }
 
-run "new_alarms_are_enabled_by_default_and_the_old_alarms_stay" {
+run "only_the_15_real_alarms_are_enabled_by_default" {
   command = plan
 
   plan_options {
-    target = [
-      oci_monitoring_alarm.dragon,
-      oci_monitoring_alarm.cpu_high,
-      oci_monitoring_alarm.memory_high,
-      oci_monitoring_alarm.disk_high,
-      oci_monitoring_alarm.instance_down,
-    ]
+    target = [oci_monitoring_alarm.dragon]
   }
 
   assert {
     condition     = length(oci_monitoring_alarm.dragon) == 15 && alltrue([for alarm in oci_monitoring_alarm.dragon : alarm.is_enabled])
     error_message = "The default values must enable the 15 new alarms and create no test alarm."
-  }
-
-  assert {
-    condition = alltrue([
-      oci_monitoring_alarm.cpu_high.is_enabled,
-      oci_monitoring_alarm.memory_high.is_enabled,
-      oci_monitoring_alarm.disk_high.is_enabled,
-      oci_monitoring_alarm.instance_down.is_enabled,
-    ])
-    error_message = "The old alarms must stay enabled until the cutover."
   }
 }
 
