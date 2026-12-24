@@ -110,7 +110,7 @@ Change a switch through its default value in `dragon-alarms.tf`, commit it, and 
 5. **Cut over.** When all tests pass, remove the four old alarms from `monitoring.tf` and their check from the tests in a separate commit. Keep the topic, the subscription and `dragon_metrics`. The plan must destroy exactly four alarms.
 6. **Review.** Examine the thresholds after seven days of normal operation.
 
-The dashboard is a separate change. It must include CPU, memory, pressure, disk, network and collector health.
+The [dashboard](dashboard.md) is a separate change. It includes CPU, memory, pressure, disk, network and collector health.
 
 ### Email test
 
