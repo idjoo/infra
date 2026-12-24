@@ -99,7 +99,7 @@ bash tests/console-dashboard-test.sh
 
 ## Evidence
 
-All checks are from December 24, 2026. No check wrote to OCI.
+All checks are from December 24, 2026. Only the first apply wrote to OCI.
 
 | Check | Result |
 | --- | --- |
@@ -107,4 +107,7 @@ All checks are from December 24, 2026. No check wrote to OCI.
 | Queries | The Console's own code filled in the 20 queries at its five intervals. Each of the 100 read-only requests returned the expected streams. |
 | Heartbeat chart | The query returned 1 for 09:24 to 09:30 UTC. The heartbeat count has no data for exactly these seven minutes. |
 | Lifecycle | OpenTofu 1.13.11 and OCI CLI 3.98.0 used a local server in place of OCI. Create, a second plan without changes, an update in place, the drift check, repair and delete passed. |
-| Dashboard in OCI | Pending. The first apply must confirm that OCI accepts and shows the charts. |
+| First apply | Passed. The apply ran from 09:39:26 to 09:39:34 UTC. It added the two `terraform_data` records, and it changed and destroyed nothing. OCI accepted the dashboard, and the drift check passed. |
+| Data in OCI | Passed. All 20 queries from the dashboard in OCI returned data for 08:39 to 09:39 UTC. This time includes the gap from the [heartbeat test](monitoring.md#heartbeat-test-results). |
+| After the alarm cutover | Passed. The [cutover](monitoring.md#cutover-results) was complete at 09:42:10 UTC. The drift check then passed again, and a new plan showed no changes. |
+| Charts in the Console | Not verified. Open the dashboard and make sure that the Console shows all 20 charts. |

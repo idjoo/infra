@@ -71,7 +71,7 @@ On December 24, 2026, each metric had 692 values in 1,441 minutes, with gaps of 
 
 ### Missing data and failure values
 
-The old `alarm-instance-down` and the new alarm `dragon-infrastructure-critical` both use `instance_status`, but they find opposite conditions. The new alarm is not a direct replacement.
+The old `alarm-instance-down`, which the cutover removed, and the new alarm `dragon-infrastructure-critical` both use `instance_status`, but they find opposite conditions. The new alarm is not a direct replacement.
 
 | Alarm | Starts when | Does not find |
 | --- | --- | --- |
@@ -80,7 +80,7 @@ The old `alarm-instance-down` and the new alarm `dragon-infrastructure-critical`
 | `dragon-infrastructure-critical` | `instance_status` has the value 1. | A stopped instance, because it has no value |
 | `dragon-inaccessible-critical` | `InstanceAccessibilityStatus` has the value 1. | A stopped instance, because it has no value |
 
-After the cutover, only the heartbeat alarm finds a stopped Dragon. The two platform alarms then stay `OK`, so `OK` does not prove that Dragon runs. If the heartbeat alarm starts, examine the instance state in the OCI Console first. Then examine the network and the collector.
+Only the heartbeat alarm finds a stopped Dragon. The two platform alarms then stay `OK`, so `OK` does not prove that Dragon runs. If the heartbeat alarm starts, examine the instance state in the OCI Console first. Then examine the network and the collector.
 
 ## Costs
 
@@ -95,7 +95,7 @@ These projections are for a 31-day month with two filesystems. The [prices](http
 
 The retrieval value uses the [OCI formula](https://docs.oracle.com/en-us/iaas/Content/Monitoring/Concepts/monitoringoverview.htm), interval multiplied by duration. The alarms analyze 100 stream minutes in each evaluation, with six data points in each minute at most. The two platform alarms use 15 of these stream minutes.
 
-Normal operation costs nothing. More than one critical alarm that stays active for weeks can exceed the email allowance. The heartbeat alarm sends about 72 emails for each outage at most, because of the three-day limit. The 15 new alarms, two test alarms and four old alarms are below the [limit of 50 alarms](https://docs.oracle.com/en-us/iaas/Content/General/service-limits/default.htm) in a region.
+Normal operation costs nothing. More than one critical alarm that stays active for weeks can exceed the email allowance. The heartbeat alarm sends about 72 emails for each outage at most, because of the three-day limit. The 15 alarms and the two test alarms are below the [limit of 50 alarms](https://docs.oracle.com/en-us/iaas/Content/General/service-limits/default.htm) in a region.
 
 ## Rollout
 
@@ -168,7 +168,7 @@ All times are on December 24, 2026, in UTC.
 | 2. Verify the data | Passed. For each of the two platform metrics, the five-minute query returned a value for 1,441 of 1,441 minutes. |
 | 3. Test the emails | Passed. OCI accepted all 105 test values. All nine expected emails arrived. The apply after the test removed only the two test alarms. |
 | 4. Enable the alarms | Passed. The apply ran from 03:07:22 to 03:07:25. It enabled the 15 alarms and changed nothing else. The [heartbeat test](#heartbeat-test-results) passed. |
-| 5. Cut over | The apply is pending. The configuration no longer contains the four old alarms, but they stay active in OCI until the apply. |
+| 5. Cut over | Passed. The cutover was complete at 09:42:10. The apply removed the four old alarms and changed nothing else. See the [cutover results](#cutover-results). |
 
 #### Email test results
 
@@ -205,12 +205,22 @@ Only the collector stopped. A safety timer was set before the stop to start the 
 
 The heartbeat has no values from 09:24 through 09:30. This gap is expected, because the collector never sends an old heartbeat again. The two platform alarms stayed `OK` during the full test. After the test, the collector sent data again and all 19 alarms were healthy: the 15 new alarms and the four old alarms.
 
+#### Cutover results
+
+| Time | Event |
+| --- | --- |
+| 09:41:35 | Start of the checks before the apply. All 19 alarms were enabled and `OK`. No test alarm existed. The one email subscription was active, and the dashboard check passed. |
+| 09:42:07 | The apply of the examined plan started. The plan destroyed exactly four alarms and had no other change. |
+| 09:42:10 | OCI deleted `alarm-cpu-high`, `alarm-memory-high`, `alarm-disk-high` and `alarm-instance-down`. The apply ended. |
+| 09:42:36 | End of the checks after the apply. |
+
+After the apply, the 15 new alarms had the same OCIDs and were enabled and `OK`. The topic and the subscription did not change. No other resource in the OpenTofu state changed. A new plan showed no changes, and the dashboard check passed.
+
 ### Rollback
 
-Always revert the cutover commit first. An apply of a configuration that contains this commit destroys the four old alarms, also if you only change a switch. The cutover commit is `refactor(oci): remove the four old alarms`.
+The cutover is complete. To restore the old alarms, always revert the cutover commit first. If you restore them without this revert, the next apply destroys them again. The cutover commit is `5322639`, `refactor(oci): remove the four old alarms`. The revert does not change the [dashboard](dashboard.md).
 
-- **Before the cutover apply:** Revert the cutover commit. Set both switches to `false`. The plan must change only `is_enabled` on the 15 new alarms. Then apply. The old alarms are still active.
-- **After the cutover apply:**
+- **To restore the old alarms:**
   1. Revert the cutover commit. Do not change a switch. The plan must add exactly four alarms and change nothing else. Then apply. OpenTofu creates the old alarms with new OCIDs and no history.
   2. In the OCI Console, make sure that the four alarms are enabled and use the existing topic.
   3. Only if the new alarms are the problem, set `dragon_alarms_enabled = false`. The plan must change only `is_enabled` on the 15 new alarms. Then apply. Without the new alarms, no alarm finds a stopped collector or the value 1 in the platform metrics.
