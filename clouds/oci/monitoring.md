@@ -69,7 +69,18 @@ On December 24, 2026, each metric had 692 values in 1,441 minutes, with gaps of 
 - The duration counts evaluations of overlapping windows. It does not prove a continuous failure.
 - The alarm clears only when no failed check is in the window. This can occur up to five minutes after the last failed check, plus the evaluation delay.
 
-If Dragon is stopped, only the heartbeat alarm starts. The old `alarm-instance-down` finds missing `instance_status` data, but it does not find the value 1.
+### Missing data and failure values
+
+The old `alarm-instance-down` and the new alarm `dragon-infrastructure-critical` both use `instance_status`, but they find opposite conditions. The new alarm is not a direct replacement.
+
+| Alarm | Starts when | Does not find |
+| --- | --- | --- |
+| Old `alarm-instance-down` | OCI has no `instance_status` value. A stopped instance is one cause. | The value 1, a stopped collector or a network failure in Dragon |
+| `dragon-heartbeat-critical` | OCI has no `Heartbeat` value from the collector. Dragon, its network or the collector can be the cause. | The cause of the missing heartbeat |
+| `dragon-infrastructure-critical` | `instance_status` has the value 1. | A stopped instance, because it has no value |
+| `dragon-inaccessible-critical` | `InstanceAccessibilityStatus` has the value 1. | A stopped instance, because it has no value |
+
+After the cutover, only the heartbeat alarm finds a stopped Dragon. The two platform alarms then stay `OK`, so `OK` does not prove that Dragon runs. If the heartbeat alarm starts, examine the instance state in the OCI Console first. Then examine the network and the collector.
 
 ## Costs
 
@@ -156,8 +167,10 @@ All times are on December 24, 2026, in UTC.
 | 1. Create the alarms | Passed. The apply added 15 disabled alarms. |
 | 2. Verify the data | Passed. For each of the two platform metrics, the five-minute query returned a value for 1,441 of 1,441 minutes. |
 | 3. Test the emails | Passed. OCI accepted all 105 test values. All nine expected emails arrived. The apply after the test removed only the two test alarms. |
-| 4. Enable the alarms | The default value is `true`. The apply and the heartbeat test are pending. |
-| 5. Cut over | Pending. The four old alarms are still active. |
+| 4. Enable the alarms | Passed. The apply ran from 03:07:22 to 03:07:25. It enabled the 15 alarms and changed nothing else. The [heartbeat test](#heartbeat-test-results) passed. |
+| 5. Cut over | The apply is pending. The configuration no longer contains the four old alarms, but they stay active in OCI until the apply. |
+
+#### Email test results
 
 The alarm time is the time in the email subject, which has no seconds. The delay is the time from the alarm time to the arrival in the mailbox.
 
@@ -175,8 +188,30 @@ The alarm time is the time in the email subject, which has no seconds. The delay
 
 The warning did not repeat. The test values stopped at 02:42, and the `RESET` emails arrived about 12 minutes later.
 
+#### Heartbeat test results
+
+Only the collector stopped. A safety timer was set before the stop to start the collector again if the test failed. The timer was not necessary and was removed.
+
+| Time | Event |
+| --- | --- |
+| 09:23:27 | The collector stopped. |
+| 09:26 | Alarm time of `dragon-heartbeat-critical` |
+| 09:29:15 | OCI showed the alarm as `FIRING`. |
+| 09:29:16 | The `OK_TO_FIRING` email arrived, 3 min 16 s after the alarm time. |
+| 09:29:32 | The collector was started manually, after the alarm started. |
+| 09:31 | First new heartbeat |
+| 09:34:11 | OCI showed the alarm as `OK`. |
+| 09:34:12 | The `FIRING_TO_OK` email arrived. |
+
+The heartbeat has no values from 09:24 through 09:30. This gap is expected, because the collector never sends an old heartbeat again. The two platform alarms stayed `OK` during the full test. After the test, the collector sent data again and all 19 alarms were healthy: the 15 new alarms and the four old alarms.
+
 ### Rollback
 
-- **Before the cutover:** Set both switches to `false` and apply. The old alarms are still active.
-- **After the cutover:** Revert the cutover commit and apply. OpenTofu creates the four old alarms again with new OCIDs and no history. When they are active, set `dragon_alarms_enabled = false` and apply.
+Always revert the cutover commit first. An apply of a configuration that contains this commit destroys the four old alarms, also if you only change a switch. The cutover commit is `refactor(oci): remove the four old alarms`.
+
+- **Before the cutover apply:** Revert the cutover commit. Set both switches to `false`. The plan must change only `is_enabled` on the 15 new alarms. Then apply. The old alarms are still active.
+- **After the cutover apply:**
+  1. Revert the cutover commit. Do not change a switch. The plan must add exactly four alarms and change nothing else. Then apply. OpenTofu creates the old alarms with new OCIDs and no history.
+  2. In the OCI Console, make sure that the four alarms are enabled and use the existing topic.
+  3. Only if the new alarms are the problem, set `dragon_alarms_enabled = false`. The plan must change only `is_enabled` on the 15 new alarms. Then apply. Without the new alarms, no alarm finds a stopped collector or the value 1 in the platform metrics.
 - **To stop emails immediately:** Suppress the alarm in the OCI Console. Do not delete the topic or the subscription, because a new subscription needs a new confirmation.
