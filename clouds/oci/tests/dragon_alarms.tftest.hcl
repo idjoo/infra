@@ -36,8 +36,8 @@ run "each_signal_has_the_planned_threshold_and_duration" {
       memory-critical          = "CRITICAL PT1M MemoryAvailableBytes[1m]{resourceId = \"ocid1.instance.oc1..dragon\"}.groupBy(resourceId).mean() < 2147483648"
       memory-pressure-warning  = "WARNING PT2M MemoryPressureFull[1m]{resourceId = \"ocid1.instance.oc1..dragon\"}.groupBy(resourceId).mean() > 10"
       memory-pressure-critical = "CRITICAL PT1M MemoryPressureFull[1m]{resourceId = \"ocid1.instance.oc1..dragon\"}.groupBy(resourceId).mean() > 30"
-      io-pressure-warning      = "WARNING PT5M IoPressureFull[1m]{resourceId = \"ocid1.instance.oc1..dragon\"}.groupBy(resourceId).mean() > 20"
-      io-pressure-critical     = "CRITICAL PT2M IoPressureFull[1m]{resourceId = \"ocid1.instance.oc1..dragon\"}.groupBy(resourceId).mean() > 50"
+      io-pressure-warning      = "WARNING PT15M IoPressureFull[1m]{resourceId = \"ocid1.instance.oc1..dragon\"}.groupBy(resourceId).mean() > 35"
+      io-pressure-critical     = "CRITICAL PT5M IoPressureFull[1m]{resourceId = \"ocid1.instance.oc1..dragon\"}.groupBy(resourceId).mean() > 50"
       filesystem-warning       = "WARNING PT10M FilesystemUtilization[1m]{resourceId = \"ocid1.instance.oc1..dragon\"}.groupBy(resourceId, mountPoint).mean() > 85"
       filesystem-critical      = "CRITICAL PT5M FilesystemUtilization[1m]{resourceId = \"ocid1.instance.oc1..dragon\"}.groupBy(resourceId, mountPoint).mean() > 95"
       oom-kill-critical        = "CRITICAL PT1M OomKills[15m]{resourceId = \"ocid1.instance.oc1..dragon\"}.groupBy(resourceId).sum() > 0"
@@ -45,6 +45,14 @@ run "each_signal_has_the_planned_threshold_and_duration" {
       dropped-samples-warning  = "WARNING PT1M DroppedSamples[15m]{resourceId = \"ocid1.instance.oc1..dragon\"}.groupBy(resourceId).sum() > 0"
     }
     error_message = "The collector alarms must match the thresholds and durations in monitoring.md."
+  }
+
+  assert {
+    condition = (
+      strcontains(oci_monitoring_alarm.dragon["io-pressure-warning"].body, "Full I/O pressure is above 35% for 15 minutes") &&
+      strcontains(oci_monitoring_alarm.dragon["io-pressure-critical"].body, "Full I/O pressure is above 50% for 5 minutes")
+    )
+    error_message = "The I/O pressure emails must give the correct threshold and duration."
   }
 }
 

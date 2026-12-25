@@ -7,8 +7,8 @@ locals {
     memory-critical          = { severity = "CRITICAL", minutes = 1, query = "MemoryAvailableBytes[1m]{${local.dragon_metrics}}.groupBy(resourceId).mean() < ${2 * pow(1024, 3)}", condition = "Available RAM is below 2 GiB for 1 minute" }
     memory-pressure-warning  = { severity = "WARNING", minutes = 2, query = "MemoryPressureFull[1m]{${local.dragon_metrics}}.groupBy(resourceId).mean() > 10", condition = "Full memory pressure is above 10% for 2 minutes" }
     memory-pressure-critical = { severity = "CRITICAL", minutes = 1, query = "MemoryPressureFull[1m]{${local.dragon_metrics}}.groupBy(resourceId).mean() > 30", condition = "Full memory pressure is above 30% for 1 minute" }
-    io-pressure-warning      = { severity = "WARNING", minutes = 5, query = "IoPressureFull[1m]{${local.dragon_metrics}}.groupBy(resourceId).mean() > 20", condition = "Full I/O pressure is above 20% for 5 minutes" }
-    io-pressure-critical     = { severity = "CRITICAL", minutes = 2, query = "IoPressureFull[1m]{${local.dragon_metrics}}.groupBy(resourceId).mean() > 50", condition = "Full I/O pressure is above 50% for 2 minutes" }
+    io-pressure-warning      = { severity = "WARNING", minutes = 15, query = "IoPressureFull[1m]{${local.dragon_metrics}}.groupBy(resourceId).mean() > 35", condition = "Full I/O pressure is above 35% for 15 minutes" }
+    io-pressure-critical     = { severity = "CRITICAL", minutes = 5, query = "IoPressureFull[1m]{${local.dragon_metrics}}.groupBy(resourceId).mean() > 50", condition = "Full I/O pressure is above 50% for 5 minutes" }
     filesystem-warning       = { severity = "WARNING", minutes = 10, query = "FilesystemUtilization[1m]{${local.dragon_metrics}}.groupBy(resourceId, mountPoint).mean() > 85", condition = "Filesystem utilization is above 85% for 10 minutes" }
     filesystem-critical      = { severity = "CRITICAL", minutes = 5, query = "FilesystemUtilization[1m]{${local.dragon_metrics}}.groupBy(resourceId, mountPoint).mean() > 95", condition = "Filesystem utilization is above 95% for 5 minutes" }
 

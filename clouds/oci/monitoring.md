@@ -23,13 +23,15 @@ One critical alarm that repeats every hour for a 31-day month sends about 744 em
 | CPU utilization | Above 80% for 5 min | Above 95% for 3 min |
 | Available RAM | Below 5 GiB for 3 min | Below 2 GiB for 1 min |
 | Full memory pressure | Above 10% for 2 min | Above 30% for 1 min |
-| Full I/O pressure | Above 20% for 5 min | Above 50% for 2 min |
+| Full I/O pressure | Above 35% for 15 min | Above 50% for 5 min |
 | Filesystem utilization | Above 85% for 10 min | Above 95% for 5 min |
 | Out-of-memory kills | Off | Any new kill |
 | Missing heartbeat | Off | 3 min without a heartbeat |
 | Instance inaccessible | Off | Any failed check in a 5-minute window, for 2 min |
 | OCI infrastructure failure | Off | Any failed check in a 5-minute window, for 1 min |
 | Dropped samples | Any new drop | Off |
+
+The longer durations exclude short periods of high I/O pressure. A replay of the 24 hours that ended at 11:21 UTC on 2026-12-25 showed a decrease from 27 to 5 warning episodes and from 16 to 10 critical episodes. For sustained pressure above 50%, the critical alarm starts 3 minutes later.
 
 Use the [minimum OCI evaluation delay](https://docs.oracle.com/en-us/iaas/tools/terraform-provider-oci/latest/docs/r/monitoring_alarm.html) of three minutes. This delay is separate from the condition duration and email delivery time.
 
@@ -89,11 +91,11 @@ These projections are for a 31-day month with two filesystems. The [prices](http
 | Item | Projection | Free each month | Price after that |
 | --- | --- | --- | --- |
 | Ingested data points | 6.8 million for about 28 streams | 500 million | USD 0.0025 per million |
-| Data points that the new alarms retrieve | 27 million at most | 1 billion | USD 0.0015 per million |
+| Data points that the new alarms retrieve | 30.3 million at most | 1 billion | USD 0.0015 per million |
 | Emails, one critical alarm active all month | 744 | 1,000 | USD 0.02 per 1,000 |
 | Emails, all critical alarms active all month | 7,440 | 1,000 | USD 0.02 per 1,000, about USD 0.13 in total |
 
-The retrieval value uses the [OCI formula](https://docs.oracle.com/en-us/iaas/Content/Monitoring/Concepts/monitoringoverview.htm), interval multiplied by duration. The alarms analyze 100 stream minutes in each evaluation, with six data points in each minute at most. The two platform alarms use 15 of these stream minutes.
+The retrieval value uses the [OCI formula](https://docs.oracle.com/en-us/iaas/Content/Monitoring/Concepts/monitoringoverview.htm), interval multiplied by duration. The alarms analyze 113 stream minutes in each evaluation, with six data points in each minute at most. The two platform alarms use 15 of these stream minutes.
 
 Normal operation costs nothing. More than one critical alarm that stays active for weeks can exceed the email allowance. The heartbeat alarm sends about 72 emails for each outage at most, because of the three-day limit. The 15 alarms and the two test alarms are below the [limit of 50 alarms](https://docs.oracle.com/en-us/iaas/Content/General/service-limits/default.htm) in a region.
 
