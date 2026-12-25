@@ -211,9 +211,9 @@
         icon: /icons/hub.svg
         href: https://hub.int.idjo.cc
         description: Claude, Codex and Gemini subscriptions as one API
-        siteMonitor: http://hub.cliproxyapi.svc.cluster.local:8320
-        namespace: cliproxyapi
-        podSelector: app.kubernetes.io/name in (cliproxyapi, hub)
+        siteMonitor: http://oh-my-cpa.hub.svc.cluster.local:8080/api/healthz
+        namespace: hub
+        podSelector: app.kubernetes.io/name in (cliproxyapi, oh-my-cpa)
 
 - Infra:
     - Headlamp:

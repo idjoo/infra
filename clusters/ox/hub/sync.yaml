@@ -1,19 +1,4 @@
-# App pointer: idjo/hub publishes manifests/ as the hub/flux OCI artifact.
-# CI pins a commit tag here after publishing; Flux reads it with the pkg-registry pull secret.
-apiVersion: source.toolkit.fluxcd.io/v1
-kind: OCIRepository
-metadata:
-  name: hub
-  namespace: flux-system
-spec:
-  interval: 1m
-  url: oci://pkg.idjo.cc/idjo/hub/flux
-  secretRef:
-    name: pkg-registry
-  ref:
-    tag: ff6fb74
-    digest: sha256:fb1728265d491b7eb072712ee12834a93d1fdec4e2998bb3b6cfc7bd26df78a6
----
+# Keep this Flux object so it continues to own the existing CLIProxyAPI volume.
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
@@ -21,12 +6,12 @@ metadata:
   namespace: flux-system
 spec:
   targetNamespace: hub
-  interval: 10m
+  interval: 1m
   retryInterval: 1m
   sourceRef:
-    kind: OCIRepository
-    name: hub
-  path: ./
+    kind: GitRepository
+    name: flux-system
+  path: ./clusters/ox/hub/workloads
   prune: true
   wait: true
   timeout: 5m

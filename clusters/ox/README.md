@@ -29,7 +29,7 @@ the app has an official chart:
 | `woodpecker/` | Woodpecker CI at ci.idjo.cc; each step runs as a pod in `woodpecker-jobs` (CI/CD model in its README) |
 | `vaultwarden/` | Vaultwarden at vault.idjo.cc                                              |
 | `artex/`     | ARTEX at artex.int.idjo.cc, the autonomous pentest platform |
-| `cliproxyapi/` | CLIProxyAPI + its hub dashboard at hub.int.idjo.cc                |
+| `hub/`       | Oh My CPA and CLIProxyAPI at hub.int.idjo.cc |
 | `headlamp/`  | Headlamp cluster UI with the Flux plugin at headlamp.int.idjo.cc (tailnet = auth) |
 
 A namespace folder's `kustomization.yaml` sets `namespace:` for everything under it, so

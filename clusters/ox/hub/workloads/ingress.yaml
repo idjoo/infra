@@ -1,0 +1,33 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: hub-internal
+spec:
+  ingressClassName: traefik-internal
+  rules:
+    - host: hub.int.idjo.cc
+      http:
+        paths:
+          - path: /v1
+            pathType: Prefix
+            backend: &api
+              service:
+                name: cliproxyapi
+                port:
+                  name: http
+          - path: /v1beta
+            pathType: Prefix
+            backend: *api
+          - path: /v8/management
+            pathType: Prefix
+            backend: *api
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: oh-my-cpa
+                port:
+                  name: http
+  tls:
+    - hosts:
+        - hub.int.idjo.cc

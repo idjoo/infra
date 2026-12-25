@@ -1,0 +1,95 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: oh-my-cpa-data
+  annotations:
+    kustomize.toolkit.fluxcd.io/prune: disabled
+spec:
+  accessModes: [ReadWriteOnce]
+  storageClassName: local-path
+  resources:
+    requests:
+      storage: 2Gi
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: oh-my-cpa
+  labels:
+    app.kubernetes.io/name: oh-my-cpa
+  annotations:
+    kustomize.toolkit.fluxcd.io/force: enabled
+spec:
+  enableServiceLinks: false
+  automountServiceAccountToken: false
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 10001
+    runAsGroup: 10001
+    fsGroup: 10001
+    seccompProfile:
+      type: RuntimeDefault
+  containers:
+    - name: oh-my-cpa
+      image: wiziscool/oh-my-cpa:v0.5.4@sha256:9c240ea69fa9040e0d938dba8ce78ade32a843bd2ecb5d9cd0e869c2f90d2fd8
+      securityContext:
+        readOnlyRootFilesystem: true
+        allowPrivilegeEscalation: false
+        capabilities:
+          drop: [ALL]
+      env:
+        - name: TZ
+          value: Asia/Jakarta
+        - name: OMCPA_DATA_DIR
+          value: /data
+        - name: OMCPA_PUBLIC_URL
+          value: https://hub.int.idjo.cc
+        - name: OMCPA_CPA_BASE_URL
+          value: http://cliproxyapi:8317
+        - name: OMCPA_CPA_MANAGEMENT_KEY
+          valueFrom:
+            secretKeyRef:
+              name: hub-env
+              key: CLIPROXY_MANAGEMENT_KEY
+        - name: OMCPA_MASTER_KEY
+          valueFrom:
+            secretKeyRef:
+              name: oh-my-cpa-env
+              key: OMCPA_MASTER_KEY
+      ports:
+        - name: http
+          containerPort: 8080
+      readinessProbe:
+        httpGet:
+          path: /api/healthz
+          port: http
+        timeoutSeconds: 5
+      livenessProbe:
+        tcpSocket:
+          port: http
+        periodSeconds: 30
+      resources:
+        requests:
+          cpu: 100m
+          memory: 128Mi
+        limits:
+          memory: 512Mi
+      volumeMounts:
+        - name: data
+          mountPath: /data
+  volumes:
+    - name: data
+      persistentVolumeClaim:
+        claimName: oh-my-cpa-data
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: oh-my-cpa
+spec:
+  selector:
+    app.kubernetes.io/name: oh-my-cpa
+  ports:
+    - name: http
+      port: 8080
+      targetPort: http

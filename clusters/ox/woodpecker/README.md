@@ -76,30 +76,25 @@ curl -u "admin:$P" -H 'content-type: application/json' \
 Rotate each token before it expires. Expired tokens fail with 401: pipelines fail on push
 or pull, and ox fails on image pull.
 
-Image paths follow `pkg.idjo.cc/<owner>/<repo>[/<image>]`, for example `idjo/hub/api`,
-`idjo/artex` and `lile-beaute/builder`.
+Image paths follow `pkg.idjo.cc/<owner>/<repo>[/<image>]`, for example `idjo/artex`
+and `lile-beaute/builder`.
 
 ## Deploy flow
 
 Everything on ox is pinned by digest. Tags are only labels for humans.
 
-- **hub**: on a push to master, `ci.yml` builds `idjo/hub/web`, renders `manifests/`
-  with `web:<sha>@<digest>`, pushes the `idjo/hub/flux:<sha>` bundle, and pins
-  `ref.tag` + `ref.digest` in `clusters/ox/hub/sync.yaml`. `api.yml` (manual, `REF`)
-  builds CLIProxyAPI from upstream source with upstream's Dockerfile and pins
-  `api:<ref>@<digest>` in `manifests/api.yaml`, which triggers `ci.yml`.
+- **hub** uses the upstream images for CLIProxyAPI and Oh My CPA. Renovate updates
+  the image pins in `clusters/ox/hub/workloads/`.
 - **artex**: on a push to main, `image.yaml` builds `idjo/artex` and pins
   `artex:<sha>@<digest>` in `clusters/ox/artex/deployment.yaml`. The repo is inactive in
   Woodpecker as of 2026-12-18, so until it's reactivated, bump the pin by hand.
-- **Third-party apps** use upstream images pinned by digest in this repo. Code from
-  upstream that idjo deploys is built from source, as CLIProxyAPI is, and never pulled
-  as an upstream-built image.
+- **Third-party apps** use upstream images pinned by digest in this repo.
 
 ## Adding things
 
 **A repo to an existing org.** Activate it in Woodpecker. The org secrets and registry
 login apply automatically. If it deploys to ox, give `idjo-bot` nothing new: the
-pipeline pins this repo with `release_token` and `release_gpg_key`. Copy hub's or
+pipeline pins this repo with `release_token` and `release_gpg_key`. Copy
 artex's `pin-infra` step.
 
 **A new org.**

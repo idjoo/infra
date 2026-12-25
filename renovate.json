@@ -6,7 +6,6 @@
   "ignorePaths": [
     "**/*.sops.*",
     "**/.terraform/**",
-    "clusters/ox/hub/**",
     "clusters/ox/artex/**"
   ],
   "kubernetes": {
