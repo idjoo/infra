@@ -1,0 +1,22 @@
+apiVersion: postgresql.cnpg.io/v1
+kind: DatabaseRole
+metadata:
+  name: cliproxyapi
+spec:
+  cluster:
+    name: pg
+  name: cliproxyapi
+  login: true
+  passwordSecret:
+    name: cliproxyapi-credentials
+---
+apiVersion: postgresql.cnpg.io/v1
+kind: Database
+metadata:
+  name: cliproxyapi
+spec:
+  cluster:
+    name: pg
+  name: cliproxyapi
+  owner: cliproxyapi
+  databaseReclaimPolicy: retain

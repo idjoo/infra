@@ -4,6 +4,8 @@ namespace: databases
 resources:
   - imagecatalog.yaml
   - cluster.yaml
+  - cliproxyapi.yaml
+  - cliproxyapi-credentials.sops.yaml
   - tracearr.yaml
   - tracearr-credentials.sops.yaml
   - vaultwarden.yaml

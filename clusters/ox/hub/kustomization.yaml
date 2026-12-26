@@ -3,5 +3,6 @@ kind: Kustomization
 resources:
   - namespace.yaml
   - hub-env.sops.yaml
+  - cliproxyapi-db.sops.yaml
   - oh-my-cpa-env.sops.yaml
   - sync.yaml

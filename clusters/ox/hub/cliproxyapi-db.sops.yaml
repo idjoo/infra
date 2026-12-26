@@ -1,0 +1,32 @@
+apiVersion: v1
+kind: Secret
+metadata:
+    name: cliproxyapi-db
+    namespace: hub
+type: Opaque
+stringData:
+    PGSTORE_DSN: ENC[AES256_GCM,data:h+EzcMCf4YqZkPeXaxaOacFMZvi4xqrZ9yXcWHZ78SFpR0rWuyhsClW6IgRb3fDfFUfkRN4jbfPqDk8D/hXzyaRmU8TO4L5rSMdXvRRru3mMnWizfjyeSaTIpkN2BDzpBybxkQJ0+CLEAWhRsJHlpUJWTlCXc8kXfEj82hF32jdllwYKpdP410BZNYtokCxFKrY42pR+2WRui593,iv:iT3Lubg1hVh/Ew+TDlxMICreHSwhG1YcBrvOMDtCgIo=,tag:sDmVMYyBk5H0I1p5LVvGbg==,type:str]
+sops:
+    age:
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBvUUNCdU9PYW9XUWJDQTFh
+            ZkpadGlteDVCSlBLRS9yTHpHUTE4L0IyMVR3CjhMNEc5NXBKMWRMVDQ5NXRCSlNP
+            WTZsaVQvUllON3FQRWZJdGJ5aTMyL3MKLS0tIFRzbXBiM0xPT3RxaWNUNmkrZWJm
+            M0tHQVJ1NG9DTDl1RDRHaXBDZUJyYVkKw6CX0DemT8iyJRL4dIuCJf6XiQSe5zHX
+            3jg203fKU5RbH/07fTIh0J9CPuXO/xdeP/JCAT3HPp8ZFofnQH8ZAQ==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age1rp5qaut9v7lwrv5z3j5zwkrwr56j49unla054ntpm9qcrkeln4tsuzzzrs
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBVTm9yeHNCdmMrbzZ3Mm9v
+            bitGUEkzNU1jZVlhYW0vQSswSE9sSEdaK2pRClNyOTdiU0JHU0gwQ25Oa2RJSHJx
+            R29pNGRPMnlkUzRHeEViR1lQQS8xU2sKLS0tIFRiMEpvb1B6dlNXcWZmSzdWWGwy
+            QldaaTM4cjhsUWRWMXNONEU5M1l2azAKpKaLcsbVc4g9xFQpsfBhvnc7vrU0+lGc
+            OVta+XnYSvTYP4Ks7/qVn7RlcF78x/849z3YX1dIHax6YZ5N4UHKCg==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age1k2e5cle465gaw404avc69j7st02234g2wsueuccc4tk5gdhg4d3sgww8q3
+    encrypted_regex: ^(data|stringData)$
+    lastmodified: "2026-12-26T13:38:42Z"
+    mac: ENC[AES256_GCM,data:1i/OAwcwWc+5sS/6YiO/hTKU9G2qAr0hNrekgqOUuRdGYFJwldC7iKR7eqEuZJSAWmpA/pDbGv5IOEReBrN2pEJE0Y9iMTRWUd8AXdhd6yZiSsaFUVPr8vCZdW0MTT53cH2e65l7B2L+gCRhhCNE/bMsc7s0PkkTXzJ4L3YYbC0=,iv:n5cBx9kN2jl9ublQbsk96K9LHg5dkxe3ZxxavYcgZmo=,tag:1mJbxbpkha1CIH0Mbh6qZQ==,type:str]
+    version: 3.13.3
