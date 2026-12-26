@@ -12,7 +12,7 @@ steps:
   - name: renovate
     # The slim image (~400 MB) installs node and pnpm on demand. Not -full: at ~2.5 GB
     # compressed, pulling it put the single CI node under disk pressure (2026-12-20).
-    image: ghcr.io/renovatebot/renovate:45.49.11
+    image: ghcr.io/renovatebot/renovate:45.54.6
     environment:
       RENOVATE_BINARY_SOURCE: install
       # LinuxServer publishes thousands of architecture and nightly tags per image.
