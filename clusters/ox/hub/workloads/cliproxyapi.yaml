@@ -1,18 +1,4 @@
 apiVersion: v1
-kind: PersistentVolumeClaim
-metadata:
-  name: cliproxyapi-data
-  annotations:
-    kustomize.toolkit.fluxcd.io/prune: disabled
-spec:
-  accessModes:
-    - ReadWriteOnce
-  storageClassName: local-path
-  resources:
-    requests:
-      storage: 2Gi
----
-apiVersion: v1
 kind: Pod
 metadata:
   name: cliproxyapi
@@ -22,17 +8,6 @@ metadata:
     kustomize.toolkit.fluxcd.io/force: enabled
 spec:
   automountServiceAccountToken: false
-  # Wait for Flux to remove the old Deployment before opening its writable data.
-  affinity:
-    podAntiAffinity:
-      requiredDuringSchedulingIgnoredDuringExecution:
-        - topologyKey: kubernetes.io/hostname
-          labelSelector:
-            matchLabels:
-              app.kubernetes.io/name: cliproxyapi
-            matchExpressions:
-              - key: pod-template-hash
-                operator: Exists
   enableServiceLinks: false
   securityContext:
     runAsUser: 1000
@@ -43,12 +18,24 @@ spec:
   containers:
     - name: cliproxyapi
       image: eceasy/cli-proxy-api:v8.1.38@sha256:0d70c7f81244a8a90e9a3925325f9cf26a3b420b76cecf3a65a9d52e80405057
-      command: ["./CLIProxyAPI", "-config", "/data/config.yaml"]
+      command: ["./CLIProxyAPI"]
       env:
         - name: TZ
           value: Asia/Jakarta
         - name: HOME
           value: /data
+        - name: PGSTORE_LOCAL_PATH
+          value: /data
+        - name: PGSTORE_DSN
+          valueFrom:
+            secretKeyRef:
+              name: cliproxyapi-db
+              key: PGSTORE_DSN
+        - name: MANAGEMENT_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: hub-env
+              key: CLIPROXY_MANAGEMENT_KEY
       ports:
         - name: http
           containerPort: 8317
@@ -83,8 +70,8 @@ spec:
           mountPath: /data
   volumes:
     - name: data
-      persistentVolumeClaim:
-        claimName: cliproxyapi-data
+      # CLIProxyAPI rebuilds /data/pgstore from PostgreSQL at startup.
+      emptyDir: {}
 ---
 apiVersion: v1
 kind: Service
