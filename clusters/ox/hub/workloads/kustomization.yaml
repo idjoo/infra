@@ -5,4 +5,5 @@ resources:
   - cliproxyapi.yaml
   - oh-my-cpa.yaml
   - ingress.yaml
+  - ingress-public.yaml
   - networkpolicy.yaml

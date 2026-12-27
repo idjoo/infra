@@ -179,3 +179,13 @@ resource "cloudflare_dns_record" "watch" {
   proxied = false
   comment = "Jellyfin on ox via nlb-public (HTTPS)"
 }
+
+resource "cloudflare_dns_record" "ai" {
+  zone_id = local.zone_id
+  name    = "ai.idjo.cc"
+  type    = "A"
+  content = local.nlb_public
+  ttl     = 1
+  proxied = false
+  comment = "CLIProxyAPI on ox via nlb-public (HTTPS)"
+}
