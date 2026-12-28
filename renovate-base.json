@@ -5,6 +5,7 @@
   "dependencyDashboard": { "enabled": false },
   "automerge": false,
   "prConcurrentLimit": 0,
+  "prHourlyLimit": 0,
   "packageRules": [
     {
       "matchPackageNames": ["pkg.idjo.cc/**"],
