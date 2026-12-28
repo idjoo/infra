@@ -1,3 +1,16 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: cliproxyapi-plugins
+  annotations:
+    kustomize.toolkit.fluxcd.io/prune: disabled
+spec:
+  accessModes: [ReadWriteOnce]
+  storageClassName: local-path
+  resources:
+    requests:
+      storage: 1Gi
+---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -29,6 +42,7 @@ spec:
       securityContext:
         runAsUser: 1000
         runAsGroup: 100
+        fsGroup: 100
         runAsNonRoot: true
         seccompProfile:
           type: RuntimeDefault
@@ -85,7 +99,12 @@ spec:
           volumeMounts:
             - name: data
               mountPath: /data
+            - name: plugins
+              mountPath: /CLIProxyAPI/plugins
       volumes:
+        - name: plugins
+          persistentVolumeClaim:
+            claimName: cliproxyapi-plugins
         - name: data
           # CLIProxyAPI rebuilds /data/pgstore from PostgreSQL at startup.
           emptyDir: {}
