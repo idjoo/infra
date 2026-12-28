@@ -125,10 +125,10 @@ and 20:00 UTC. Use Run on that cron for an extra scan. A manual pipeline
 does not run Renovate.
 
 The allowlist is in `.woodpecker/renovate.yaml`. Each repo extends
-`local>idjo/infra:renovate-base` in its own `renovate.json`. Check an
-update in the repository's Dependency Dashboard to request a PR on the
-next scan. Review and merge it manually. For OpenTofu, review the provider
-lockfile and plan before applying. Flux reconciles merged ox changes.
+`local>idjo/infra:renovate-base` in its own `renovate.json`. Renovate opens PRs
+automatically. Review and merge each PR manually. For OpenTofu, review the
+provider lockfile and plan before you apply changes. Flux reconciles merged
+ox changes.
 
 Two cron-only repo secrets belong to this job. `renovate_token` is the
 Gitea token for `renovate-bot` (read:user, read:organization, write:issue,
