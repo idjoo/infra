@@ -1,77 +1,94 @@
-apiVersion: v1
-kind: Pod
+apiVersion: apps/v1
+kind: Deployment
 metadata:
   name: cliproxyapi
   labels:
     app.kubernetes.io/name: cliproxyapi
-  annotations:
-    kustomize.toolkit.fluxcd.io/force: enabled
 spec:
-  automountServiceAccountToken: false
-  enableServiceLinks: false
-  securityContext:
-    runAsUser: 1000
-    runAsGroup: 100
-    runAsNonRoot: true
-    seccompProfile:
-      type: RuntimeDefault
-  containers:
-    - name: cliproxyapi
-      image: eceasy/cli-proxy-api:v8.1.38@sha256:0d70c7f81244a8a90e9a3925325f9cf26a3b420b76cecf3a65a9d52e80405057
-      command: ["./CLIProxyAPI"]
-      env:
-        - name: TZ
-          value: Asia/Jakarta
-        - name: HOME
-          value: /data
-        - name: PGSTORE_LOCAL_PATH
-          value: /data
-        - name: PGSTORE_DSN
-          valueFrom:
-            secretKeyRef:
-              name: cliproxyapi-db
-              key: PGSTORE_DSN
-        - name: MANAGEMENT_PASSWORD
-          valueFrom:
-            secretKeyRef:
-              name: hub-env
-              key: CLIPROXY_MANAGEMENT_KEY
-      ports:
-        - name: http
-          containerPort: 8317
-      startupProbe:
-        tcpSocket:
-          port: http
-        periodSeconds: 2
-        failureThreshold: 30
-      readinessProbe:
-        tcpSocket:
-          port: http
-        periodSeconds: 10
-      livenessProbe:
-        tcpSocket:
-          port: http
-        initialDelaySeconds: 15
-        periodSeconds: 30
-        failureThreshold: 5
-      resources:
-        requests:
-          cpu: 100m
-          memory: 128Mi
-        limits:
-          cpu: 500m
-          memory: 512Mi
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: cliproxyapi
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: cliproxyapi
+    spec:
+      # Wait for any existing instance on this node to stop.
+      affinity:
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            - topologyKey: kubernetes.io/hostname
+              labelSelector:
+                matchLabels:
+                  app.kubernetes.io/name: cliproxyapi
+      automountServiceAccountToken: false
+      enableServiceLinks: false
       securityContext:
-        allowPrivilegeEscalation: false
-        capabilities:
-          drop: ["ALL"]
-      volumeMounts:
+        runAsUser: 1000
+        runAsGroup: 100
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: cliproxyapi
+          image: eceasy/cli-proxy-api:v8.1.38@sha256:0d70c7f81244a8a90e9a3925325f9cf26a3b420b76cecf3a65a9d52e80405057
+          command: ["./CLIProxyAPI"]
+          env:
+            - name: TZ
+              value: Asia/Jakarta
+            - name: HOME
+              value: /data
+            - name: PGSTORE_LOCAL_PATH
+              value: /data
+            - name: PGSTORE_DSN
+              valueFrom:
+                secretKeyRef:
+                  name: cliproxyapi-db
+                  key: PGSTORE_DSN
+            - name: MANAGEMENT_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: hub-env
+                  key: CLIPROXY_MANAGEMENT_KEY
+          ports:
+            - name: http
+              containerPort: 8317
+          startupProbe:
+            tcpSocket:
+              port: http
+            periodSeconds: 2
+            failureThreshold: 30
+          readinessProbe:
+            tcpSocket:
+              port: http
+            periodSeconds: 10
+          livenessProbe:
+            tcpSocket:
+              port: http
+            initialDelaySeconds: 15
+            periodSeconds: 30
+            failureThreshold: 5
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            - name: data
+              mountPath: /data
+      volumes:
         - name: data
-          mountPath: /data
-  volumes:
-    - name: data
-      # CLIProxyAPI rebuilds /data/pgstore from PostgreSQL at startup.
-      emptyDir: {}
+          # CLIProxyAPI rebuilds /data/pgstore from PostgreSQL at startup.
+          emptyDir: {}
 ---
 apiVersion: v1
 kind: Service
