@@ -180,6 +180,16 @@ resource "cloudflare_dns_record" "watch" {
   comment = "Jellyfin on ox via nlb-public (HTTPS)"
 }
 
+resource "cloudflare_dns_record" "request" {
+  zone_id = local.zone_id
+  name    = "request.idjo.cc"
+  type    = "A"
+  content = local.nlb_public
+  ttl     = 1
+  proxied = false
+  comment = "Seerr on ox via nlb-public (HTTPS)"
+}
+
 resource "cloudflare_dns_record" "ai" {
   zone_id = local.zone_id
   name    = "ai.idjo.cc"
