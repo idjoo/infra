@@ -56,6 +56,10 @@ spec:
             - {name: db-password, mountPath: /private, readOnly: true}
       containers:
         - name: api
+          env:
+            - name: LUMPANG_PRINTER_TOKEN
+              valueFrom:
+                secretKeyRef: {name: pos-printer, key: token}
           image: pkg.idjo.cc/idjo/lumbung-pangan:ac1b72de01199ff27436bf969fc3d2edfa8031fe@sha256:f1d6c11ac514e2070226a737b15a094c3c25b089271c1e8038177d2cea217205
           ports: [{containerPort: 43127, name: http}]
           readinessProbe:
