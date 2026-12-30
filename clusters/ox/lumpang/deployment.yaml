@@ -1,5 +1,5 @@
 # Woodpecker updates the API image after a successful master build.
-# Release sequence: 30
+# Release sequence: 31
 # Last healthy: pkg.idjo.cc/idjo/lumbung-pangan:7e2f27b5f395133eff0743253b0553ba16f9406d@sha256:0718712889918a645f0215af1260b3db15cc3fe7ccd464e5dd48dd22e7ebacc2
 apiVersion: apps/v1
 kind: Deployment
@@ -61,7 +61,7 @@ spec:
             - name: LUMPANG_PRINTER_TOKEN
               valueFrom:
                 secretKeyRef: {name: pos-printer, key: token}
-          image: pkg.idjo.cc/idjo/lumbung-pangan:7e2f27b5f395133eff0743253b0553ba16f9406d@sha256:0718712889918a645f0215af1260b3db15cc3fe7ccd464e5dd48dd22e7ebacc2
+          image: pkg.idjo.cc/idjo/lumbung-pangan:c440b64211e3b11a488d68c5adfdf33a67bb2396@sha256:3ec492af16fc0aba4838fd87029ad78b8ca9c6361f4561d2f8e63c7931d2b700
           ports: [{containerPort: 43127, name: http}]
           readinessProbe:
             httpGet: {path: /health, port: http}
