@@ -61,7 +61,7 @@ spec:
             - name: LUMPANG_PRINTER_TOKEN
               valueFrom:
                 secretKeyRef: {name: pos-printer, key: token}
-          image: pkg.idjo.cc/idjo/lumbung-pangan:dc94d946ae31a164ed2520524ba8014fa860ac23@sha256:4599943588c43e006c6c600dd7473c4de19983ce2c323f2690ad28f81917c475
+          image: pkg.idjo.cc/idjo/lumbung-pangan:7e2f27b5f395133eff0743253b0553ba16f9406d@sha256:0718712889918a645f0215af1260b3db15cc3fe7ccd464e5dd48dd22e7ebacc2
           ports: [{containerPort: 43127, name: http}]
           readinessProbe:
             httpGet: {path: /health, port: http}
