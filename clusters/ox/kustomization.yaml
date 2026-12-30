@@ -12,6 +12,7 @@ resources:
   - woodpecker
   - vaultwarden
   - artex
+  - lumpang/deployment.yaml
   - hub
   - cnpg-system
   - databases

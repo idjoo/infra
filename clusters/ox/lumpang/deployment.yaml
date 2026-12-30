@@ -1,0 +1,84 @@
+# Woodpecker updates the API image after a successful master build.
+# Release sequence: 0
+# Last healthy: pkg.idjo.cc/idjo/lumbung-pangan:be487b04a1a32e5228545a431b42c03fbdf13bbe@sha256:d8622fa9a3f7ffa6ea8cf1dd826b524c1c5c0d45b1894d4557a24e245a5dd5f3
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pos
+  namespace: lumpang
+  annotations:
+    kustomize.toolkit.fluxcd.io/prune: disabled
+spec:
+  replicas: 1
+  strategy: {type: Recreate}
+  selector:
+    matchLabels: {app: pos}
+  template:
+    metadata:
+      labels: {app: pos}
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets: [{name: pos-pkg-pull}]
+      securityContext:
+        fsGroup: 999
+        seccompProfile: {type: RuntimeDefault}
+      initContainers:
+        - name: copy-db
+          image: mariadb:10.11@sha256:c337adf7a93246ddfda55015e45c8c7a0c7cb04674e4fcde7f8c471dd4f1cf71
+          restartPolicy: Always
+          args:
+            - --skip-networking
+            - --socket=/run/mysqld/mysql.sock
+            - --default-time-zone=+07:00
+            - --innodb-buffer-pool-size=48M
+          env:
+            - {name: MARIADB_ROOT_PASSWORD_FILE, value: /private/password}
+          resources:
+            requests: {cpu: 25m, memory: 128Mi}
+            limits: {cpu: "1", memory: 512Mi}
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities: {drop: [ALL]}
+            runAsGroup: 999
+            runAsUser: 999
+          startupProbe:
+            exec:
+              command:
+                - sh
+                - -ec
+                - >-
+                  grep -qx mariadbd /proc/1/comm && mariadb --socket=/run/mysqld/mysql.sock -u lumpang_dev lumpang -e 'SELECT COUNT(*) FROM toko_1_3.karyawan; SELECT COUNT(*) FROM accounts' >/dev/null
+            periodSeconds: 3
+            failureThreshold: 40
+          volumeMounts:
+            - {name: data, mountPath: /var/lib/mysql}
+            - {name: socket, mountPath: /run/mysqld}
+            - {name: db-password, mountPath: /private, readOnly: true}
+      containers:
+        - name: api
+          image: pkg.idjo.cc/idjo/lumbung-pangan:be487b04a1a32e5228545a431b42c03fbdf13bbe@sha256:d8622fa9a3f7ffa6ea8cf1dd826b524c1c5c0d45b1894d4557a24e245a5dd5f3
+          ports: [{containerPort: 43127, name: http}]
+          readinessProbe:
+            httpGet: {path: /health, port: http}
+            periodSeconds: 5
+          resources:
+            requests: {cpu: 50m, memory: 96Mi}
+            limits: {cpu: "1", memory: 512Mi}
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities: {drop: [ALL]}
+            readOnlyRootFilesystem: true
+            runAsNonRoot: true
+            runAsUser: 1000
+          volumeMounts:
+            - {name: socket, mountPath: /run/lumpang/socket, readOnly: true}
+            - {name: setup, mountPath: /run/lumpang/setup, readOnly: true, subPath: setup}
+      volumes:
+        - name: data
+          persistentVolumeClaim: {claimName: store-copy-20261230}
+        - name: socket
+          emptyDir: {}
+        - name: db-password
+          secret: {secretName: copy-db-20261230, defaultMode: 288}
+        - name: setup
+          secret: {secretName: copy-setup-20261230, defaultMode: 288}
