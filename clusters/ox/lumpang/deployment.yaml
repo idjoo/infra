@@ -57,6 +57,7 @@ spec:
       containers:
         - name: api
           env:
+            - {name: LUMPANG_COPY_CHECKOUT, value: "1"}
             - name: LUMPANG_PRINTER_TOKEN
               valueFrom:
                 secretKeyRef: {name: pos-printer, key: token}
