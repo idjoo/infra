@@ -1,5 +1,5 @@
 # Woodpecker updates the API image after a successful master build.
-# Release sequence: 0
+# Release sequence: 19
 # Last healthy: pkg.idjo.cc/idjo/lumbung-pangan:be487b04a1a32e5228545a431b42c03fbdf13bbe@sha256:d8622fa9a3f7ffa6ea8cf1dd826b524c1c5c0d45b1894d4557a24e245a5dd5f3
 apiVersion: apps/v1
 kind: Deployment
@@ -56,7 +56,7 @@ spec:
             - {name: db-password, mountPath: /private, readOnly: true}
       containers:
         - name: api
-          image: pkg.idjo.cc/idjo/lumbung-pangan:be487b04a1a32e5228545a431b42c03fbdf13bbe@sha256:d8622fa9a3f7ffa6ea8cf1dd826b524c1c5c0d45b1894d4557a24e245a5dd5f3
+          image: pkg.idjo.cc/idjo/lumbung-pangan:ac1b72de01199ff27436bf969fc3d2edfa8031fe@sha256:f1d6c11ac514e2070226a737b15a094c3c25b089271c1e8038177d2cea217205
           ports: [{containerPort: 43127, name: http}]
           readinessProbe:
             httpGet: {path: /health, port: http}
