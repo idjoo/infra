@@ -1,6 +1,6 @@
 # Woodpecker updates the API image after a successful master build.
 # Release sequence: 35
-# Last healthy: pkg.idjo.cc/idjo/lumbung-pangan:bff0d61bb4a131370913ca13ca4f4a29916a20f8@sha256:38e698d77118a5716e44fed9c9bdf2f3611ca7b9e57dc2f6a82fe042c0bcdc94
+# Last healthy: pkg.idjo.cc/idjo/lumbung-pangan:40628db862e0035109956dbac38897d9176d51b9@sha256:60ab6d7304978a7b577d16a6fc77b3b1612dfc474eaee6053cdebefc5aaeff79
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -26,7 +26,7 @@ spec:
         seccompProfile: {type: RuntimeDefault}
       initContainers:
         - name: migrate
-          image: pkg.idjo.cc/idjo/lumbung-pangan:bff0d61bb4a131370913ca13ca4f4a29916a20f8@sha256:38e698d77118a5716e44fed9c9bdf2f3611ca7b9e57dc2f6a82fe042c0bcdc94
+          image: pkg.idjo.cc/idjo/lumbung-pangan:40628db862e0035109956dbac38897d9176d51b9@sha256:60ab6d7304978a7b577d16a6fc77b3b1612dfc474eaee6053cdebefc5aaeff79
           command: [node, apps/api/migrate.ts]
           env:
             - {name: LUMPANG_APP_MYSQL_MODE, value: tcp}
@@ -53,7 +53,7 @@ spec:
             - name: LUMPANG_PRINTER_TOKEN
               valueFrom:
                 secretKeyRef: {name: pos-printer, key: token}
-          image: pkg.idjo.cc/idjo/lumbung-pangan:bff0d61bb4a131370913ca13ca4f4a29916a20f8@sha256:38e698d77118a5716e44fed9c9bdf2f3611ca7b9e57dc2f6a82fe042c0bcdc94
+          image: pkg.idjo.cc/idjo/lumbung-pangan:40628db862e0035109956dbac38897d9176d51b9@sha256:60ab6d7304978a7b577d16a6fc77b3b1612dfc474eaee6053cdebefc5aaeff79
           ports: [{containerPort: 43127, name: http}]
           lifecycle:
             preStop:
