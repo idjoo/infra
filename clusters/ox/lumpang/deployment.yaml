@@ -83,3 +83,12 @@ spec:
     - to:
         - ipBlock: {cidr: 100.89.172.118/32}
       ports: [{port: 3306, protocol: TCP}]
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: pos
+  namespace: lumpang
+spec:
+  selector: {app: pos, database: windows}
+  ports: [{name: http, port: 80, targetPort: 43127, protocol: TCP}]
