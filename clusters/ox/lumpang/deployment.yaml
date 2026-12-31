@@ -36,6 +36,9 @@ spec:
                 secretKeyRef: {name: pos-printer, key: token}
           image: pkg.idjo.cc/idjo/lumbung-pangan:1eb03121305eecbaf761e421e620dca4243540c5@sha256:bb3b6596182c81e5db627a274153892553a65e921a8139c3283af93b24011771
           ports: [{containerPort: 43127, name: http}]
+          lifecycle:
+            preStop:
+              sleep: {seconds: 5}
           readinessProbe:
             httpGet: {path: /health, port: http}
             periodSeconds: 5
@@ -51,13 +54,7 @@ spec:
           volumeMounts:
             - {name: mysql, mountPath: /run/lumpang/mysql, readOnly: true}
             - {name: setup, mountPath: /run/lumpang/setup, readOnly: true, subPath: setup}
-            - {name: bootstrap, mountPath: /app/packages/auth/lib/employees.ts, readOnly: true, subPath: packages_auth_lib_employees.ts}
-            - {name: bootstrap, mountPath: /app/packages/auth/lib/access.ts, readOnly: true, subPath: packages_auth_lib_access.ts}
-            - {name: bootstrap, mountPath: /app/packages/checkout/server.ts, readOnly: true, subPath: packages_checkout_server.ts}
       volumes:
-        # Remove these three overrides after the first schema-compatible release.
-        - name: bootstrap
-          configMap: {name: store-api-d4d76ec7935d}
         - name: mysql
           secret: {secretName: lpox-app, defaultMode: 288}
         - name: setup
