@@ -1,6 +1,6 @@
 # Woodpecker updates the API image after a successful master build.
 # Release sequence: 35
-# Last healthy: pkg.idjo.cc/idjo/lumbung-pangan:bb29eea9e7845c50abde7d19dafbd9643a25eddd@sha256:39790c2a38dd5d650a731bc3183a7303a640209e58180121128614e77e59777c
+# Last healthy: pkg.idjo.cc/idjo/lumbung-pangan:0ed62139edd7c76b440c7555beff055fb5836ab2@sha256:abe6e62afa69a576d739706466a36631a174043ad8be422bf6957703cecb63af
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -24,36 +24,17 @@ spec:
       securityContext:
         fsGroup: 1000
         seccompProfile: {type: RuntimeDefault}
-      initContainers:
-        - name: migrate
-          image: pkg.idjo.cc/idjo/lumbung-pangan:bb29eea9e7845c50abde7d19dafbd9643a25eddd@sha256:39790c2a38dd5d650a731bc3183a7303a640209e58180121128614e77e59777c
-          command: [node, apps/api/migrate.ts]
-          env:
-            - {name: LUMPANG_APP_MYSQL_MODE, value: tcp}
-            - {name: LUMPANG_APP_MYSQL_HOST, value: mysql.databases.svc.cluster.local}
-            - {name: LUMPANG_APP_MYSQL_PORT, value: "3306"}
-          volumeMounts:
-            - {name: migration-mysql, mountPath: /run/lumpang/app-mysql, readOnly: true}
-          securityContext:
-            allowPrivilegeEscalation: false
-            capabilities: {drop: [ALL]}
-            readOnlyRootFilesystem: true
-            runAsNonRoot: true
-            runAsUser: 1000
       containers:
         - name: api
           env:
             - {name: LUMPANG_STORE_CHECKOUT, value: "1"}
-            - {name: LUMPANG_APP_MYSQL_MODE, value: tcp}
-            - {name: LUMPANG_APP_MYSQL_HOST, value: mysql.databases.svc.cluster.local}
-            - {name: LUMPANG_APP_MYSQL_PORT, value: "3306"}
-            - {name: LUMPANG_LEGACY_MYSQL_MODE, value: tcp-41}
-            - {name: LUMPANG_LEGACY_MYSQL_HOST, value: "100.89.172.118"}
-            - {name: LUMPANG_LEGACY_MYSQL_PORT, value: "3306"}
+            - {name: LUMPANG_MYSQL_MODE, value: tcp-41}
+            - {name: LUMPANG_MYSQL_HOST, value: "100.89.172.118"}
+            - {name: LUMPANG_MYSQL_PORT, value: "3306"}
             - name: LUMPANG_PRINTER_TOKEN
               valueFrom:
                 secretKeyRef: {name: pos-printer, key: token}
-          image: pkg.idjo.cc/idjo/lumbung-pangan:bb29eea9e7845c50abde7d19dafbd9643a25eddd@sha256:39790c2a38dd5d650a731bc3183a7303a640209e58180121128614e77e59777c
+          image: pkg.idjo.cc/idjo/lumbung-pangan:0ed62139edd7c76b440c7555beff055fb5836ab2@sha256:abe6e62afa69a576d739706466a36631a174043ad8be422bf6957703cecb63af
           ports: [{containerPort: 43127, name: http}]
           lifecycle:
             preStop:
@@ -71,16 +52,11 @@ spec:
             runAsNonRoot: true
             runAsUser: 1000
           volumeMounts:
-            - {name: app-mysql, mountPath: /run/lumpang/app-mysql, readOnly: true}
-            - {name: legacy-mysql, mountPath: /run/lumpang/legacy-mysql, readOnly: true}
+            - {name: mysql, mountPath: /run/lumpang/mysql, readOnly: true}
             - {name: setup, mountPath: /run/lumpang/setup, readOnly: true, subPath: setup}
       volumes:
-        - name: app-mysql
-          secret: {secretName: lpox-cluster-app, defaultMode: 288}
-        - name: legacy-mysql
+        - name: mysql
           secret: {secretName: lpox-app, defaultMode: 288}
-        - name: migration-mysql
-          secret: {secretName: lpox-cluster-migrate, defaultMode: 288}
         - name: setup
           secret: {secretName: copy-setup-20261230, defaultMode: 288}
 ---
@@ -101,10 +77,6 @@ spec:
             matchLabels: {app.kubernetes.io/name: traefik}
       ports: [{port: 43127, protocol: TCP}]
   egress:
-    - to:
-        - namespaceSelector:
-            matchLabels: {kubernetes.io/metadata.name: databases}
-      ports: [{port: 3306, protocol: TCP}]
     - to:
         - ipBlock: {cidr: 100.89.172.118/32}
       ports: [{port: 3306, protocol: TCP}]
