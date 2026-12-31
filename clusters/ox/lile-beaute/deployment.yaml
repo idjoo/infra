@@ -22,7 +22,7 @@ spec:
       terminationGracePeriodSeconds: 60
       containers:
         - name: waha
-          image: devlikeapro/waha:arm@sha256:1c2fa502d42b62ba10ee9b623a8090469d6baa47b82b8d6ba23b2f9f8e39341e
+          image: devlikeapro/waha:arm@sha256:c5aa847c00510d5dfa982e061d65851cdd3b16bc399f2823caffd60f9151707f
           envFrom:
             - secretRef:
                 name: waha
