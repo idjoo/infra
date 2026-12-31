@@ -102,6 +102,9 @@ spec:
       ports: [{port: 43127, protocol: TCP}]
   egress:
     - to:
+        - ipBlock: {cidr: 10.43.237.142/32}
+      ports: [{port: 3306, protocol: TCP}]
+    - to:
         - namespaceSelector:
             matchLabels: {kubernetes.io/metadata.name: kube-system}
           podSelector:
