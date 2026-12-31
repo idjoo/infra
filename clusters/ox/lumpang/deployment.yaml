@@ -10,54 +10,27 @@ metadata:
     kustomize.toolkit.fluxcd.io/prune: disabled
 spec:
   replicas: 1
-  strategy: {type: Recreate}
+  strategy:
+    type: RollingUpdate
+    rollingUpdate: {maxUnavailable: 0, maxSurge: 1}
   selector:
     matchLabels: {app: pos}
   template:
     metadata:
-      labels: {app: pos}
+      labels: {app: pos, database: windows}
     spec:
       automountServiceAccountToken: false
       imagePullSecrets: [{name: pos-pkg-pull}]
       securityContext:
-        fsGroup: 999
+        fsGroup: 1000
         seccompProfile: {type: RuntimeDefault}
-      initContainers:
-        - name: copy-db
-          image: mariadb:10.11@sha256:c337adf7a93246ddfda55015e45c8c7a0c7cb04674e4fcde7f8c471dd4f1cf71
-          restartPolicy: Always
-          args:
-            - --skip-networking
-            - --socket=/run/mysqld/mysql.sock
-            - --default-time-zone=+07:00
-            - --innodb-buffer-pool-size=48M
-          env:
-            - {name: MARIADB_ROOT_PASSWORD_FILE, value: /private/password}
-          resources:
-            requests: {cpu: 25m, memory: 128Mi}
-            limits: {cpu: "1", memory: 512Mi}
-          securityContext:
-            allowPrivilegeEscalation: false
-            capabilities: {drop: [ALL]}
-            runAsGroup: 999
-            runAsUser: 999
-          startupProbe:
-            exec:
-              command:
-                - sh
-                - -ec
-                - >-
-                  grep -qx mariadbd /proc/1/comm && mariadb --socket=/run/mysqld/mysql.sock -u lumpang_dev lumpang -e 'SELECT COUNT(*) FROM toko_1_3.karyawan; SELECT COUNT(*) FROM accounts' >/dev/null
-            periodSeconds: 3
-            failureThreshold: 40
-          volumeMounts:
-            - {name: data, mountPath: /var/lib/mysql}
-            - {name: socket, mountPath: /run/mysqld}
-            - {name: db-password, mountPath: /private, readOnly: true}
       containers:
         - name: api
           env:
-            - {name: LUMPANG_COPY_CHECKOUT, value: "1"}
+            - {name: LUMPANG_STORE_CHECKOUT, value: "1"}
+            - {name: LUMPANG_MYSQL_MODE, value: tcp-41}
+            - {name: LUMPANG_MYSQL_HOST, value: "100.89.172.118"}
+            - {name: LUMPANG_MYSQL_PORT, value: "3306"}
             - name: LUMPANG_PRINTER_TOKEN
               valueFrom:
                 secretKeyRef: {name: pos-printer, key: token}
@@ -76,14 +49,37 @@ spec:
             runAsNonRoot: true
             runAsUser: 1000
           volumeMounts:
-            - {name: socket, mountPath: /run/lumpang/socket, readOnly: true}
+            - {name: mysql, mountPath: /run/lumpang/mysql, readOnly: true}
             - {name: setup, mountPath: /run/lumpang/setup, readOnly: true, subPath: setup}
+            - {name: bootstrap, mountPath: /app/packages/auth/lib/employees.ts, readOnly: true, subPath: packages_auth_lib_employees.ts}
+            - {name: bootstrap, mountPath: /app/packages/auth/lib/access.ts, readOnly: true, subPath: packages_auth_lib_access.ts}
+            - {name: bootstrap, mountPath: /app/packages/checkout/server.ts, readOnly: true, subPath: packages_checkout_server.ts}
       volumes:
-        - name: data
-          persistentVolumeClaim: {claimName: store-copy-20261230}
-        - name: socket
-          emptyDir: {}
-        - name: db-password
-          secret: {secretName: copy-db-20261230, defaultMode: 288}
+        # Remove these three overrides after the first schema-compatible release.
+        - name: bootstrap
+          configMap: {name: store-api-d4d76ec7935d}
+        - name: mysql
+          secret: {secretName: lpox-app, defaultMode: 288}
         - name: setup
           secret: {secretName: copy-setup-20261230, defaultMode: 288}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: pos
+  namespace: lumpang
+spec:
+  podSelector:
+    matchLabels: {app: pos}
+  policyTypes: [Ingress, Egress]
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels: {kubernetes.io/metadata.name: traefik}
+          podSelector:
+            matchLabels: {app.kubernetes.io/name: traefik}
+      ports: [{port: 43127, protocol: TCP}]
+  egress:
+    - to:
+        - ipBlock: {cidr: 100.89.172.118/32}
+      ports: [{port: 3306, protocol: TCP}]
