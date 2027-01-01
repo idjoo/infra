@@ -6,8 +6,8 @@ metadata:
 spec:
   url: oci://ghcr.io/woodpecker-ci/helm/woodpecker
   ref:
-    # Official chart 3.7.8
-    digest: sha256:fa02db9724c612621492c50fb9e82b553fbc87ad9e1ad82d51e50d5b463bc383
+    # Official chart 4.0.0
+    digest: sha256:008aca8f80938b1565cbc1531fdf14c91114b21e4a7f81a20fbeed6c792fb9bd
   interval: 24h
 ---
 apiVersion: helm.toolkit.fluxcd.io/v2
