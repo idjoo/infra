@@ -1,6 +1,6 @@
 # Woodpecker updates the API image after a successful master build.
 # Release sequence: 72
-# Last healthy: pkg.idjo.cc/idjo/lumbung-pangan:a89dcca5a321e9ed53ff44840cb2d5c179a271b7@sha256:a54f58a73fc0443bd391be9958d2d7b7e1760748e7c760c2ce00669f4003ac19
+# Last healthy: pkg.idjo.cc/idjo/lumbung-pangan:c3830523f6f7266b05e93cf07b7cee5eb84f7002@sha256:8f9fef3688065f6db409b42e12c53452bda297bc1b2e5eeed747003dc9da8331
 apiVersion: apps/v1
 kind: Deployment
 metadata:
