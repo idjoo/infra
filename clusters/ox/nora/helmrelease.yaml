@@ -14,7 +14,7 @@ spec:
   values:
     fullnameOverride: nora
     image:
-      tag: 1.4.15@sha256:5462aa8f0fbfc97a644337fb001e06e8286ea86b8b6978bad4ffe751611b8e61
+      tag: 1.4.16@sha256:024e94e640c676c91ea65884324f41399356a7ce13052271ca65a49e8981e53a
     securityContext:
       allowPrivilegeEscalation: false
       capabilities:
